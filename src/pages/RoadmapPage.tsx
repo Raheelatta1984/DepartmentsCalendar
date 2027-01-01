@@ -218,13 +218,13 @@ export function RoadmapPage({
         }
       />
 
-      <Card className="mb-3 !py-3">
+      <Card className="mb-4 !py-4">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-1 py-0.5">
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => setFilters({ anchor: toISO(addDays(anchor, -weeks * 3)) })} aria-label="Scroll back">
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[170px] text-center text-xs font-semibold text-slate-800">
+            <span className="min-w-[170px] text-center text-caption font-semibold text-slate-800">
               {format(timelineStart, 'dd MMM yyyy')} → {format(timelineEnd, 'dd MMM yyyy')}
             </span>
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => setFilters({ anchor: toISO(addDays(anchor, weeks * 3)) })} aria-label="Scroll forward">
@@ -265,14 +265,14 @@ export function RoadmapPage({
           <div className="flex w-full items-center gap-1 sm:ml-auto sm:w-auto">
             <button
               onClick={() => setDensity(density === 'compact' ? 'comfortable' : 'compact')}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1.5 text-[10px] font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-caption font-medium text-slate-600 hover:bg-slate-50"
             >
               {density === 'compact' ? <ZoomIn className="h-3 w-3" /> : <ZoomOut className="h-3 w-3" />}
               {density === 'compact' ? 'Zoom in' : 'Zoom out'}
             </button>
             <button
               onClick={() => setShowWeekends((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1.5 text-[10px] font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-caption font-medium text-slate-600 hover:bg-slate-50"
             >
               <Rows3 className="h-3 w-3" /> Weekends {showWeekends ? 'on' : 'off'}
             </button>
@@ -281,13 +281,13 @@ export function RoadmapPage({
                 setCollapsedDepts(collapsedDepts.length ? [] : depts.map((d) => d.id));
                 setCollapsedEmps([]);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1.5 text-[10px] font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-caption font-medium text-slate-600 hover:bg-slate-50"
             >
               <ChevronsUpDown className="h-3 w-3" /> {collapsedDepts.length ? 'Expand all' : 'Collapse all'}
             </button>
           </div>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-slate-500">
           <span>{deptRows.length} departments</span>
           <span>{activities.length} activities</span>
           <span>{humanHours(totalPlanned)} planned</span>
@@ -305,9 +305,9 @@ export function RoadmapPage({
               <HeaderRow label="Year" groups={groups.years} cellW={cellW} height={22} labelWidth={300} className="bg-slate-100/90 font-semibold text-slate-600" />
               <HeaderRow label="Quarter" groups={groups.quarters} cellW={cellW} height={20} labelWidth={300} className="bg-slate-50 text-brand-700" />
               <HeaderRow label="Month" groups={groups.months} cellW={cellW} height={20} labelWidth={300} className="bg-slate-50 text-slate-600" />
-              <HeaderRow label="ISO week" groups={groups.weekNums} cellW={cellW} height={18} labelWidth={300} className="bg-white text-[9px] text-slate-400" />
+              <HeaderRow label="ISO week" groups={groups.weekNums} cellW={cellW} height={18} labelWidth={300} className="bg-white text-caption text-slate-400" />
               <div className="flex border-b border-slate-200 bg-white">
-                <div className="sticky left-0 z-20 flex flex-none items-center border-r border-slate-200 bg-white px-3 text-[9px] font-semibold uppercase tracking-wider text-slate-400" style={{ width: 300 }}>
+                <div className="sticky left-0 z-20 flex flex-none items-center border-r border-slate-200 bg-white px-4 text-caption font-semibold uppercase tracking-wider text-slate-400" style={{ width: 300 }}>
                   Day / date
                 </div>
                 <div className="flex">
@@ -324,8 +324,8 @@ export function RoadmapPage({
                         }`}
                         style={{ width: cellW }}
                       >
-                        <span className={`text-[8px] uppercase ${isToday ? 'font-bold text-brand-600' : 'text-slate-400'}`}>{format(d, 'EEEEE')}</span>
-                        <span className={`text-[9px] tabular-nums ${isToday ? 'font-bold text-brand-700' : 'text-slate-600'}`}>{format(d, 'd')}</span>
+                        <span className={`text-caption uppercase ${isToday ? 'font-bold text-brand-600' : 'text-slate-400'}`}>{format(d, 'EEEEE')}</span>
+                        <span className={`text-caption tabular-nums ${isToday ? 'font-bold text-brand-700' : 'text-slate-600'}`}>{format(d, 'd')}</span>
                       </div>
                     );
                   })}
@@ -344,12 +344,12 @@ export function RoadmapPage({
                     {rowBg(1)}
                     <button
                       onClick={() => toggle(collapsedDepts, setCollapsedDepts, dept.id)}
-                      className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-1.5 border-r border-slate-200 bg-slate-50/95 px-2 py-1.5 text-left backdrop-blur"
+                      className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-2 border-r border-slate-200 bg-slate-50/95 px-2 py-2 text-left backdrop-blur"
                     >
                       {deptCollapsed ? <ChevronRight className="h-3 w-3 flex-none text-slate-400" /> : <ChevronDown className="h-3 w-3 flex-none text-slate-400" />}
                       <span className="h-4 w-1 flex-none rounded-full" style={{ background: dept.color }} />
-                      <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-slate-800">{dept.name}</span>
-                      <span className="flex-none text-[9px] text-slate-400">{employees.length} people</span>
+                      <span className="min-w-0 flex-1 truncate text-caption font-semibold text-slate-800">{dept.name}</span>
+                      <span className="flex-none text-caption text-slate-400">{employees.length} people</span>
                       <Badge tone="neutral" className="!bg-white">{humanHours(acts.reduce((a, b) => a + b.plannedHours, 0))}</Badge>
                     </button>
                     <div className="relative flex-1">
@@ -376,7 +376,7 @@ export function RoadmapPage({
                           {band !== previousBand ? (
                             <div className="relative flex border-b border-slate-200 bg-slate-100/70">
                               {rowBg(1)}
-                              <div className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-2 border-r border-slate-200 bg-slate-100/95 py-1 pl-7 pr-2 text-[9px] font-semibold uppercase tracking-wider text-slate-500 backdrop-blur">
+                              <div className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-2 border-r border-slate-200 bg-slate-100/95 py-1 pl-8 pr-2 text-caption font-semibold uppercase tracking-wider text-slate-500 backdrop-blur">
                                 <Circle className="h-2 w-2 fill-current" /> {ORGANISATION_BAND_LABELS[band]}
                                 <span className="font-normal normal-case tracking-normal text-slate-400">· activities below each person</span>
                               </div>
@@ -387,12 +387,12 @@ export function RoadmapPage({
                             {rowBg(1)}
                             <button
                               onClick={() => toggle(collapsedEmps, setCollapsedEmps, emp.id)}
-                              className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-1.5 border-r border-slate-200 bg-white/95 py-1 pl-4 pr-2 text-left backdrop-blur"
+                              className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-2 border-r border-slate-200 bg-white/95 py-1 pl-4 pr-2 text-left backdrop-blur"
                             >
                               {empCollapsed ? <ChevronRight className="h-3 w-3 flex-none text-slate-300" /> : <ChevronDown className="h-3 w-3 flex-none text-slate-300" />}
                               <Avatar name={emp.name} color={emp.avatarColor} size={18} />
-                              <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-slate-700">{emp.name}</span>
-                              <span className="flex-none text-[9px] text-slate-400">{planned}h</span>
+                              <span className="min-w-0 flex-1 truncate text-caption font-medium text-slate-700">{emp.name}</span>
+                              <span className="flex-none text-caption text-slate-400">{planned}h</span>
                             </button>
                             <div className="relative flex-1">
                               {empActs.map((a) => (
@@ -400,7 +400,7 @@ export function RoadmapPage({
                                   key={a.id}
                                   onClick={() => onOpenActivity(a.id)}
                                   title={`${a.title} · ${a.startDate} → ${a.endDate} · ${a.plannedHours}h · ${a.status}`}
-                                  className="absolute top-1/2 h-3 -translate-y-1/2 truncate rounded px-0.5 text-left text-[8px] font-medium text-white shadow-sm hover:brightness-110"
+                                  className="absolute top-1/2 h-3 -translate-y-1/2 truncate rounded px-0.5 text-left text-caption font-medium text-white shadow-sm hover:brightness-110"
                                   style={{ ...bar(a.startDate, a.endDate, TYPE_COLORS[a.type].solid), minWidth: 4 }}
                                 >
                                   {density === 'comfortable' ? a.title : ''}
@@ -416,7 +416,7 @@ export function RoadmapPage({
                                 <div key={a.id}>
                                   <div className="group relative flex border-b border-slate-100">
                                     {rowBg(1)}
-                                    <div className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-1 border-r border-slate-200 bg-white/95 py-1 pl-9 pr-2 backdrop-blur">
+                                    <div className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-1 border-r border-slate-200 bg-white/95 py-1 pl-8 pr-2 backdrop-blur">
                                       <button
                                         onClick={() => toggle(expandedActivity, setExpandedActivity, a.id)}
                                         className="flex-none rounded p-0.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600"
@@ -434,16 +434,16 @@ export function RoadmapPage({
                                       >
                                         <TypeIcon type={a.type} className="h-2.5 w-2.5" />
                                       </span>
-                                      <button onClick={() => onOpenActivity(a.id)} className="min-w-0 flex-1 truncate text-left text-[10px] text-slate-700 hover:text-brand-700">
+                                      <button onClick={() => onOpenActivity(a.id)} className="min-w-0 flex-1 truncate text-left text-caption text-slate-700 hover:text-brand-700">
                                         {a.title}
                                       </button>
-                                      <span className="flex-none text-[8.5px] tabular-nums text-slate-400">{a.plannedHours}h</span>
+                                      <span className="flex-none text-caption tabular-nums text-slate-400">{a.plannedHours}h</span>
                                     </div>
                                     <div className="relative flex-1">
                                       <button
                                         onClick={() => onOpenActivity(a.id)}
                                         title={`${a.title} · ${a.startDate} → ${a.endDate}`}
-                                        className="absolute top-1/2 flex h-3.5 -translate-y-1/2 items-center gap-1 overflow-hidden rounded px-1 text-left text-[8px] font-medium text-white shadow-sm hover:brightness-110"
+                                        className="absolute top-1/2 flex h-3.5 -translate-y-1/2 items-center gap-1 overflow-hidden rounded px-1 text-left text-caption font-medium text-white shadow-sm hover:brightness-110"
                                         style={{ ...bar(a.startDate, a.endDate, TYPE_COLORS[a.type].solid), minWidth: 4 }}
                                       >
                                         {density === 'comfortable' && a.progress > 0 ? (
@@ -466,7 +466,7 @@ export function RoadmapPage({
                                         {rowBg(1)}
                                         <button
                                           onClick={() => toggleSubtask(a.id, s.id)}
-                                          className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-1.5 border-r border-slate-200 bg-slate-50/80 py-0.5 pl-16 pr-2 text-left backdrop-blur"
+                                          className="sticky left-0 z-20 flex w-[300px] flex-none items-center gap-2 border-r border-slate-200 bg-slate-50/80 py-0.5 pl-16 pr-2 text-left backdrop-blur"
                                         >
                                           <span
                                             className={`flex h-2.5 w-2.5 flex-none items-center justify-center rounded-[3px] border ${
@@ -475,8 +475,8 @@ export function RoadmapPage({
                                           >
                                             {s.done ? <Flag className="h-2 w-2" /> : null}
                                           </span>
-                                          <span className={`min-w-0 flex-1 truncate text-[9px] ${s.done ? 'text-slate-400 line-through' : 'text-slate-500'}`}>{s.title}</span>
-                                          <span className="flex-none text-[8px] tabular-nums text-slate-400">{s.plannedHours}h</span>
+                                          <span className={`min-w-0 flex-1 truncate text-caption ${s.done ? 'text-slate-400 line-through' : 'text-slate-500'}`}>{s.title}</span>
+                                          <span className="flex-none text-caption tabular-nums text-slate-400">{s.plannedHours}h</span>
                                         </button>
                                         <div className="relative flex-1">
                                           <div
@@ -526,7 +526,7 @@ export function RoadmapPage({
             ) : null}
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-3 py-2 text-[10px] text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-4 py-2 text-caption text-slate-500">
           <span className="flex flex-wrap items-center gap-2">
             <StatusBadge status="completed" /> delivered
             <StatusBadge status="in_progress" /> in flight
@@ -558,7 +558,7 @@ function HeaderRow({
   return (
     <div className={`flex border-b border-slate-200 ${className}`} style={{ height }}>
       <div
-        className="sticky left-0 z-20 flex flex-none items-center border-r border-slate-200 bg-inherit px-3 text-[9px] font-semibold uppercase tracking-wider text-slate-400"
+        className="sticky left-0 z-20 flex flex-none items-center border-r border-slate-200 bg-inherit px-4 text-caption font-semibold uppercase tracking-wider text-slate-400"
         style={{ width: labelWidth }}
       >
         {label}
@@ -567,7 +567,7 @@ function HeaderRow({
         {groups.map((g, i) => (
           <div
             key={`${g.label}-${i}`}
-            className="flex flex-none items-center justify-center overflow-hidden border-r border-slate-200/70 text-[9px]"
+            className="flex flex-none items-center justify-center overflow-hidden border-r border-slate-200/70 text-caption"
             style={{ width: g.span * cellW }}
             title={g.label}
           >

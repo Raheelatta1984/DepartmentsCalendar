@@ -22,13 +22,13 @@ export function TimeEntryLauncher({ open, onClose }: { open: boolean; onClose: (
         {entries.map((entry) => {
           const activity = state.activities.find((row) => row.id === entry.activityId);
           const employee = state.employees.find((row) => row.id === entry.employeeId);
-          return <button key={entry.id} type="button" onClick={() => startEdit(entry)} className="flex w-full items-center gap-3 rounded-lg border border-slate-100 p-2 text-left hover:bg-slate-50">
-            <Clock3 className="h-4 w-4 text-brand-600" /><span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold">{activity?.title ?? 'Activity'}</span><span className="text-[10px] text-slate-500">{entry.date} · {employee?.name ?? 'Employee'}</span></span><span className="text-xs font-semibold">{entry.hours}h</span><span className="text-xs text-brand-700">Edit</span>
+          return <button key={entry.id} type="button" onClick={() => startEdit(entry)} className="flex w-full items-center gap-4 rounded-lg border border-slate-100 p-2 text-left hover:bg-slate-50">
+            <Clock3 className="h-4 w-4 text-brand-600" /><span className="min-w-0 flex-1"><span className="block truncate text-caption font-semibold">{activity?.title ?? 'Activity'}</span><span className="text-caption text-slate-500">{entry.date} · {employee?.name ?? 'Employee'}</span></span><span className="text-caption font-semibold">{entry.hours}h</span><span className="text-caption text-brand-700">Edit</span>
           </button>;
         })}
         {!entries.length ? <EmptyState title="No time entries yet" description="Log actual effort against one of your activities." /> : null}
       </div>
-      {entries.length === 100 ? <p className="mt-2 text-[10px] text-slate-500">Showing the latest 100 entries. Older entries are available in Timesheets.</p> : null}
+      {entries.length === 100 ? <p className="mt-2 text-caption text-slate-500">Showing the latest 100 entries. Older entries are available in Timesheets.</p> : null}
     </Modal>
     <TimeEntryModal open={open && editorOpen} entry={editing} onClose={() => { setEditorOpen(false); setEditing(null); }} />
   </>;

@@ -56,13 +56,13 @@ export function CalendarSharingModal({ open, onClose }: { open: boolean; onClose
       footer={<Button size="sm" variant="primary" onClick={onClose}><Check className="h-3.5 w-3.5" /> Done</Button>}
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-800">
+        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-caption leading-relaxed text-emerald-800">
           <LockKeyhole className="mt-0.5 h-4 w-4 flex-none" />
           <span><strong>Private by default.</strong> You cannot see teammates’ or line managers’ calendars unless they share with you. Your own reporting leads retain management access to your work.</span>
         </div>
 
-        <Card className="!p-3">
-          <div className="grid gap-3 sm:grid-cols-2">
+        <Card className="!p-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Share with">
               <Select value={audience} onChange={(event) => { setAudience(event.target.value as typeof audience); setError(''); }}>
                 <option value="department">My department</option>
@@ -88,8 +88,8 @@ export function CalendarSharingModal({ open, onClose }: { open: boolean; onClose
               </Field>
             )}
           </div>
-          {error ? <div role="alert" className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-[11px] text-rose-700">{error}</div> : null}
-          <div className="mt-3 flex justify-end">
+          {error ? <div role="alert" className="mt-2 rounded-lg bg-rose-50 px-4 py-2 text-caption text-rose-700">{error}</div> : null}
+          <div className="mt-4 flex justify-end">
             <Button size="sm" variant="primary" onClick={save}>
               {audience === 'department' ? <Users className="h-3.5 w-3.5" /> : <UserPlus className="h-3.5 w-3.5" />}
               Share calendar
@@ -100,8 +100,8 @@ export function CalendarSharingModal({ open, onClose }: { open: boolean; onClose
         <div>
           <div className="mb-2 flex items-center justify-between gap-2">
             <div>
-              <h4 className="text-xs font-semibold text-slate-800">Active sharing grants</h4>
-              <p className="text-[10px] text-slate-500">Revoking a grant immediately removes that peer visibility.</p>
+              <h4 className="text-caption font-semibold text-slate-800">Active sharing grants</h4>
+              <p className="text-caption text-slate-500">Revoking a grant immediately removes that peer visibility.</p>
             </div>
             <Badge tone={ownShares.length ? 'good' : 'neutral'}>{ownShares.length} active</Badge>
           </div>
@@ -109,15 +109,15 @@ export function CalendarSharingModal({ open, onClose }: { open: boolean; onClose
             {ownShares.map((share) => {
               const recipient = share.employeeId ? state.employees.find((employee) => employee.id === share.employeeId) : undefined;
               return (
-                <div key={share.id} className="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5">
+                <div key={share.id} className="flex items-center gap-4 rounded-xl border border-slate-200 px-4 py-2">
                   <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                     {share.audience === 'department' ? <Building2 className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-medium text-slate-800">
+                    <div className="truncate text-caption font-medium text-slate-800">
                       {share.audience === 'department' ? department?.name : recipient?.name ?? 'Former employee'}
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-caption text-slate-500">
                       {share.audience === 'department' ? 'Everyone in my home department' : 'Only this employee'} · read-only · since {share.createdAt.slice(0, 10)}
                     </div>
                   </div>

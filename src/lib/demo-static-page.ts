@@ -83,27 +83,27 @@ export function buildDemoStaticPage(model: DemoModel, shareUrl: string): string 
   body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #f1f5f9; }
   .hero { background: linear-gradient(135deg, var(--brand) 0%, var(--brand) 55%, #0f172a 130%); color: #fff; padding: 48px 24px; }
   .hero-inner { max-width: 960px; margin: 0 auto; }
-  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
-  .tagline { margin: 0 0 12px; color: rgba(255,255,255,.85); font-size: 16px; max-width: 640px; }
-  .meta { color: rgba(255,255,255,.8); font-size: 13px; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+  .tagline { margin: 0 0 16px; color: rgba(255,255,255,.85); font-size: 14px; max-width: 640px; }
+  .meta { color: rgba(255,255,255,.8); font-size: 12px; margin-bottom: 20px; }
   .stars { color: #fde68a; letter-spacing: 2px; }
   .cta { display: inline-block; background: #fff; color: #0f172a; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px; margin-top: 8px; }
   .cta:hover { opacity: .9; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 24px; }
   .stat { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 12px 16px; }
-  .stat-v { font-size: 22px; font-weight: 800; }
-  .stat-l { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); }
+  .stat-v { font-size: 28px; font-weight: 800; }
+  .stat-l { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); }
   main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
   .screen { background: #fff; border-radius: 16px; padding: 28px; margin-bottom: 28px; box-shadow: 0 10px 30px -18px rgba(15,23,42,.35); }
   .screen-head { display: flex; gap: 14px; align-items: flex-start; }
   .num { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  h2 { margin: 0 0 4px; font-size: 22px; }
-  h3 { margin: 22px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  h2 { margin: 0 0 8px; font-size: 28px; }
+  h3 { margin: 24px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .caption { margin: 0; color: var(--muted); }
   .guide { display: flex; gap: 12px; background: var(--paper); border-radius: 12px; padding: 14px 16px; margin-top: 16px; }
-  .guide-chip { flex: none; align-self: flex-start; background: #22200f; color: #f7ecc6; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; border-radius: 6px; padding: 4px 8px; }
+  .guide-chip { flex: none; align-self: flex-start; background: #22200f; color: #f7ecc6; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; border-radius: 6px; padding: 4px 8px; }
   .guide p { margin: 4px 0 0; font-size: 14px; color: #574f2f; }
-  .guide strong { font-size: 15px; color: #2f2c18; }
+  .guide strong { font-size: 14px; color: #2f2c18; }
   ul.points { margin: 0; padding-left: 20px; color: #334155; }
   ul.points li { margin: 4px 0; }
   dl.brief { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; }
@@ -112,7 +112,7 @@ export function buildDemoStaticPage(model: DemoModel, shareUrl: string): string 
   .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .feature { background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 10px 30px -20px rgba(15,23,42,.35); }
   .feature p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-  footer { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted); font-size: 13px; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted); font-size: 12px; }
   a.link { color: var(--brand); font-weight: 600; word-break: break-all; }
 </style>
 </head>
@@ -127,10 +127,10 @@ export function buildDemoStaticPage(model: DemoModel, shareUrl: string): string 
     </div>
   </header>
   <main>
-    <h2 style="font-size:24px">Screenshots — ${model.screenshots.length} screens, full information</h2>
+    <h2 style="font-size:28px">Screenshots — ${model.screenshots.length} screens, full information</h2>
     <p style="color:var(--muted)">Live content from the ${esc(model.tenantName)} workspace. Open the <a class="link" href="${esc(shareUrl)}">live demo</a> for the pixel-perfect screens and the voiced video tour.</p>
     ${screens}
-    <h2 style="font-size:24px;margin:40px 0 16px">Why every company needs it</h2>
+    <h2 style="font-size:28px;margin:40px 0 16px">Why every company needs it</h2>
     <div class="features">${features}</div>
   </main>
   <footer>

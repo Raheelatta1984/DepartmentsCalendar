@@ -158,7 +158,7 @@ export function App() {
           onToggleMobile={() => setMobileOpen(true)}
           onGlobalSearch={() => setPaletteOpen(true)}
         />
-        <main className="mx-auto w-full min-w-0 max-w-[1560px] px-3 py-4 sm:px-5 sm:py-5">
+        <main className="mx-auto w-full min-w-0 max-w-[1560px] px-4 py-4 sm:px-6 sm:py-6">
           <WorkspaceStatus />
           {/* The guide is pinned to the top of the tab it explains, above the
               section it is describing — never a bubble in the bottom corner. */}
@@ -204,7 +204,7 @@ export function App() {
             {view === 'demo' ? <DemoPage /> : null}
             {view === 'theme-studio' ? <ThemeStudioPage /> : null}
           </div>
-          <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 py-3 text-[10px] text-slate-400">
+          <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 py-4 text-caption text-slate-400">
             <span>
               {activeTheme.portalFooter || `Orbit · activity, workload, PTO & roadmap portal for ${tenant?.name ?? state.settings.groupName}`} ·{' '}
               {state.entities.length} entities · {state.departments.length} departments · {state.employees.length} people · tenant-scoped
@@ -256,7 +256,7 @@ export function App() {
             value={paletteQuery}
             onChange={(e) => setPaletteQuery(e.target.value)}
             placeholder="Search a person, a task, a seminar…"
-            className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+            className="w-full rounded-lg border border-slate-200 py-2 pl-8 pr-4 text-body focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
           />
           {paletteQuery ? (
             <button onClick={() => setPaletteQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -265,9 +265,9 @@ export function App() {
           ) : null}
         </div>
 
-        <div className="mt-3 space-y-4">
+        <div className="mt-4 space-y-4">
           <div>
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">People</div>
+            <div className="mb-1 text-caption font-semibold uppercase tracking-wider text-slate-400">People</div>
             <div className="space-y-0.5">
               {paletteResults.employees.map((e) => (
                 <button
@@ -276,24 +276,24 @@ export function App() {
                     setEmployeeId(e.id);
                     setPaletteOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-slate-50"
+                  className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                 >
                   <Avatar name={e.name} color={e.avatarColor} size={24} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-medium text-slate-800">{e.name}</span>
-                    <span className="block truncate text-[10px] text-slate-500">
+                    <span className="block truncate text-caption font-medium text-slate-800">{e.name}</span>
+                    <span className="block truncate text-caption text-slate-500">
                       {employeeTitle(e)} · {state.departments.find((d) => d.id === e.departmentId)?.name}
                     </span>
                   </span>
                   <CornerDownLeft className="h-3 w-3 text-slate-300" />
                 </button>
               ))}
-              {paletteResults.employees.length === 0 ? <p className="px-2 text-[11px] text-slate-400">No people match.</p> : null}
+              {paletteResults.employees.length === 0 ? <p className="px-2 text-caption text-slate-400">No people match.</p> : null}
             </div>
           </div>
 
           <div>
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Activities</div>
+            <div className="mb-1 text-caption font-semibold uppercase tracking-wider text-slate-400">Activities</div>
             <div className="space-y-0.5">
               {paletteResults.activities.map((a) => {
                 const dept = state.departments.find((d) => d.id === a.departmentId);
@@ -304,14 +304,14 @@ export function App() {
                       setPaletteOpen(false);
                       openActivity(a.id);
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-slate-50"
+                    className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                   >
                     <span className="flex h-6 w-6 flex-none items-center justify-center rounded" style={{ background: `${dept?.color}18`, color: dept?.color }}>
                       <TypeIcon type={a.type} className="h-3.5 w-3.5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-medium text-slate-800">{a.title}</span>
-                      <span className="block truncate text-[10px] text-slate-500">
+                      <span className="block truncate text-caption font-medium text-slate-800">{a.title}</span>
+                      <span className="block truncate text-caption text-slate-500">
                         {dept?.name} · {a.startDate}
                         {a.startTime ? ` · ${a.startTime}` : ''} · {a.plannedHours}h
                       </span>
@@ -320,12 +320,12 @@ export function App() {
                   </button>
                 );
               })}
-              {paletteResults.activities.length === 0 ? <p className="px-2 text-[11px] text-slate-400">No activities match.</p> : null}
+              {paletteResults.activities.length === 0 ? <p className="px-2 text-caption text-slate-400">No activities match.</p> : null}
             </div>
           </div>
 
           <div>
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Go to</div>
+            <div className="mb-1 text-caption font-semibold uppercase tracking-wider text-slate-400">Go to</div>
             <div className="grid grid-cols-2 gap-1">
               {NAV_ITEMS.map((n) => (
                 <button
@@ -334,7 +334,7 @@ export function App() {
                     navigate(n.id);
                     setPaletteOpen(false);
                   }}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-left text-[11px] text-slate-600 hover:border-brand-200 hover:bg-brand-50"
+                  className="flex items-center gap-2 rounded-lg border border-slate-200 px-2 py-2 text-left text-caption text-slate-600 hover:border-brand-200 hover:bg-brand-50"
                 >
                   {n.icon}
                   {n.label}

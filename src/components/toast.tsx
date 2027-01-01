@@ -24,9 +24,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(() => ({ push }), [push]);
 
   const toneStyle: Record<ToastTone, string> = {
-    success: 'border-emerald-200 bg-white',
-    info: 'border-slate-200 bg-white',
-    error: 'border-rose-200 bg-white',
+    success: 'border-emerald-200/70 bg-white/85 backdrop-blur-md',
+    info: 'border-slate-200/80 bg-white/85 backdrop-blur-md',
+    error: 'border-rose-200/70 bg-white/85 backdrop-blur-md',
   };
   const toneIcon: Record<ToastTone, React.ReactNode> = {
     success: <CheckCircle2 className="h-4 w-4 text-emerald-500" />,
@@ -41,12 +41,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-fade-up pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3 py-2.5 shadow-lg ${toneStyle[t.tone]}`}
+            className={`animate-fade-up pointer-events-auto flex items-start gap-2 rounded-xl border px-4 py-2 shadow-lg ${toneStyle[t.tone]}`}
           >
             <span className="mt-0.5">{toneIcon[t.tone]}</span>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-slate-800">{t.title}</div>
-              {t.description ? <div className="mt-0.5 text-[11px] leading-snug text-slate-500">{t.description}</div> : null}
+              <div className="text-caption font-semibold text-slate-800">{t.title}</div>
+              {t.description ? <div className="mt-0.5 text-caption leading-snug text-slate-500">{t.description}</div> : null}
             </div>
             <button
               onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}

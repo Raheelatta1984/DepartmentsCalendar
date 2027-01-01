@@ -143,7 +143,7 @@ export function CapitalisationPage() {
       />
 
       <Card className="mb-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="Entity" hint="Each legal entity reports separately">
             <Select
               value={entityId}
@@ -175,11 +175,11 @@ export function CapitalisationPage() {
               type="month"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-body shadow-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
             />
           </Field>
-          <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-            <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-slate-400">
+          <div className="rounded-lg bg-slate-50 px-4 py-2 text-caption text-slate-600">
+            <div className="flex items-center gap-2 font-semibold uppercase tracking-wider text-slate-400">
               <Landmark className="h-3 w-3" /> Reporting basis
             </div>
             <div className="mt-1 leading-relaxed">
@@ -208,7 +208,7 @@ export function CapitalisationPage() {
         </Card>
       ) : (
         <>
-          <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard
               label="Capitalised hours"
               value={humanHours(report.capitalisedHours)}
@@ -260,20 +260,20 @@ export function CapitalisationPage() {
                   />
                 ))}
               </div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              <div className="mt-4 grid gap-2 sm:grid-cols-3">
                 {shares.map((share) => (
-                  <div key={share.label} className="rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div key={share.label} className="rounded-lg border border-slate-100 bg-slate-50/60 px-4 py-2">
+                    <div className="flex items-center gap-2 text-caption font-semibold uppercase tracking-wider text-slate-400">
                       <span className={`h-2 w-2 rounded-full ${share.tone}`} /> {share.label}
                     </div>
-                    <div className="mt-1 text-lg font-semibold tabular-nums text-slate-800">{humanHours(share.hours)}</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="mt-1 text-title font-semibold tabular-nums text-slate-800">{humanHours(share.hours)}</div>
+                    <div className="text-caption text-slate-400">
                       {Math.round((share.hours / shareTotal) * 100)}% of logged effort
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 rounded-lg border border-dashed border-slate-200 px-3 py-2 text-[11px] text-slate-500">
+              <div className="mt-4 rounded-lg border border-dashed border-slate-200 px-4 py-2 text-caption text-slate-500">
                 <strong>Reconciliation:</strong> {humanHours(report.capitalHours)} capitalised-eligible +{' '}
                 {humanHours(report.excludedProjectHours)} excluded project effort + {humanHours(report.nonProjectHours)} non-project ={' '}
                 {humanHours(report.totalHours)} logged. {report.approvedEntries} of {report.entriesCount} timesheet entries are approved.
@@ -282,37 +282,37 @@ export function CapitalisationPage() {
 
             <Card>
               <SectionHeader title="Board approval" subtitle={`${month} · ${report.entityName}`} />
-              <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+              <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-700">
+                  <span className="text-caption font-semibold text-slate-700">
                     {approval ? `Pack ${approval.period}` : 'No pack submitted yet'}
                   </span>
                   {approval ? <Badge tone={statusTone[approval.status]}>{approval.status}</Badge> : <Badge tone="neutral">draft</Badge>}
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                <div className="mt-2 grid grid-cols-2 gap-2 text-caption text-slate-600">
                   <div>
                     <div className="text-slate-400">Hours requested</div>
-                    <div className="text-sm font-semibold tabular-nums text-slate-800">
+                    <div className="text-body font-semibold tabular-nums text-slate-800">
                       {humanHours(approval?.capitalisedHours ?? report.capitalisedHours)}
                     </div>
                   </div>
                   <div>
                     <div className="text-slate-400">Value ({entityCurrency})</div>
-                    <div className="text-sm font-semibold tabular-nums text-slate-800">
+                    <div className="text-body font-semibold tabular-nums text-slate-800">
                       {currency(approval?.capitalisedCostAUD ?? report.capitalisedCost)}
                     </div>
                   </div>
                   <div>
                     <div className="text-slate-400">Utilisation</div>
-                    <div className="text-sm font-semibold tabular-nums text-slate-800">{approval?.utilisation ?? report.utilisation}%</div>
+                    <div className="text-body font-semibold tabular-nums text-slate-800">{approval?.utilisation ?? report.utilisation}%</div>
                   </div>
                   <div>
                     <div className="text-slate-400">Projects</div>
-                    <div className="text-sm font-semibold tabular-nums text-slate-800">{report.capitalProjectsInScope}</div>
+                    <div className="text-body font-semibold tabular-nums text-slate-800">{report.capitalProjectsInScope}</div>
                   </div>
                 </div>
-                {approval?.note ? <p className="mt-2 text-[10px] leading-relaxed text-slate-500">{approval.note}</p> : null}
-                <div className="mt-3 flex flex-wrap gap-2">
+                {approval?.note ? <p className="mt-2 text-caption leading-relaxed text-slate-500">{approval.note}</p> : null}
+                <div className="mt-4 flex flex-wrap gap-2">
                   <Button size="sm" variant="primary" disabled={!canDecide || approval?.status === 'approved'} onClick={submit}>
                     <Send className="h-3.5 w-3.5" />
                     {approval?.status === 'approved' ? 'Approved' : approval?.status === 'submitted' ? 'Refresh submission' : 'Submit to board'}
@@ -329,19 +329,19 @@ export function CapitalisationPage() {
                   ) : null}
                 </div>
                 {!canDecide ? (
-                  <p className="mt-2 flex items-center gap-1 text-[10px] text-slate-400">
+                  <p className="mt-2 flex items-center gap-1 text-caption text-slate-400">
                     <Lock className="h-3 w-3" /> Your role can view the pack but not submit it to the board.
                   </p>
                 ) : null}
               </div>
-              <div className="mt-3 space-y-1.5">
+              <div className="mt-4 space-y-2">
                 {state.capitalisationApprovals.slice(0, 4).map((row) => {
                   const entity = state.entities.find((item) => item.id === row.entityId);
                   return (
-                    <div key={row.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-2.5 py-1.5 text-[11px]">
+                    <div key={row.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-2 py-2 text-caption">
                       <div className="min-w-0">
                         <div className="truncate font-medium text-slate-700">{row.period} · {entity?.code ?? row.entityId}</div>
-                        <div className="truncate text-[10px] text-slate-400">
+                        <div className="truncate text-caption text-slate-400">
                           {humanHours(row.capitalisedHours)} · {currency(row.capitalisedCostAUD)}
                         </div>
                       </div>
@@ -375,12 +375,12 @@ export function CapitalisationPage() {
                   return (
                     <tr key={row.employeeId} className="hover:bg-slate-50/70">
                       <Td>
-                        <div className="text-xs font-semibold text-slate-800">{row.name}</div>
-                        <div className="text-[10px] text-slate-400">{row.projects} capital projects</div>
+                        <div className="text-caption font-semibold text-slate-800">{row.name}</div>
+                        <div className="text-caption text-slate-400">{row.projects} capital projects</div>
                       </Td>
                       <Td>
-                        <div className="text-[11px] capitalize text-slate-600">{row.role.replace('_', ' ')}</div>
-                        <div className="text-[10px] text-slate-400">{dept?.code} · {row.costCentre}</div>
+                        <div className="text-caption capitalize text-slate-600">{row.role.replace('_', ' ')}</div>
+                        <div className="text-caption text-slate-400">{dept?.code} · {row.costCentre}</div>
                       </Td>
                       <Td className="tabular-nums text-slate-600">{currency(row.costRate)}</Td>
                       <Td className="tabular-nums font-medium text-slate-800">{humanHours(row.capitalHours)}</Td>
@@ -389,11 +389,11 @@ export function CapitalisationPage() {
                       <Td className="tabular-nums text-amber-700">{humanHours(row.excludedHours)}</Td>
                       <Td className="tabular-nums text-slate-700">{humanHours(row.totalHours)}</Td>
                       <Td>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <div className="w-14">
                             <Progress value={row.capitalShare} tone={row.capitalShare >= 40 ? 'good' : row.capitalShare >= 20 ? 'warn' : 'danger'} />
                           </div>
-                          <span className="text-[10px] tabular-nums text-slate-500">{row.capitalShare}%</span>
+                          <span className="text-caption tabular-nums text-slate-500">{row.capitalShare}%</span>
                         </div>
                       </Td>
                       <Td className="tabular-nums text-slate-600">{row.utilisation}%</Td>
@@ -430,12 +430,12 @@ export function CapitalisationPage() {
                   {report.byProject.map((row) => (
                     <tr key={row.projectId} className="hover:bg-slate-50/70">
                       <Td>
-                        <div className="text-xs font-semibold text-slate-800">{row.name}</div>
-                        <div className="text-[10px] text-slate-400">{row.code} · {row.wbsCode}</div>
+                        <div className="text-caption font-semibold text-slate-800">{row.name}</div>
+                        <div className="text-caption text-slate-400">{row.code} · {row.wbsCode}</div>
                       </Td>
                       <Td>
-                        <div className="text-[11px] text-slate-600">{PROJECT_CATEGORY_LABELS[row.category] ?? row.category}</div>
-                        <div className="text-[10px] text-slate-400">{PROJECT_STAGE_LABELS[row.stage] ?? row.stage}</div>
+                        <div className="text-caption text-slate-600">{PROJECT_CATEGORY_LABELS[row.category] ?? row.category}</div>
+                        <div className="text-caption text-slate-400">{PROJECT_STAGE_LABELS[row.stage] ?? row.stage}</div>
                       </Td>
                       <Td className="tabular-nums text-slate-600">{currency(row.capexAUD)}</Td>
                       <Td className="tabular-nums text-slate-600">{Math.round(row.rate * 100)}%</Td>
@@ -444,9 +444,9 @@ export function CapitalisationPage() {
                       <Td className="tabular-nums text-slate-700">{currency(row.capitalisedCost)}</Td>
                       <Td className="tabular-nums text-slate-600">{row.resources}</Td>
                       <Td>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <div className="w-14"><Progress value={row.deliveryProgress} tone={row.deliveryProgress >= 70 ? 'good' : row.deliveryProgress >= 40 ? 'warn' : 'danger'} /></div>
-                          <span className="text-[10px] tabular-nums text-slate-500">{row.deliveryProgress}%</span>
+                          <span className="text-caption tabular-nums text-slate-500">{row.deliveryProgress}%</span>
                         </div>
                       </Td>
                     </tr>
@@ -458,7 +458,7 @@ export function CapitalisationPage() {
             <div className="space-y-4">
               <Card>
                 <SectionHeader title="Excluded effort" subtitle="Auditable reasons why hours are not capitalised" />
-                <div className="mt-3 space-y-1.5">
+                <div className="mt-4 space-y-2">
                   {Object.entries(
                     report.exclusions.reduce<Record<string, { hours: number; cost: number }>>((acc, line) => {
                       const key = EXCLUSION_LABELS[line.reason];
@@ -469,26 +469,26 @@ export function CapitalisationPage() {
                   )
                     .sort((a, b) => b[1].hours - a[1].hours)
                     .map(([label, value]) => (
-                      <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-2.5 py-1.5 text-[11px]">
+                      <div key={label} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-2 py-2 text-caption">
                         <span className="text-slate-600">{label}</span>
                         <span className="tabular-nums font-medium text-slate-800">{humanHours(value.hours)}</span>
                       </div>
                     ))}
-                  {report.exclusions.length === 0 ? <p className="text-[11px] text-slate-400">No excluded effort in this scope.</p> : null}
+                  {report.exclusions.length === 0 ? <p className="text-caption text-slate-400">No excluded effort in this scope.</p> : null}
                 </div>
               </Card>
 
               <Card>
                 <SectionHeader title="Evidence in the pack" subtitle={`Approver: ${state.capitalisation.approverRole}`} />
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-4 space-y-2">
                   {state.capitalisation.evidence.map((item) => (
-                    <li key={item} className="flex gap-2 text-[11px] leading-relaxed text-slate-600">
+                    <li key={item} className="flex gap-2 text-caption leading-relaxed text-slate-600">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-none text-emerald-500" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 flex flex-wrap gap-1">
+                <div className="mt-4 flex flex-wrap gap-1">
                   {state.capitalisation.eligiblePhases.map((phase) => (
                     <Badge key={phase} tone="good">{phase}</Badge>
                   ))}
@@ -505,10 +505,10 @@ export function CapitalisationPage() {
               <div className="flex items-start gap-2">
                 <AlertTriangle className="mt-0.5 h-4 w-4 text-amber-500" />
                 <div>
-                  <div className="text-xs font-semibold text-amber-800">
+                  <div className="text-caption font-semibold text-amber-800">
                     {report.projectsAtRisk} capital {report.projectsAtRisk === 1 ? 'project needs' : 'projects need'} PMO attention
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-amber-700">
+                  <p className="mt-0.5 text-caption leading-relaxed text-amber-700">
                     Delivery progress is behind the funded window. The board pack still reports actual capitalisable hours; the PMO action is to
                     re-baseline scope or extend the capitalisation window before the next month-end.
                   </p>

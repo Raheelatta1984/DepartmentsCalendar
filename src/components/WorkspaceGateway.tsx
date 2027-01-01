@@ -130,27 +130,27 @@ export function WorkspaceGateway({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-5">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm" aria-labelledby="workspace-title">
-        <div className="mb-5 flex items-center gap-3 text-brand-700">
-          <div className="rounded-xl bg-brand-50 p-3"><Database className="h-6 w-6" /></div>
-          <div><p className="text-sm font-semibold">Orbit</p><p className="text-xs text-slate-500">Shared department workspace</p></div>
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-6">
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm" aria-labelledby="workspace-title">
+        <div className="mb-6 flex items-center gap-4 text-brand-700">
+          <div className="rounded-xl bg-brand-50 p-4"><Database className="h-6 w-6" /></div>
+          <div><p className="text-body font-semibold">Orbit</p><p className="text-caption text-slate-500">Shared department workspace</p></div>
         </div>
-        <h1 id="workspace-title" className="text-xl font-semibold text-slate-900">
+        <h1 id="workspace-title" className="text-title font-semibold text-slate-900">
           {boot.phase === 'loading' ? 'Opening your workspace' : boot.phase === 'error' ? 'Workspace unavailable' : 'One workspace. Any device.'}
         </h1>
         {boot.phase === 'loading' ? (
-          <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Connecting securely…</p>
+          <p role="status" className="mt-4 flex items-center gap-2 text-body text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Connecting securely…</p>
         ) : boot.phase === 'error' ? (
-          <div className="mt-4 space-y-3">
-            <p role="alert" className="text-sm text-rose-700">{boot.error}</p>
+          <div className="mt-4 space-y-4">
+            <p role="alert" className="text-body text-rose-700">{boot.error}</p>
             {boot.retryable ? (
               boot.autoRetryExhausted ? (
-                <p className="text-xs leading-relaxed text-slate-500">
+                <p className="text-caption leading-relaxed text-slate-500">
                   Automatic retries paused after {MAX_AUTO_RETRIES} attempts. Check the Neon connection, schema and permissions, then choose Refresh now. Your data has not been deleted.
                 </p>
               ) : (
-                <p className="flex items-start gap-2 text-xs leading-relaxed text-slate-500">
+                <p className="flex items-start gap-2 text-caption leading-relaxed text-slate-500">
                   <RefreshCw className={`mt-0.5 h-3.5 w-3.5 flex-none ${countdown > 0 ? 'animate-spin' : ''}`} />
                   <span>
                     {countdown > 0
@@ -160,13 +160,13 @@ export function WorkspaceGateway({ children }: { children: React.ReactNode }) {
                 </p>
               )
             ) : (
-              <p className="text-xs leading-relaxed text-slate-500">This will not fix itself: check the workspace configuration, then retry.</p>
+              <p className="text-caption leading-relaxed text-slate-500">This will not fix itself: check the workspace configuration, then retry.</p>
             )}
             <div className="flex flex-wrap gap-2">
               <Button variant="primary" onClick={retryNow}><RefreshCw className="h-4 w-4" /> {boot.retryable ? 'Refresh now' : 'Try again'}</Button>
               <Button onClick={() => window.location.reload()} title="Reload the page and open the workspace again"><RotateCw className="h-4 w-4" /> Reload page</Button>
             </div>
-            <p className="text-[11px] leading-relaxed text-slate-400">
+            <p className="text-caption leading-relaxed text-slate-400">
               {boot.retryable
                 ? 'Unsaved changes stay in this tab. Automatic refresh pauses while the tab is in the background and resumes when you return.'
                 : 'Unsaved changes stay in this tab. Fixing the configuration and redeploying is the only way forward.'}
@@ -174,16 +174,16 @@ export function WorkspaceGateway({ children }: { children: React.ReactNode }) {
           </div>
         ) : (
           <form onSubmit={(event) => void submit(event)} className="mt-4 space-y-4">
-            <p className="text-sm leading-relaxed text-slate-500">Enter the password supplied by your workspace owner. Your team’s changes are stored in Neon, not on this computer.</p>
+            <p className="text-body leading-relaxed text-slate-500">Enter the password supplied by your workspace owner. Your team’s changes are stored in Neon, not on this computer.</p>
             <div>
-              <label htmlFor="workspace-password" className="mb-1 block text-xs font-medium text-slate-700">Workspace password</label>
+              <label htmlFor="workspace-password" className="mb-1 block text-caption font-medium text-slate-700">Workspace password</label>
               <Input id="workspace-password" type="password" autoComplete="current-password" required autoFocus value={password} onChange={(event) => setPassword(event.target.value)} disabled={submitting} />
             </div>
-            {boot.error ? <p role="alert" className="text-sm text-rose-700">{boot.error}</p> : null}
+            {boot.error ? <p role="alert" className="text-body text-rose-700">{boot.error}</p> : null}
             <Button type="submit" variant="primary" className="w-full" disabled={submitting || !password}>
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <LockKeyhole className="h-4 w-4" />} Open workspace
             </Button>
-            <p className="flex gap-2 text-[11px] leading-relaxed text-slate-400"><Globe2 className="mt-0.5 h-3.5 w-3.5 flex-none" /> Anyone with this password has full workspace access. Persona switching is a preview, not individual employee authentication.</p>
+            <p className="flex gap-2 text-caption leading-relaxed text-slate-400"><Globe2 className="mt-0.5 h-3.5 w-3.5 flex-none" /> Anyone with this password has full workspace access. Persona switching is a preview, not individual employee authentication.</p>
           </form>
         )}
       </section>

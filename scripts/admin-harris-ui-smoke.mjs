@@ -62,7 +62,7 @@ const setValue = async (node, next) => {
   Object.getOwnPropertyDescriptor(proto, 'value').set.call(node, next);
   await act(async () => { node.dispatchEvent(new dom.window.Event(node instanceof dom.window.HTMLSelectElement ? 'change' : 'input', { bubbles: true })); });
 };
-const tenantGrid = () => [...document.querySelectorAll('div')].find((row) => row.className === 'mt-3 grid gap-2 px-4 pb-4 sm:grid-cols-2');
+const tenantGrid = () => [...document.querySelectorAll('div')].find((row) => row.className === 'mt-4 grid gap-2 px-4 pb-4 sm:grid-cols-2');
 const tenantCard = (name) => {
   const grid = tenantGrid();
   assert.ok(grid, 'the tenant grid should render');

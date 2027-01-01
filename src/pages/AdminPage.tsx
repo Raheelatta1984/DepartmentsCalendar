@@ -265,7 +265,7 @@ export function AdminPage() {
             }
             commitReportingMove(movedId, employee.id);
           }}
-          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left select-none transition-colors ${
+          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-left select-none transition-colors ${
             dragging ? 'opacity-40' : ''
           } ${blocked ? 'border-dashed border-rose-200 bg-rose-50/30' : 'border-transparent hover:bg-slate-50/60'} ${
             canEdit && !blocked ? 'cursor-move' : ''
@@ -275,8 +275,8 @@ export function AdminPage() {
           <GripHorizontal className="h-3.5 w-3.5 flex-none text-slate-400 opacity-60" />
           <Avatar name={employee.name} color={employee.avatarColor} size={22} />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-semibold text-slate-800">{employee.name}</div>
-            <div className="truncate text-[10px] text-slate-400">{employeeTitle(employee)}</div>
+            <div className="truncate text-caption font-semibold text-slate-800">{employee.name}</div>
+            <div className="truncate text-caption text-slate-400">{employeeTitle(employee)}</div>
           </div>
           <Badge tone="neutral">{node.teamSize}</Badge>
         </div>
@@ -347,12 +347,12 @@ export function AdminPage() {
             if (drag?.kind === 'entity') reparentEntity(drag.id, entity.id);
             else if (drag?.kind === 'department') reparentDepartment(drag.id, entity.id);
           }}
-          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left cursor-move select-none transition-colors ${
+          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-left cursor-move select-none transition-colors ${
             highlight ? 'border-brand-300 bg-brand-50/60' : 'border-transparent hover:bg-slate-50/60'
           }`}
           style={{ paddingLeft: `${Math.max(0, depth - 1) * 14 + 12}px` }}
         >
-          <div className="flex items-center gap-1.5 text-slate-400">
+          <div className="flex items-center gap-2 text-slate-400">
             <GripHorizontal className="h-3.5 w-3.5 opacity-60" />
             {depth > 0 ? <div className="w-[10px]" /> : null}
           </div>
@@ -360,13 +360,13 @@ export function AdminPage() {
             {entity.type === 'group' ? <Building2 className="h-3 w-3" /> : <Landmark className="h-3 w-3" />}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-slate-800 truncate">{entity.name}</div>
-            <div className="text-[10px] text-slate-400 truncate">
+            <div className="text-caption font-semibold text-slate-800 truncate">{entity.name}</div>
+            <div className="text-caption text-slate-400 truncate">
               {entity.code} · {entity.type.replace('_', ' ')}
             </div>
           </div>
           <Badge tone="neutral">{depts.length} department{depts.length === 1 ? '' : 's'}</Badge>
-          {depth === 0 && <span className="ml-auto text-[10px] text-slate-400">Top level</span>}
+          {depth === 0 && <span className="ml-auto text-caption text-slate-400">Top level</span>}
         </div>
         {children.map((child) => (
           <OrganizationEntity key={child.id} entity={child} depth={depth + 1} />
@@ -405,18 +405,18 @@ export function AdminPage() {
             endDrag();
             // Departments are leaves: dropping onto one does nothing.
           }}
-          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left cursor-move select-none transition-colors ${
+          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-left cursor-move select-none transition-colors ${
             highlight ? 'border-brand-300 bg-brand-50/60' : 'border-transparent hover:bg-slate-50/60'
           }`}
           style={{ paddingLeft: `${depth * 14 + 12}px` }}
         >
-          <div className="flex items-center gap-1.5 text-slate-400">
+          <div className="flex items-center gap-2 text-slate-400">
             <GripHorizontal className="h-3.5 w-3.5 opacity-60" />
           </div>
           <span className="h-3 w-3 rounded-full" style={{ background: department.color }} />
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-slate-700 truncate">{department.name}</div>
-            <div className="text-[10px] text-slate-400 truncate">{department.code}</div>
+            <div className="text-caption font-semibold text-slate-700 truncate">{department.name}</div>
+            <div className="text-caption text-slate-400 truncate">{department.code}</div>
           </div>
           <Badge tone="neutral">{state.employees.filter((e) => e.departmentId === department.id).length} people</Badge>
         </div>
@@ -451,25 +451,25 @@ export function AdminPage() {
         }
       />
 
-      <div className="mb-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: <Landmark className="h-4 w-4" />, label: 'Entities', value: state.entities.length, hint: `${state.entities.filter((e) => e.type === 'company').length} companies · ${state.entities.filter((e) => e.type === 'sub_company').length} sub-companies` },
           { icon: <Layers className="h-4 w-4" />, label: 'Departments', value: state.departments.length, hint: `${state.departments.filter((d) => !d.headId).length} without a head` },
           { icon: <Users className="h-4 w-4" />, label: 'People', value: state.employees.length, hint: `${state.employees.filter((e) => e.status === 'active').length} active · ${state.employees.filter((e) => e.status === 'on_leave').length} on leave` },
           { icon: <Globe2 className="h-4 w-4" />, label: 'Holiday records', value: state.holidays.filter((h) => h.type === 'public_holiday').length, hint: `${state.countries.length} countries · ${state.settings.holidayHorizonYears}-year horizon` },
         ].map((s) => (
-          <Card key={s.label} className="!py-3">
+          <Card key={s.label} className="!py-4">
             <div className="flex items-center gap-2 text-slate-500">
-              <span className="rounded-md bg-slate-100 p-1.5">{s.icon}</span>
-              <span className="text-[10px] font-medium uppercase tracking-wider">{s.label}</span>
+              <span className="rounded-md bg-slate-100 p-2">{s.icon}</span>
+              <span className="text-caption font-medium uppercase tracking-wider">{s.label}</span>
             </div>
-            <div className="mt-1.5 text-xl font-semibold tabular-nums text-slate-900">{s.value}</div>
-            <div className="text-[10px] text-slate-400">{s.hint}</div>
+            <div className="mt-2 text-title font-semibold tabular-nums text-slate-900">{s.value}</div>
+            <div className="text-caption text-slate-400">{s.hint}</div>
           </Card>
         ))}
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <Tabs<Tab>
           tabs={[
             { id: 'tenants', label: 'Tenants & calendar scope' },
@@ -494,21 +494,21 @@ export function AdminPage() {
       </div>
 
       {tab === 'tenants' ? (
-        <div className="grid gap-3 xl:grid-cols-3">
-          <div className="space-y-3 xl:col-span-2">
+        <div className="grid gap-4 xl:grid-cols-3">
+          <div className="space-y-4 xl:col-span-2">
             {!state.settings.harrisFarmMarketEnabled ? (
               <Card className="border-brand-200 bg-brand-50/40">
-                <div className="flex items-start justify-between gap-2 p-3">
+                <div className="flex items-start justify-between gap-2 p-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="flex h-6 w-6 flex-none items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                         <Building2 className="h-3.5 w-3.5" />
                       </span>
-                      <div className="text-xs font-semibold text-slate-800">
+                      <div className="text-caption font-semibold text-slate-800">
                         Harris Farm Markets is hidden behind the Master setup switch
                       </div>
                     </div>
-                    <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                    <p className="mt-2 text-caption leading-relaxed text-slate-500">
                       The tenant, its group → company entities, IT department, people and DevOps backlog stay in the workspace, but the
                       tenant is not selectable while the switch is off. Enable it here or in Master setup → Group settings.
                     </p>
@@ -564,7 +564,7 @@ export function AdminPage() {
                   }
                 />
               </div>
-              <div className="mt-3 grid gap-2 px-4 pb-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-2 px-4 pb-4 sm:grid-cols-2">
                 {manageableTenants.map((row) => {
                   const stats = tenantStats(state, row.id);
                   const active = row.id === tenant?.id;
@@ -572,12 +572,12 @@ export function AdminPage() {
                   return (
                     <div
                       key={row.id}
-                      className={`rounded-xl border p-3 ${active ? 'border-brand-300 bg-brand-50/40' : off ? 'border-slate-200 bg-slate-50/60' : 'border-slate-200 bg-white'}`}
+                      className={`rounded-xl border p-4 ${active ? 'border-brand-300 bg-brand-50/40' : off ? 'border-slate-200 bg-slate-50/60' : 'border-slate-200 bg-white'}`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-slate-900">{row.name}</div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="truncate text-caption font-semibold text-slate-900">{row.name}</div>
+                          <div className="text-caption text-slate-500">
                             {row.code} · {row.currency} · {row.countryCode}
                           </div>
                         </div>
@@ -589,16 +589,16 @@ export function AdminPage() {
                           <Badge tone="neutral">archived</Badge>
                         )}
                       </div>
-                      <div className="mt-2 flex flex-wrap gap-1 text-[10px] text-slate-500">
+                      <div className="mt-2 flex flex-wrap gap-1 text-caption text-slate-500">
                         <Badge tone="neutral">{stats.entities} entities</Badge>
                         <Badge tone="neutral">{stats.departments} departments</Badge>
                         <Badge tone="neutral">{stats.people} people</Badge>
                       </div>
-                      <div className="mt-2 text-[10px] text-slate-600">
+                      <div className="mt-2 text-caption text-slate-600">
                         <span className="font-medium text-slate-700">Calendar:</span> {CALENDAR_SCOPE_LABELS[row.calendarScope.mode]} ·{' '}
                         {describeCalendarScope(row, state.departments)}
                       </div>
-                      <div className="text-[10px] text-slate-500">PTO entitlement {row.ptoAnnualEntitlementDays} working days / year</div>
+                      <div className="text-caption text-slate-500">PTO entitlement {row.ptoAnnualEntitlementDays} working days / year</div>
                       <div className="mt-2 flex flex-wrap gap-1">
                         <Button
                           size="sm"
@@ -648,7 +648,7 @@ export function AdminPage() {
                 subtitle={`Master setting for ${tenant?.name ?? 'this tenant'} — is the calendar implemented for one department, several departments, or all of them?`}
                 action={<Badge tone="brand">{CALENDAR_SCOPE_LABELS[scopeDraft.mode]}</Badge>}
               />
-              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              <div className="mt-4 grid gap-2 sm:grid-cols-3">
                 {(['single', 'multiple', 'all'] as CalendarScopeMode[]).map((mode) => (
                   <button
                     key={mode}
@@ -663,31 +663,31 @@ export function AdminPage() {
                         );
                       })
                     }
-                    className={`rounded-xl border p-3 text-left transition-colors ${
+                    className={`rounded-xl border p-4 text-left transition-colors ${
                       scopeDraft.mode === mode
                         ? 'border-brand-400 bg-brand-50/60 ring-1 ring-brand-200'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     } disabled:cursor-not-allowed disabled:opacity-60`}
                   >
-                    <div className="text-xs font-semibold text-slate-800">{CALENDAR_SCOPE_LABELS[mode]}</div>
-                    <div className="mt-0.5 text-[10px] leading-snug text-slate-500">{CALENDAR_SCOPE_HINTS[mode]}</div>
+                    <div className="text-caption font-semibold text-slate-800">{CALENDAR_SCOPE_LABELS[mode]}</div>
+                    <div className="mt-0.5 text-caption leading-snug text-slate-500">{CALENDAR_SCOPE_HINTS[mode]}</div>
                   </button>
                 ))}
               </div>
 
               {scopeDraft.mode !== 'all' ? (
-                <div className="mt-3 rounded-lg border border-slate-200 p-3">
-                  <div className="mb-1.5 text-[11px] font-semibold text-slate-700">
+                <div className="mt-4 rounded-lg border border-slate-200 p-4">
+                  <div className="mb-2 text-caption font-semibold text-slate-700">
                     Departments in scope {scopeDraft.mode === 'single' ? '(choose one)' : '(choose one or more)'}
                   </div>
-                  <div className="grid gap-1.5 sm:grid-cols-2">
+                  <div className="grid gap-2 sm:grid-cols-2">
                     {state.departments.map((department) => {
                       const checked = scopeDraft.departmentIds.includes(department.id);
                       const entity = state.entities.find((row) => row.id === department.entityId);
                       return (
                         <label
                           key={department.id}
-                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-1.5 text-[11px] ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-2 text-caption ${
                             checked ? 'border-brand-300 bg-brand-50/50' : 'border-slate-200'
                           }`}
                         >
@@ -713,7 +713,7 @@ export function AdminPage() {
                           />
                           <span className="h-2 w-2 rounded-full" style={{ background: department.color }} />
                           <span className="min-w-0 flex-1 truncate text-slate-700">{department.name}</span>
-                          <span className="text-[9px] text-slate-400">{entity?.code}</span>
+                          <span className="text-caption text-slate-400">{entity?.code}</span>
                         </label>
                       );
                     })}
@@ -721,18 +721,18 @@ export function AdminPage() {
                 </div>
               ) : null}
 
-              <div className="mt-3 rounded-lg bg-slate-50/70 p-2.5 text-[11px] text-slate-600">
+              <div className="mt-4 rounded-lg bg-slate-50/70 p-2 text-caption text-slate-600">
                 <div className="font-medium text-slate-700">What this controls</div>
                 Every operational screen in this tenant — command centre, calendar, activity register, roadmap, timesheets, stand-ups, projects,
                 capitalisation, PTO and performance — reads only these departments. A person’s own department is always kept so nobody is locked
                 out of their own calendar.
-                <div className="mt-1.5 text-[10px] text-slate-500">
+                <div className="mt-2 text-caption text-slate-500">
                   Live scope: {calendarDepartmentIds.length} department(s) ·{' '}
                   {state.employees.filter((employee) => calendarDepartmentIds.includes(employee.departmentId)).length} people
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Button
                   variant="primary"
                   disabled={!canEdit}
@@ -752,10 +752,10 @@ export function AdminPage() {
             </Card>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Card>
               <SectionHeader title="Isolation rules" subtitle="How a tenant is kept separate" />
-              <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-600">
+              <ul className="mt-2 space-y-2 text-caption leading-relaxed text-slate-600">
                 <li>Entities and sub-entities carry a tenant id; departments inherit it, people inherit their department’s.</li>
                 <li>Activities, timesheets, stand-ups, projects, capitalisation packs, connector health, PTO and escalations are filtered by that ownership on read and again on write.</li>
                 <li>Profile selection is limited to the active tenant, so another tenant’s people can never be impersonated.</li>
@@ -765,7 +765,7 @@ export function AdminPage() {
             </Card>
             <Card>
               <SectionHeader title="Active tenant" subtitle="What the portal is showing right now" />
-              <div className="mt-2 space-y-1.5 text-[11px] text-slate-600">
+              <div className="mt-2 space-y-2 text-caption text-slate-600">
                 <Row label="Tenant" value={tenant?.name ?? '—'} />
                 <Row label="Code" value={tenant?.code ?? '—'} />
                 <Row label="Currency" value={tenant?.currency ?? '—'} />
@@ -810,12 +810,12 @@ export function AdminPage() {
               }
             />
           </div>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[820px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Entity', 'Type', 'Parent', 'Country', 'Timezone', 'Departments', 'People', ''].map((h) => (
-                    <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                    <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                       {h}
                     </th>
                   ))}
@@ -824,36 +824,36 @@ export function AdminPage() {
               <tbody>
                 {state.entities.map((ent) => (
                   <tr key={ent.id} className="group hover:bg-slate-50/70">
-                    <td className="border-b border-slate-100 py-2.5 pl-4 pr-3">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                       <div className="flex items-center gap-2">
                         <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${ent.type === 'group' ? 'bg-brand-50 text-brand-600' : 'bg-slate-100 text-slate-500'}`}>
                           {ent.type === 'group' ? <Building2 className="h-3.5 w-3.5" /> : <Landmark className="h-3.5 w-3.5" />}
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-slate-800">{ent.name}</div>
-                          <div className="text-[10px] text-slate-400">{ent.code}{ent.industry ? ` · ${ent.industry}` : ''}</div>
+                          <div className="text-caption font-semibold text-slate-800">{ent.name}</div>
+                          <div className="text-caption text-slate-400">{ent.code}{ent.industry ? ` · ${ent.industry}` : ''}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5">
+                    <td className="border-b border-slate-100 px-4 py-2">
                       <Badge tone={ent.type === 'group' ? 'brand' : ent.type === 'company' ? 'info' : 'neutral'}>
                         {ent.type.replace('_', ' ')}
                       </Badge>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] text-slate-500">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">
                       {ent.parentId ? entityMap.get(ent.parentId)?.name ?? '—' : '—'}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] text-slate-600">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">
                       {state.countries.find((c) => c.code === ent.countryCode)?.flag} {ent.countryCode}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[10px] text-slate-500">{ent.timezone}</td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] tabular-nums text-slate-600">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{ent.timezone}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">
                       {state.departments.filter((d) => d.entityId === ent.id).length}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] tabular-nums text-slate-600">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">
                       {state.employees.filter((e) => e.entityId === ent.id).length}
                     </td>
-                    <td className="border-b border-slate-100 py-2.5 pl-2 pr-4 text-right">
+                    <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
                       <div className="flex justify-end gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
                         <button disabled={!canEdit} onClick={() => setEntityDraft(ent)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30">
                           <Pencil className="h-3.5 w-3.5" />
@@ -878,8 +878,8 @@ export function AdminPage() {
       ) : null}
 
       {tab === 'org-hierarchy' ? (
-        <div className="grid gap-3 xl:grid-cols-[260px_1fr]">
-          <div className="space-y-3">
+        <div className="grid gap-4 xl:grid-cols-[260px_1fr]">
+          <div className="space-y-4">
             <Card>
               <SectionHeader
                 title="Organization hierarchy"
@@ -909,7 +909,7 @@ export function AdminPage() {
               />
               {canEdit ? (
                 <div
-                  className="mt-3 rounded-xl border border-dashed border-slate-200 bg-white/50 p-4 text-center"
+                  className="mt-4 rounded-xl border border-dashed border-slate-200 bg-white/50 p-4 text-center"
                   onDragOver={(e) => e.preventDefault()}
                   onDragLeave={endDrag}
                   onDrop={(e) => {
@@ -918,9 +918,9 @@ export function AdminPage() {
                     if (drag?.kind === 'entity') reparentEntity(drag.id, null);
                   }}
                 >
-                  <GripHorizontal className="mb-1.5 h-4 w-4 text-slate-400" />
-                  <div className="text-xs font-semibold text-slate-700">Top level</div>
-                  <div className="text-[10px] text-slate-500">
+                  <GripHorizontal className="mb-2 h-4 w-4 text-slate-400" />
+                  <div className="text-caption font-semibold text-slate-700">Top level</div>
+                  <div className="text-caption text-slate-500">
                     Drag a company or sub-company here to make it a top-level group of companies
                   </div>
                 </div>
@@ -966,7 +966,7 @@ export function AdminPage() {
               />
             </div>
             <div
-              className={`mx-4 mt-3 rounded-xl border border-dashed px-3 py-2 text-center transition-colors ${
+              className={`mx-4 mt-4 rounded-xl border border-dashed px-4 py-2 text-center transition-colors ${
                 drag?.kind === 'person' ? 'border-brand-400 bg-brand-50/60' : 'border-slate-200 bg-slate-50/60'
               }`}
               onDragOver={(event) => {
@@ -981,12 +981,12 @@ export function AdminPage() {
                 commitReportingMove(movedId, null);
               }}
             >
-              <div className="text-[11px] font-semibold text-slate-700">Top of the hierarchy</div>
-              <div className="text-[10px] text-slate-500">
+              <div className="text-caption font-semibold text-slate-700">Top of the hierarchy</div>
+              <div className="text-caption text-slate-500">
                 {canEdit ? 'Drop a person here to remove their manager' : 'Read-only for your role'}
               </div>
             </div>
-            <div className="mt-3 overflow-x-auto pb-3">
+            <div className="mt-4 overflow-x-auto pb-4">
               <div role="tree" aria-label="Reporting lines" className="min-w-[560px] divide-y divide-slate-100/60">
                 {orgTree.map((node) => (
                   <OrganizationPerson key={node.employee.id} node={node} />
@@ -1026,12 +1026,12 @@ export function AdminPage() {
               }
             />
           </div>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[900px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Department', 'Entity', 'Head', 'Ops owner', 'Cost centre', 'People', 'Activities', ''].map((h) => (
-                    <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                    <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                       {h}
                     </th>
                   ))}
@@ -1040,34 +1040,34 @@ export function AdminPage() {
               <tbody>
                 {state.departments.map((d) => (
                   <tr key={d.id} className="group hover:bg-slate-50/70">
-                    <td className="border-b border-slate-100 py-2.5 pl-4 pr-3">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                       <div className="flex items-center gap-2">
                         <span className="h-6 w-1.5 rounded-full" style={{ background: d.color }} />
                         <div>
-                          <div className="text-xs font-semibold text-slate-800">{d.name}</div>
-                          <div className="text-[10px] text-slate-400">{d.code}</div>
+                          <div className="text-caption font-semibold text-slate-800">{d.name}</div>
+                          <div className="text-caption text-slate-400">{d.code}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] text-slate-600">{entityMap.get(d.entityId)?.name}</td>
-                    <td className="border-b border-slate-100 px-3 py-2.5">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">{entityMap.get(d.entityId)?.name}</td>
+                    <td className="border-b border-slate-100 px-4 py-2">
                       {d.headId ? (
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <Avatar name={empMap.get(d.headId)?.name ?? ''} color={empMap.get(d.headId)?.avatarColor} size={22} />
                           <div>
-                            <div className="text-[11px] font-medium text-slate-700">{empMap.get(d.headId)?.name}</div>
-                            <div className="text-[9px] capitalize text-slate-400">{employeeTitle(empMap.get(d.headId))}</div>
+                            <div className="text-caption font-medium text-slate-700">{empMap.get(d.headId)?.name}</div>
+                            <div className="text-caption capitalize text-slate-400">{employeeTitle(empMap.get(d.headId))}</div>
                           </div>
                         </div>
                       ) : (
                         <Badge tone="danger">unassigned</Badge>
                       )}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] text-slate-600">{empMap.get(d.opsOwnerId ?? '')?.name ?? '—'}</td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[10px] text-slate-500">{d.costCenter}</td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] tabular-nums text-slate-600">{state.employees.filter((e) => e.departmentId === d.id).length}</td>
-                    <td className="border-b border-slate-100 px-3 py-2.5 text-[11px] tabular-nums text-slate-600">{state.activities.filter((a) => a.departmentId === d.id).length}</td>
-                    <td className="border-b border-slate-100 py-2.5 pl-2 pr-4 text-right">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">{empMap.get(d.opsOwnerId ?? '')?.name ?? '—'}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{d.costCenter}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">{state.employees.filter((e) => e.departmentId === d.id).length}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">{state.activities.filter((a) => a.departmentId === d.id).length}</td>
+                    <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
                       <div className="flex justify-end gap-1 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
                         <button disabled={!canEdit} onClick={() => setDeptDraft(d)} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30">
                           <Pencil className="h-3.5 w-3.5" />
@@ -1110,7 +1110,7 @@ export function AdminPage() {
               </Button>
             }
           />
-          <div className="mt-4 grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
             {[...state.deliveryStreams]
               .sort((a, b) => (deptMap.get(a.departmentId)?.name ?? '').localeCompare(deptMap.get(b.departmentId)?.name ?? '') || streamPath(state.deliveryStreams, a.id).map((row) => row.name).join('/').localeCompare(streamPath(state.deliveryStreams, b.id).map((row) => row.name).join('/')))
               .map((stream) => {
@@ -1118,15 +1118,15 @@ export function AdminPage() {
                 const members = state.employees.filter((employee) => employee.streamId === stream.id || employee.supportingStreamIds?.includes(stream.id));
                 const children = state.deliveryStreams.filter((row) => row.parentId === stream.id);
                 return (
-                  <div key={stream.id} className="rounded-xl border border-slate-200 p-3" style={{ borderLeft: `4px solid ${stream.color}` }}>
+                  <div key={stream.id} className="rounded-xl border border-slate-200 p-4" style={{ borderLeft: `4px solid ${stream.color}` }}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-[10px] text-slate-400">{deptMap.get(stream.departmentId)?.name} · {streamPath(state.deliveryStreams, stream.id).slice(0, -1).map((row) => row.name).join(' / ') || 'Top level'}</div>
-                        <h3 className="truncate text-sm font-semibold text-slate-800">{stream.name}</h3>
-                        <div className="font-mono text-[10px] text-slate-400">{stream.code}</div>
+                        <div className="text-caption text-slate-400">{deptMap.get(stream.departmentId)?.name} · {streamPath(state.deliveryStreams, stream.id).slice(0, -1).map((row) => row.name).join(' / ') || 'Top level'}</div>
+                        <h3 className="truncate text-body font-semibold text-slate-800">{stream.name}</h3>
+                        <div className="font-mono text-caption text-slate-400">{stream.code}</div>
                       </div>
                       <div className="flex flex-none gap-1">
-                        <button disabled={!canEdit} aria-label={`Edit ${stream.name}`} onClick={() => setStreamDraft(stream)} className="rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"><Pencil className="h-3.5 w-3.5" /></button>
+                        <button disabled={!canEdit} aria-label={`Edit ${stream.name}`} onClick={() => setStreamDraft(stream)} className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"><Pencil className="h-3.5 w-3.5" /></button>
                         <button
                           disabled={!canEdit}
                           aria-label={`Delete ${stream.name}`}
@@ -1136,15 +1136,15 @@ export function AdminPage() {
                               ? { tone: 'error', title: 'Sub-department is still in use', description: result }
                               : { tone: 'success', title: 'Sub-department deleted' });
                           }}
-                          className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30"
+                          className="rounded p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30"
                         ><Trash2 className="h-3.5 w-3.5" /></button>
                       </div>
                     </div>
-                    <div className="mt-3 flex items-center gap-2">
+                    <div className="mt-4 flex items-center gap-2">
                       {lead ? <Avatar name={lead.name} color={lead.avatarColor} size={26} /> : <Users className="h-5 w-5 text-slate-300" />}
-                      <div><div className="text-[11px] font-medium text-slate-700">{lead?.name ?? 'No lead assigned'}</div><div className="text-[9px] text-slate-400">{lead ? employeeTitle(lead) : 'Select a lead when editing'}</div></div>
+                      <div><div className="text-caption font-medium text-slate-700">{lead?.name ?? 'No lead assigned'}</div><div className="text-caption text-slate-400">{lead ? employeeTitle(lead) : 'Select a lead when editing'}</div></div>
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-1.5"><Badge tone="neutral">{members.length} members</Badge><Badge tone="neutral">{children.length} child teams</Badge></div>
+                    <div className="mt-4 flex flex-wrap gap-2"><Badge tone="neutral">{members.length} members</Badge><Badge tone="neutral">{children.length} child teams</Badge></div>
                   </div>
                 );
               })}
@@ -1164,15 +1164,15 @@ export function AdminPage() {
               </Button>
             }
           />
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {[...state.designations].sort((a, b) => a.title.localeCompare(b.title)).map((designation) => {
               const assigned = state.employees.filter((employee) => employee.designationId === designation.id);
               return (
-                <div key={designation.id} className="rounded-xl border border-slate-200 p-3">
+                <div key={designation.id} className="rounded-xl border border-slate-200 p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0"><h3 className="truncate text-xs font-semibold text-slate-800">{designation.title}</h3><div className="mt-0.5 font-mono text-[10px] text-slate-400">{designation.code || 'NO CODE'}</div></div>
+                    <div className="min-w-0"><h3 className="truncate text-caption font-semibold text-slate-800">{designation.title}</h3><div className="mt-0.5 font-mono text-caption text-slate-400">{designation.code || 'NO CODE'}</div></div>
                     <div className="flex flex-none gap-1">
-                      <button disabled={!canEdit} aria-label={`Edit ${designation.title}`} onClick={() => setDesignationDraft(designation)} className="rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"><Pencil className="h-3.5 w-3.5" /></button>
+                      <button disabled={!canEdit} aria-label={`Edit ${designation.title}`} onClick={() => setDesignationDraft(designation)} className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30"><Pencil className="h-3.5 w-3.5" /></button>
                       <button
                         disabled={!canEdit}
                         aria-label={`Delete ${designation.title}`}
@@ -1182,11 +1182,11 @@ export function AdminPage() {
                             ? { tone: 'error', title: 'Designation is still assigned', description: result }
                             : { tone: 'success', title: 'Designation deleted' });
                         }}
-                        className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30"
+                        className="rounded p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30"
                       ><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
-                  <p className="mt-2 min-h-8 text-[10px] leading-relaxed text-slate-500">{designation.description || 'No description recorded.'}</p>
+                  <p className="mt-2 min-h-8 text-caption leading-relaxed text-slate-500">{designation.description || 'No description recorded.'}</p>
                   <Badge tone={assigned.length ? 'info' : 'neutral'}>{assigned.length} employee{assigned.length === 1 ? '' : 's'} linked</Badge>
                 </div>
               );
@@ -1234,12 +1234,12 @@ export function AdminPage() {
               </Button>
             </div>
           </div>
-          <div className="mt-3 max-h-[62vh] overflow-auto">
+          <div className="mt-4 max-h-[62vh] overflow-auto">
             <table className="w-full min-w-[1040px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Employee', 'Designation / access tier', 'Department', 'Entity', 'Reports to', 'Country', 'Weekly hrs', 'Status', ''].map((h) => (
-                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4 backdrop-blur">
+                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4 backdrop-blur">
                       {h}
                     </th>
                   ))}
@@ -1248,34 +1248,34 @@ export function AdminPage() {
               <tbody>
                 {employees.map((e) => (
                   <tr key={e.id} className="group hover:bg-slate-50/70">
-                    <td className="border-b border-slate-100 py-2 pl-4 pr-3">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                       <div className="flex items-center gap-2">
                         <Avatar name={e.name} color={e.avatarColor} size={26} />
                         <div className="min-w-0">
-                          <div className="truncate text-[11px] font-semibold text-slate-800">{e.name}</div>
-                          <div className="truncate text-[9px] text-slate-400">{e.email}</div>
+                          <div className="truncate text-caption font-semibold text-slate-800">{e.name}</div>
+                          <div className="truncate text-caption text-slate-400">{e.email}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2">
-                      <div className="text-[11px] font-medium text-slate-700">{employeeTitle(e)}</div>
+                    <td className="border-b border-slate-100 px-4 py-2">
+                      <div className="text-caption font-medium text-slate-700">{employeeTitle(e)}</div>
                       <Badge tone={e.role === 'ceo' ? 'purple' : e.role === 'head_operations' ? 'brand' : e.role === 'department_head' ? 'info' : 'neutral'}>
                         {ROLE_LABELS[e.role]} access
                       </Badge>
                       {e.employmentType === 'contractor' || e.workLocation === 'remote' ? (
-                        <div className="mt-0.5 text-[9px] text-slate-400">
+                        <div className="mt-0.5 text-caption text-slate-400">
                           {e.workLocation === 'remote' ? 'Remote' : ''}{e.workLocation === 'remote' && e.employmentType === 'contractor' ? ' · ' : ''}{e.employmentType === 'contractor' ? 'Contractor' : ''}
                         </div>
                       ) : null}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[11px] text-slate-600">{deptMap.get(e.departmentId)?.name}</td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">{entityMap.get(e.entityId)?.code}</td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[11px] text-slate-600">{empMap.get(e.managerId ?? '')?.name ?? '—'}</td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-600">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">{deptMap.get(e.departmentId)?.name}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{entityMap.get(e.entityId)?.code}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">{empMap.get(e.managerId ?? '')?.name ?? '—'}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">
                       {state.countries.find((c) => c.code === e.countryCode)?.flag} {e.countryCode}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[11px] tabular-nums text-slate-600">{e.weeklyHours}h</td>
-                    <td className="border-b border-slate-100 px-3 py-2">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">{e.weeklyHours}h</td>
+                    <td className="border-b border-slate-100 px-4 py-2">
                       <Badge tone={e.status === 'active' ? 'good' : e.status === 'on_leave' ? 'warn' : 'neutral'}>{e.status.replace('_', ' ')}</Badge>
                     </td>
                     <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
@@ -1303,7 +1303,7 @@ export function AdminPage() {
       ) : null}
 
       {tab === 'holidays' ? (
-        <div className="grid gap-3 xl:grid-cols-[1fr_320px]">
+        <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
           <Card padded={false}>
             <div className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
               <SectionHeader
@@ -1365,7 +1365,7 @@ export function AdminPage() {
                   <thead>
                     <tr>
                       {['Date', 'Day', 'Holiday', 'Type', ''].map((h) => (
-                        <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                        <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                           {h}
                         </th>
                       ))}
@@ -1374,10 +1374,10 @@ export function AdminPage() {
                   <tbody>
                     {holidaysForYear.map((h) => (
                       <tr key={h.id} className="group hover:bg-slate-50/70">
-                        <td className="border-b border-slate-100 py-2 pl-4 pr-3 text-[11px] tabular-nums text-slate-700">{h.date}</td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">{fromISO(h.date).toLocaleDateString('en-GB', { weekday: 'short' })}</td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[11px] text-slate-700">{h.name}</td>
-                        <td className="border-b border-slate-100 px-3 py-2">
+                        <td className="border-b border-slate-100 py-2 pl-4 pr-4 text-caption tabular-nums text-slate-700">{h.date}</td>
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{fromISO(h.date).toLocaleDateString('en-GB', { weekday: 'short' })}</td>
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-700">{h.name}</td>
+                        <td className="border-b border-slate-100 px-4 py-2">
                           <Badge tone={h.type === 'public_holiday' ? 'danger' : h.type === 'company_holiday' ? 'warn' : 'neutral'}>{h.type.replace('_', ' ')}</Badge>
                         </td>
                         <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
@@ -1411,17 +1411,17 @@ export function AdminPage() {
               <div className="p-4">
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {yearCoverage.map((y) => (
-                    <div key={y.year} className={`rounded-lg border p-2.5 ${y.count ? 'border-emerald-200 bg-emerald-50/50' : 'border-amber-200 bg-amber-50/50'}`}>
+                    <div key={y.year} className={`rounded-lg border p-2 ${y.count ? 'border-emerald-200 bg-emerald-50/50' : 'border-amber-200 bg-amber-50/50'}`}>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-800">{y.year}</span>
+                        <span className="text-caption font-semibold text-slate-800">{y.year}</span>
                         {y.count ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />}
                       </div>
-                      <div className="mt-1 text-[10px] text-slate-500">{y.count} public holidays recorded</div>
+                      <div className="mt-1 text-caption text-slate-500">{y.count} public holidays recorded</div>
                       {!y.count ? (
                         <button
                           disabled={!canEdit}
                           onClick={() => generateHolidays(holidayCountry, y.year)}
-                          className="mt-1 text-[10px] font-semibold text-brand-600 hover:text-brand-700"
+                          className="mt-1 text-caption font-semibold text-brand-600 hover:text-brand-700"
                         >
                           Generate now
                         </button>
@@ -1429,7 +1429,7 @@ export function AdminPage() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 rounded-lg bg-slate-50 p-2.5 text-[10px] leading-relaxed text-slate-500">
+                <p className="mt-4 rounded-lg bg-slate-50 p-2 text-caption leading-relaxed text-slate-500">
                   The horizon is set to {state.settings.holidayHorizonYears} years in Group settings. Islamic calendar dates shift roughly 11 days
                   earlier each Gregorian year; the seeded data uses published projections and flags them as tentative in the UI tooltip.
                 </p>
@@ -1439,14 +1439,14 @@ export function AdminPage() {
 
           <Card>
             <SectionHeader title="Weekly off by country" subtitle="Drives weekend shading and working-day capacity" />
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 space-y-2">
               {state.countries.map((c) => (
-                <div key={c.code} className="rounded-lg border border-slate-100 px-2.5 py-2">
+                <div key={c.code} className="rounded-lg border border-slate-100 px-2 py-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-slate-800">
+                    <span className="text-caption font-medium text-slate-800">
                       {c.flag} {c.name}
                     </span>
-                    <span className="text-[9px] text-slate-400">{c.timezone}</span>
+                    <span className="text-caption text-slate-400">{c.timezone}</span>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => (
@@ -1463,7 +1463,7 @@ export function AdminPage() {
                             ),
                           }))
                         }
-                        className={`rounded px-1.5 py-0.5 text-[9px] font-medium transition-colors ${
+                        className={`rounded px-2 py-0.5 text-caption font-medium transition-colors ${
                           c.weeklyOff.includes(i) ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
                         }`}
                       >
@@ -1479,10 +1479,10 @@ export function AdminPage() {
       ) : null}
 
       {tab === 'settings' ? (
-        <div className="grid gap-3 xl:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2">
             <SectionHeader title="Group settings" subtitle="Applied across every entity, department and calculation" />
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Group name" className="sm:col-span-2">
                 <Input value={settingsDraft.groupName} onChange={(e) => setSettingsDraft({ ...settingsDraft, groupName: e.target.value })} />
               </Field>
@@ -1520,11 +1520,11 @@ export function AdminPage() {
                   <option value={6}>Saturday</option>
                 </Select>
               </Field>
-              <div className="sm:col-span-2 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+              <div className="sm:col-span-2 rounded-lg border border-slate-200 bg-slate-50/60 p-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-slate-700">Harris Farm Markets rollout</div>
-                    <div className="mt-0.5 text-[10px] leading-snug text-slate-500">
+                    <div className="text-caption font-semibold text-slate-700">Harris Farm Markets rollout</div>
+                    <div className="mt-0.5 text-caption leading-snug text-slate-500">
                       Master switch for the Harris Farm Markets tenant and its group → company entities
                     </div>
                   </div>
@@ -1581,9 +1581,9 @@ export function AdminPage() {
                 </Button>
               </div>
             </div>
-            <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
-              <div className="text-[11px] font-semibold text-slate-700">How the score is calculated</div>
-              <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap text-[10px] leading-relaxed text-slate-500">{`utilization     = logged hours ÷ (working days × daily hours) × 100
+            <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+              <div className="text-caption font-semibold text-slate-700">How the score is calculated</div>
+              <pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-caption leading-relaxed text-slate-500">{`utilization     = logged hours ÷ (working days × daily hours) × 100
 utilizationScore = 100 − |utilization − 85| × 1.3   (clamped 0–100)
 onTimeRate       = completed activities due in period ÷ all due in period
 completionRate   = completed activities ÷ all in-period activities
@@ -1591,15 +1591,15 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
             </div>
           </Card>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Card>
               <SectionHeader title="Feeling check-in scale" subtitle={`Labels and colours for ${tenant?.name ?? 'this tenant'} · used in stand-ups and one-on-ones`} />
-              <div className="mt-3 space-y-2">{feelingDraft.map((option, index) => <div key={option.value} className="flex items-center gap-2">
-                <span className="w-4 text-xs font-semibold">{option.value}</span>
+              <div className="mt-4 space-y-2">{feelingDraft.map((option, index) => <div key={option.value} className="flex items-center gap-2">
+                <span className="w-4 text-caption font-semibold">{option.value}</span>
                 <Input aria-label={`Feeling ${option.value} label`} value={option.label} maxLength={80} onChange={(event) => setFeelingDraft((rows) => rows.map((row, i) => i === index ? { ...row, label: event.target.value } : row))} />
                 <input aria-label={`Feeling ${option.value} colour`} type="color" value={option.color} onChange={(event) => setFeelingDraft((rows) => rows.map((row, i) => i === index ? { ...row, color: event.target.value } : row))} className="h-9 w-11 rounded border border-slate-200" />
               </div>)}</div>
-              <Button className="mt-3" size="sm" variant="primary" disabled={!canEdit || !tenant || feelingDraft.some((option) => !option.label.trim())} onClick={() => {
+              <Button className="mt-4" size="sm" variant="primary" disabled={!canEdit || !tenant || feelingDraft.some((option) => !option.label.trim())} onClick={() => {
                 if (!tenant) return;
                 upsertTenant({ ...tenant, feelingScale: feelingDraft.map((option) => ({ ...option, label: option.label.trim() })) });
                 toast.push({ tone: 'success', title: 'Feeling scale saved for this tenant' });
@@ -1607,7 +1607,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
             </Card>
             <Card>
               <SectionHeader title="Workspace" subtitle={workspace.mode === 'shared' ? 'Shared Neon database' : 'Local demo storage'} />
-              <div className="mt-2 space-y-1.5 text-[11px] text-slate-600">
+              <div className="mt-2 space-y-2 text-caption text-slate-600">
                 <Row label="Entities" value={state.entities.length} />
                 <Row label="Departments" value={state.departments.length} />
                 <Row label="Employees" value={state.employees.length} />
@@ -1620,7 +1620,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
             </Card>
             {workspace.mode === 'demo' ? <Card className="border-rose-200">
               <SectionHeader title="Danger zone" subtitle="Demo data lives in this browser only" />
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+              <p className="mt-2 text-caption leading-relaxed text-slate-500">
                 Reset restores the seeded Meridian Group portfolio. In production this action maps to a schema reset and is restricted to the
                 group administrator.
               </p>
@@ -1649,16 +1649,16 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
           </div>
           <div className="mt-2 max-h-[60vh] divide-y divide-slate-100 overflow-y-auto">
             {state.auditLog.map((a) => (
-              <div key={a.id} className="flex items-start gap-2.5 px-4 py-2.5">
+              <div key={a.id} className="flex items-start gap-2 px-4 py-2">
                 <Avatar name={empMap.get(a.actorId)?.name ?? 'System'} color={empMap.get(a.actorId)?.avatarColor ?? '#94a3b8'} size={24} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-medium text-slate-800">{a.action}</span>
-                    <span className="text-[10px] text-slate-400">by {empMap.get(a.actorId)?.name ?? 'system'}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-caption font-medium text-slate-800">{a.action}</span>
+                    <span className="text-caption text-slate-400">by {empMap.get(a.actorId)?.name ?? 'system'}</span>
                   </div>
-                  <div className="text-[10px] text-slate-500">{a.detail || '—'}</div>
+                  <div className="text-caption text-slate-500">{a.detail || '—'}</div>
                 </div>
-                <span className="flex-none text-[9px] tabular-nums text-slate-400">
+                <span className="flex-none text-caption tabular-nums text-slate-400">
                   {new Date(a.at).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -1711,7 +1711,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {tenantDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Tenant name" className="sm:col-span-2">
               <Input value={tenantDraft.name} onChange={(e) => setTenantDraft({ ...tenantDraft, name: e.target.value })} placeholder="Harbourline Retail Australia" />
             </Field>
@@ -1765,7 +1765,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
                 ))}
               </Select>
             </Field>
-            <p className="text-[10px] leading-relaxed text-slate-500 sm:col-span-2">
+            <p className="text-caption leading-relaxed text-slate-500 sm:col-span-2">
               {CALENDAR_SCOPE_HINTS[tenantDraft.calendarScope.mode]} Department selection is managed in the calendar-scope panel after switching to
               this tenant.
             </p>
@@ -1798,7 +1798,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {entityDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Legal name" className="sm:col-span-2">
               <Input value={entityDraft.name} onChange={(e) => setEntityDraft({ ...entityDraft, name: e.target.value })} placeholder="e.g. Meridian Contracting LLC" />
             </Field>
@@ -1868,7 +1868,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {deptDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Department name" className="sm:col-span-2">
               <Input value={deptDraft.name} onChange={(e) => setDeptDraft({ ...deptDraft, name: e.target.value })} />
             </Field>
@@ -1898,12 +1898,12 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
                 ))}
               </Select>
             </Field>
-            <div className="sm:col-span-2 rounded-lg border border-indigo-100 bg-indigo-50/50 p-3"><Toggle checked={deptDraft.devopsEnabled ?? false} onChange={(v) => setDeptDraft({ ...deptDraft, devopsEnabled: v })} label="Enable DevOps delivery workspace" description="Adds epics, features, tickets, nested streams and effort reporting for this department. Off by default for non-IT departments." /></div>
+            <div className="sm:col-span-2 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4"><Toggle checked={deptDraft.devopsEnabled ?? false} onChange={(v) => setDeptDraft({ ...deptDraft, devopsEnabled: v })} label="Enable DevOps delivery workspace" description="Adds epics, features, tickets, nested streams and effort reporting for this department. Off by default for non-IT departments." /></div>
             <Field label="Cost centre">
               <Input value={deptDraft.costCenter} onChange={(e) => setDeptDraft({ ...deptDraft, costCenter: e.target.value })} />
             </Field>
             <Field label="Calendar colour">
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {COLORS.map((c) => (
                   <button
                     key={c}
@@ -1943,7 +1943,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {streamDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Sub-department name" className="sm:col-span-2"><Input autoFocus value={streamDraft.name} onChange={(event) => setStreamDraft({ ...streamDraft, name: event.target.value })} /></Field>
             <Field label="Unique code"><Input value={streamDraft.code} onChange={(event) => setStreamDraft({ ...streamDraft, code: event.target.value.toUpperCase() })} /></Field>
             <Field label="Department">
@@ -1964,7 +1964,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
               </Select>
             </Field>
             <Field label="Calendar colour" className="sm:col-span-2">
-              <div className="flex flex-wrap gap-1.5 pt-1">{COLORS.map((color) => <button type="button" key={color} onClick={() => setStreamDraft({ ...streamDraft, color })} className={`h-6 w-6 rounded-full ring-offset-1 ${streamDraft.color === color ? 'ring-2 ring-slate-800' : ''}`} style={{ background: color }} aria-label={`Colour ${color}`} />)}</div>
+              <div className="flex flex-wrap gap-2 pt-1">{COLORS.map((color) => <button type="button" key={color} onClick={() => setStreamDraft({ ...streamDraft, color })} className={`h-6 w-6 rounded-full ring-offset-1 ${streamDraft.color === color ? 'ring-2 ring-slate-800' : ''}`} style={{ background: color }} aria-label={`Colour ${color}`} />)}</div>
             </Field>
           </div>
         ) : null}
@@ -1994,7 +1994,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {designationDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Designation title" className="sm:col-span-2"><Input autoFocus value={designationDraft.title} onChange={(event) => setDesignationDraft({ ...designationDraft, title: event.target.value })} placeholder="e.g. D365 Stream Lead" /></Field>
             <Field label="Short code"><Input value={designationDraft.code} onChange={(event) => setDesignationDraft({ ...designationDraft, code: event.target.value.toUpperCase() })} placeholder="D365-LEAD" /></Field>
             <Field label="Employees linked"><Input value={String(state.employees.filter((employee) => employee.designationId === designationDraft.id).length)} disabled readOnly /></Field>
@@ -2029,7 +2029,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {empDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Full name">
               <Input value={empDraft.name} onChange={(e) => setEmpDraft({ ...empDraft, name: e.target.value })} />
             </Field>
@@ -2090,7 +2090,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
                   const selected = empDraft.supportingStreamIds ?? [];
                   const checked = selected.includes(stream.id);
                   return (
-                    <label key={stream.id} className="flex cursor-pointer items-center gap-2 text-[10px] text-slate-600">
+                    <label key={stream.id} className="flex cursor-pointer items-center gap-2 text-caption text-slate-600">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -2103,7 +2103,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
                     </label>
                   );
                 })}
-                {!state.deliveryStreams.some((s) => s.departmentId === empDraft.departmentId) ? <span className="text-[10px] text-slate-400">No streams configured for this department.</span> : null}
+                {!state.deliveryStreams.some((s) => s.departmentId === empDraft.departmentId) ? <span className="text-caption text-slate-400">No streams configured for this department.</span> : null}
               </div>
             </Field>
             <Field label="Engagement type">
@@ -2128,15 +2128,15 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
                 <Field label="Leadership portfolio / responsibilities" className="sm:col-span-2" hint="Free text for future operating areas; create the departments and assign them below when ready.">
                   <Textarea rows={2} value={empDraft.leadershipPortfolio ?? ''} onChange={(e) => setEmpDraft({ ...empDraft, leadershipPortfolio: e.target.value })} placeholder="Describe the executive's operational portfolio" />
                 </Field>
-                <div className="sm:col-span-2 rounded-lg border border-slate-200 p-3">
-                  <div className="text-[11px] font-medium text-slate-700">Departments in this executive portfolio</div>
-                  <div className="mt-1 text-[10px] text-slate-400">This explicit list drives the co-CEO's department reporting scope. An empty list means no operational departments are assigned yet.</div>
+                <div className="sm:col-span-2 rounded-lg border border-slate-200 p-4">
+                  <div className="text-caption font-medium text-slate-700">Departments in this executive portfolio</div>
+                  <div className="mt-1 text-caption text-slate-400">This explicit list drives the co-CEO's department reporting scope. An empty list means no operational departments are assigned yet.</div>
                   <div className="mt-2 grid gap-1 sm:grid-cols-2">
                     {state.departments.map((department) => {
                       const selected = empDraft.responsibleDepartmentIds ?? state.departments.map((row) => row.id);
                       const checked = selected.includes(department.id);
                       return (
-                        <label key={department.id} className="flex cursor-pointer items-center gap-2 text-[10px] text-slate-600">
+                        <label key={department.id} className="flex cursor-pointer items-center gap-2 text-caption text-slate-600">
                           <input
                             type="checkbox"
                             checked={checked}
@@ -2189,7 +2189,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
               </Select>
             </Field>
             <Field label="Avatar colour">
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {COLORS.map((c) => (
                   <button
                     key={c}
@@ -2230,7 +2230,7 @@ score            = 40% utilizationScore + 35% onTimeRate + 25% completionRate`}<
         }
       >
         {holidayDraft ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Country">
               <Select value={holidayDraft.countryCode} onChange={(e) => setHolidayDraft({ ...holidayDraft, countryCode: e.target.value })}>
                 {state.countries.map((c) => (

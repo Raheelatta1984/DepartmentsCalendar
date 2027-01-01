@@ -168,7 +168,7 @@ export function PerformancePage({
         }
       />
 
-      <Card className="mb-3 !py-3">
+      <Card className="mb-4 !py-4">
         <div className="flex flex-wrap items-center gap-2">
           <Tabs<PeriodKey>
             tabs={[
@@ -185,7 +185,7 @@ export function PerformancePage({
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => setFilters({ anchor: toISO(shiftAnchor(anchor, filters.period, -1)) })}>
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[150px] text-center text-xs font-medium text-slate-700">{periodLabel(anchor, filters.period)}</span>
+            <span className="min-w-[150px] text-center text-caption font-medium text-slate-700">{periodLabel(anchor, filters.period)}</span>
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => setFilters({ anchor: toISO(shiftAnchor(anchor, filters.period, 1)) })}>
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -200,7 +200,7 @@ export function PerformancePage({
               ))}
             </Select>
           </div>
-          <div className="ml-auto flex items-center gap-2 text-[10px] text-slate-500">
+          <div className="ml-auto flex items-center gap-2 text-caption text-slate-500">
             <span className="rounded-md bg-slate-100 px-2 py-1">Threshold {threshold}</span>
             <span className="rounded-md bg-slate-100 px-2 py-1">
               Range {toISO(range.start)} → {toISO(range.end)}
@@ -209,13 +209,13 @@ export function PerformancePage({
         </div>
       </Card>
 
-      <div className="mb-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Portfolio score</div>
-              <div className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{summary.score}</div>
-              <div className="mt-0.5 text-[10px] text-slate-500">
+              <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Portfolio score</div>
+              <div className="mt-1 text-display font-semibold tabular-nums text-slate-900">{summary.score}</div>
+              <div className="mt-0.5 text-caption text-slate-500">
                 {summary.score >= 85 ? 'Healthy portfolio' : summary.score >= threshold ? 'Acceptable, watch weak units' : 'Below governance threshold'}
               </div>
             </div>
@@ -223,9 +223,9 @@ export function PerformancePage({
           </div>
         </Card>
         <Card>
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Below threshold</div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-rose-600">{below.length}</div>
-          <div className="mt-0.5 text-[10px] text-slate-500">of {scores.length} departments in scope</div>
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Below threshold</div>
+          <div className="mt-1 text-display font-semibold tabular-nums text-rose-600">{below.length}</div>
+          <div className="mt-0.5 text-caption text-slate-500">of {scores.length} departments in scope</div>
           <div className="mt-2 flex flex-wrap gap-1">
             {below.slice(0, 3).map((b) => (
               <Badge key={b.dept.id} tone="danger">
@@ -235,24 +235,24 @@ export function PerformancePage({
           </div>
         </Card>
         <Card>
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Average utilization</div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{summary.utilization}%</div>
-          <div className="mt-0.5 text-[10px] text-slate-500">{workloadBand(summary.utilization).label} · target 85%</div>
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Average utilization</div>
+          <div className="mt-1 text-display font-semibold tabular-nums text-slate-900">{summary.utilization}%</div>
+          <div className="mt-0.5 text-caption text-slate-500">{workloadBand(summary.utilization).label} · target 85%</div>
           <div className="mt-2">
             <Progress value={summary.utilization} tone={summary.utilization > 110 ? 'danger' : summary.utilization < 60 ? 'warn' : 'good'} height={5} />
           </div>
         </Card>
         <Card>
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Open escalations</div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-amber-600">{openEscalations}</div>
-          <div className="mt-0.5 text-[10px] text-slate-500">{escalationList.length} logged in total</div>
-          <div className="mt-2 flex items-center gap-1 text-[10px] text-slate-500">
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Open escalations</div>
+          <div className="mt-1 text-display font-semibold tabular-nums text-amber-600">{openEscalations}</div>
+          <div className="mt-0.5 text-caption text-slate-500">{escalationList.length} logged in total</div>
+          <div className="mt-2 flex items-center gap-1 text-caption text-slate-500">
             <Mail className="h-3 w-3" /> Routed to your reporting lead
           </div>
         </Card>
       </div>
 
-      <div className="mb-3 grid gap-3 xl:grid-cols-3">
+      <div className="mb-4 grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <SectionHeader
             title="Portfolio trend"
@@ -263,7 +263,7 @@ export function PerformancePage({
               </Badge>
             }
           />
-          <div className="mt-3">
+          <div className="mt-4">
             <LineChart
               labels={series.map((s) => s.label)}
               series={[
@@ -278,7 +278,7 @@ export function PerformancePage({
         </Card>
         <Card>
           <SectionHeader title="Capacity pressure" subtitle="Planned workload vs available capacity" />
-          <div className="mt-3">
+          <div className="mt-4">
             <BarList
               items={scores
                 .slice()
@@ -293,20 +293,20 @@ export function PerformancePage({
               max={Math.max(140, ...scores.map((s) => s.score.workloadIndex))}
             />
           </div>
-          <p className="mt-3 rounded-lg bg-slate-50 p-2 text-[10px] leading-relaxed text-slate-500">
+          <p className="mt-4 rounded-lg bg-slate-50 p-2 text-caption leading-relaxed text-slate-500">
             Above 115% means the plan cannot be delivered inside contracted hours — either re-plan or approve overtime before it becomes
             missed commitments.
           </p>
         </Card>
       </div>
 
-      <Card className="mb-3" padded={false}>
+      <Card className="mb-4" padded={false}>
         <div className="px-4 pt-4">
           <SectionHeader
             title="Department performance matrix"
             subtitle="Daily, weekly, monthly, quarterly and annual scores use identical formulas, so the number always reconciles"
             action={
-              <div className="flex gap-1.5">
+              <div className="flex gap-2">
                 <Button size="sm" onClick={scan}>
                   <Sparkles className="h-3.5 w-3.5" /> Rule engine
                 </Button>
@@ -314,12 +314,12 @@ export function PerformancePage({
             }
           />
         </div>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[1040px] border-separate border-spacing-0 text-left">
             <thead>
               <tr>
                 {['Department', 'Head', 'People', 'Capacity', 'Logged', 'Utilization', 'On-time', 'Completion', 'Attendance', 'Workload', 'Score', 'Trend', 'Action'].map((h) => (
-                  <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-2.5 py-2 text-[9.5px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                  <th key={h} className="border-b border-slate-200 bg-slate-50/90 px-2 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                     {h}
                   </th>
                 ))}
@@ -336,62 +336,62 @@ export function PerformancePage({
                     className={`cursor-pointer transition-colors hover:bg-slate-50/70 ${activeDrill === dept.id ? 'bg-brand-50/40' : ''}`}
                     onClick={() => setDrillDept(dept.id)}
                   >
-                    <td className="border-b border-slate-100 py-2.5 pl-4 pr-2.5">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-2">
                       <div className="flex items-center gap-2">
                         <span className="h-6 w-1 rounded-full" style={{ background: dept.color }} />
                         <div>
-                          <div className="text-[11px] font-semibold text-slate-800">{dept.name}</div>
-                          <div className="text-[9px] text-slate-400">{dept.code}</div>
+                          <div className="text-caption font-semibold text-slate-800">{dept.name}</div>
+                          <div className="text-caption text-slate-400">{dept.code}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5">
+                    <td className="border-b border-slate-100 px-2 py-2">
                       {head ? (
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <Avatar name={head.name} color={head.avatarColor} size={20} />
-                          <span className="max-w-[90px] truncate text-[10px] text-slate-600">{head.name}</span>
+                          <span className="max-w-[90px] truncate text-caption text-slate-600">{head.name}</span>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-slate-400">—</span>
+                        <span className="text-caption text-slate-400">—</span>
                       )}
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.headcount}</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.capacityHours}h</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.loggedHours}h</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-8 text-[11px] font-semibold tabular-nums text-slate-800">{score.utilization}%</span>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.headcount}</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.capacityHours}h</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.loggedHours}h</td>
+                    <td className="border-b border-slate-100 px-2 py-2">
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 text-caption font-semibold tabular-nums text-slate-800">{score.utilization}%</span>
                         <div className="w-16">
                           <Progress value={score.utilization} tone={score.utilization > 110 ? 'danger' : score.utilization < 55 ? 'warn' : 'good'} height={4} />
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.onTimeRate}%</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.completionRate}%</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5 text-[11px] tabular-nums text-slate-600">{score.attendanceRate}%</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5">
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.onTimeRate}%</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.completionRate}%</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.attendanceRate}%</td>
+                    <td className="border-b border-slate-100 px-2 py-2">
                       <Badge tone={score.workloadIndex > 115 ? 'danger' : score.workloadIndex > 95 ? 'warn' : 'good'}>{score.workloadIndex}%</Badge>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5">
-                      <div className="flex items-center gap-1.5">
+                    <td className="border-b border-slate-100 px-2 py-2">
+                      <div className="flex items-center gap-2">
                         <ScoreRing value={score.score} size={30} stroke={4} />
-                        <span className={`text-[9px] font-semibold ${tone === 'good' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : 'text-rose-600'}`}>
+                        <span className={`text-caption font-semibold ${tone === 'good' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : 'text-rose-600'}`}>
                           {tone === 'good' ? 'ok' : tone === 'warn' ? 'watch' : 'at risk'}
                         </span>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2.5">
-                      <div className="flex items-center gap-1.5">
+                    <td className="border-b border-slate-100 px-2 py-2">
+                      <div className="flex items-center gap-2">
                         <div className="w-14">
                           <Sparkline data={spark} color={tone === 'good' ? '#10b981' : tone === 'warn' ? '#f59e0b' : '#ef4444'} height={20} />
                         </div>
-                        <span className={`text-[10px] font-medium ${score.trend >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        <span className={`text-caption font-medium ${score.trend >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                           {score.trend >= 0 ? '+' : ''}
                           {score.trend}
                         </span>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 py-2.5 pl-2 pr-4">
+                    <td className="border-b border-slate-100 py-2 pl-2 pr-4">
                       {score.score < threshold ? (
                         <button
                           onClick={(e) => {
@@ -416,12 +416,12 @@ export function PerformancePage({
                             if (error) toast.push({ tone: 'error', title: 'Escalation not raised', description: error });
                             else toast.push({ tone: 'success', title: `${dept.name} escalated`, description: `Routed to your reporting lead with an urgent follow-up activity.` });
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-1.5 py-1 text-[9px] font-semibold text-rose-600 hover:bg-rose-100"
+                          className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-2 py-1 text-caption font-semibold text-rose-600 hover:bg-rose-100"
                         >
                           <Mail className="h-2.5 w-2.5" /> escalate
                         </button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[9px] text-emerald-600">
+                        <span className="inline-flex items-center gap-1 text-caption text-emerald-600">
                           <Check className="h-2.5 w-2.5" /> compliant
                         </span>
                       )}
@@ -433,13 +433,13 @@ export function PerformancePage({
           </table>
         </div>
         {scanResult ? (
-          <div className="border-t border-slate-100 bg-slate-50 px-4 py-2 text-[10px] text-slate-500">
+          <div className="border-t border-slate-100 bg-slate-50 px-4 py-2 text-caption text-slate-500">
             Last scan: {scanResult.checked} department(s) below threshold · {scanResult.created} new escalation(s) created.
           </div>
         ) : null}
       </Card>
 
-      <div className="mb-3 grid gap-3 xl:grid-cols-3">
+      <div className="mb-4 grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" padded={false}>
           <div className="px-4 pt-4">
             <SectionHeader
@@ -448,12 +448,12 @@ export function PerformancePage({
               action={<SearchInput value={employeeQuery} onChange={setEmployeeQuery} placeholder="Find employee" className="w-[170px]" />}
             />
           </div>
-          <div className="mt-3 max-h-[360px] overflow-auto">
+          <div className="mt-4 max-h-[360px] overflow-auto">
             <table className="w-full min-w-[680px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Employee', 'Role', 'Planned', 'Logged', 'Utilization', 'On-time', 'Score', ''].map((h) => (
-                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-2.5 py-2 text-[9.5px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-2 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                       {h}
                     </th>
                   ))}
@@ -462,21 +462,21 @@ export function PerformancePage({
               <tbody>
                 {drillMembers.map(({ emp, score }) => (
                   <tr key={emp.id} className="hover:bg-slate-50/70">
-                    <td className="border-b border-slate-100 py-2 pl-4 pr-2.5">
-                      <div className="flex items-center gap-1.5">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-2">
+                      <div className="flex items-center gap-2">
                         <Avatar name={emp.name} color={emp.avatarColor} size={22} />
                         <div className="min-w-0">
-                          <div className="max-w-[130px] truncate text-[11px] font-medium text-slate-800">{emp.name}</div>
-                          <div className="text-[9px] text-slate-400">{emp.code} · {emp.countryCode}</div>
+                          <div className="max-w-[130px] truncate text-caption font-medium text-slate-800">{emp.name}</div>
+                          <div className="text-caption text-slate-400">{emp.code} · {emp.countryCode}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2 text-[10px] text-slate-500">{employeeTitle(emp)}</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2 text-[11px] tabular-nums text-slate-600">{score.plannedHours}h</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2 text-[11px] tabular-nums text-slate-600">{score.loggedHours}h</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className={`w-8 text-[11px] font-semibold tabular-nums ${score.utilization > 110 ? 'text-rose-600' : score.utilization < 50 ? 'text-amber-600' : 'text-slate-800'}`}>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption text-slate-500">{employeeTitle(emp)}</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.plannedHours}h</td>
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.loggedHours}h</td>
+                    <td className="border-b border-slate-100 px-2 py-2">
+                      <div className="flex items-center gap-2">
+                        <span className={`w-8 text-caption font-semibold tabular-nums ${score.utilization > 110 ? 'text-rose-600' : score.utilization < 50 ? 'text-amber-600' : 'text-slate-800'}`}>
                           {score.utilization}%
                         </span>
                         <div className="w-14">
@@ -484,8 +484,8 @@ export function PerformancePage({
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-2.5 py-2 text-[11px] tabular-nums text-slate-600">{score.onTimeRate}%</td>
-                    <td className="border-b border-slate-100 px-2.5 py-2">
+                    <td className="border-b border-slate-100 px-2 py-2 text-caption tabular-nums text-slate-600">{score.onTimeRate}%</td>
+                    <td className="border-b border-slate-100 px-2 py-2">
                       <ScoreRing value={score.score} size={28} stroke={4} />
                     </td>
                     <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
@@ -543,17 +543,17 @@ export function PerformancePage({
         }
       >
         {preview ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div className="rounded-lg border border-slate-200">
-              <div className="grid grid-cols-[56px_1fr] gap-x-2 gap-y-1 border-b border-slate-100 px-3 py-2 text-[11px]">
+              <div className="grid grid-cols-[56px_1fr] gap-x-2 gap-y-1 border-b border-slate-100 px-4 py-2 text-caption">
                 <span className="text-slate-400">To</span>
                 <span className="text-slate-800">{preview.to || '—'}</span>
                 <span className="text-slate-400">Subject</span>
                 <span className="font-medium text-slate-900">{preview.subject}</span>
               </div>
-              <pre className="whitespace-pre-wrap px-3 py-3 text-[11px] leading-relaxed text-slate-700">{preview.body}</pre>
+              <pre className="whitespace-pre-wrap px-4 py-4 text-caption leading-relaxed text-slate-700">{preview.body}</pre>
             </div>
-            <div className="flex items-start gap-2 rounded-lg bg-brand-50 px-3 py-2 text-[10px] text-brand-800">
+            <div className="flex items-start gap-2 rounded-lg bg-brand-50 px-4 py-2 text-caption text-brand-800">
               <AlertTriangle className="mt-0.5 h-3 w-3 flex-none" />
               This sandbox does not send email. In production the same payload is delivered through Microsoft Graph <code>sendMail</code> or a
               transactional provider (Resend / SendGrid) from a serverless function — see docs/ARCHITECTURE.md.
