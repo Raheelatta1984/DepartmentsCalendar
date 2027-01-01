@@ -259,7 +259,7 @@ export function Dashboard({
       />
 
       {/* Filter bar */}
-      <Card className="mb-4 !py-3">
+      <Card className="mb-6 !py-4">
         <div className="flex flex-wrap items-center gap-2">
           <Tabs<PeriodKey>
             guideSkip
@@ -281,7 +281,7 @@ export function Dashboard({
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[152px] text-center text-xs font-medium text-slate-700">{periodLabel(anchor, filters.period)}</span>
+            <span className="min-w-[152px] text-center text-caption font-medium text-slate-700">{periodLabel(anchor, filters.period)}</span>
             <button
               className="rounded p-1 text-slate-400 hover:bg-slate-50 hover:text-slate-700"
               onClick={() => setFilters({ anchor: toISO(shiftAnchor(anchor, filters.period, 1)) })}
@@ -319,13 +319,13 @@ export function Dashboard({
               ))}
             </Select>
           </div>
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] text-slate-500">
+          <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-caption text-slate-500">
             <Building2 className="h-3 w-3 text-slate-400" />
             <span className="font-medium text-slate-700">{selectedEntity ? selectedEntity.code : 'Group'}</span>
             <span className="text-slate-300">·</span>
             <span>{entityDepartments.length} departments</span>
           </div>
-          <div className="ml-auto flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+          <div className="ml-auto flex flex-wrap items-center gap-2 text-caption text-slate-500">
             <span className="flex items-center gap-1">
               <Users className="h-3 w-3" /> {summary.headcount} people
             </span>
@@ -344,7 +344,7 @@ export function Dashboard({
       </Card>
 
       {/* KPI row */}
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
           label="Delivery score"
           value={summary.score}
@@ -387,7 +387,7 @@ export function Dashboard({
       </div>
 
       {/* Daily stand-up pulse — high-level department summary + callouts */}
-      <Card className="mb-4" padded={false}>
+      <Card className="mb-6" padded={false}>
         <div className="px-4 pt-4">
           <SectionHeader
             title="Daily stand-up pulse"
@@ -400,14 +400,14 @@ export function Dashboard({
           />
         </div>
         {isStandupViewer ? (
-          <div className="max-h-[340px] overflow-y-auto px-2 pb-3 pt-2">
+          <div className="max-h-[340px] overflow-y-auto px-2 pb-4 pt-2">
             <table className="w-full min-w-[720px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Department', 'Head', 'Submission today', 'Pending', 'Blockers', 'Support callouts', ''].map((h) => (
                     <th
                       key={h}
-                      className="border-b border-slate-200 bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
+                      className="border-b border-slate-200 bg-white px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
                     >
                       {h}
                     </th>
@@ -426,26 +426,26 @@ export function Dashboard({
                       className="cursor-pointer transition-colors hover:bg-slate-50/80"
                       onClick={() => openStandupDepartment(dept.id)}
                     >
-                      <td className="border-b border-slate-100 py-2.5 pl-4 pr-3">
+                      <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                         <div className="flex items-center gap-2">
                           <span className="h-7 w-1 rounded-full" style={{ background: dept.color }} />
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-semibold text-slate-800">{dept.name}</div>
-                            <div className="text-[10px] text-slate-400">{dept.code}</div>
+                            <div className="truncate text-caption font-semibold text-slate-800">{dept.name}</div>
+                            <div className="text-caption text-slate-400">{dept.code}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         {head ? (
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             <Avatar name={head.name} color={head.avatarColor} size={22} />
-                            <span className="max-w-[110px] truncate text-[11px] text-slate-600">{head.name}</span>
+                            <span className="max-w-[110px] truncate text-caption text-slate-600">{head.name}</span>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-slate-400">Unassigned</span>
+                          <span className="text-caption text-slate-400">Unassigned</span>
                         )}
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         <div className="flex items-center gap-2">
                           <div className="w-28">
                             <Progress
@@ -454,40 +454,40 @@ export function Dashboard({
                               height={5}
                             />
                           </div>
-                          <span className="text-[11px] font-semibold tabular-nums text-slate-700">
+                          <span className="text-caption font-semibold tabular-nums text-slate-700">
                             {pulse.submittedCount}/{pulse.memberCount}
                           </span>
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5 text-xs tabular-nums">
+                      <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums">
                         {pending > 0 ? <Badge tone="warn">{pending} pending</Badge> : <Badge tone="good">All in</Badge>}
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         {pulse.blockerCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-medium text-rose-600">
+                          <span className="inline-flex items-center gap-1 rounded bg-rose-50 px-2 py-0.5 text-caption font-medium text-rose-600">
                             <AlertTriangle className="h-3 w-3" /> {pulse.blockerCount}
                           </span>
                         ) : (
-                          <span className="text-[11px] text-slate-300">—</span>
+                          <span className="text-caption text-slate-300">—</span>
                         )}
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         {pulse.openSupportCount > 0 ? (
-                          <span className="inline-flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-medium text-sky-600">
+                          <span className="inline-flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1 rounded bg-sky-50 px-2 py-0.5 text-caption font-medium text-sky-600">
                               <LifeBuoy className="h-3 w-3" /> {pulse.openSupportCount}
                             </span>
                             {pulse.crossFunctionalCount > 0 ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-violet-50 px-1.5 py-0.5 text-[10px] font-medium text-violet-600">
+                              <span className="inline-flex items-center gap-1 rounded bg-violet-50 px-2 py-0.5 text-caption font-medium text-violet-600">
                                 <Megaphone className="h-3 w-3" /> {pulse.crossFunctionalCount} cross
                               </span>
                             ) : null}
                           </span>
                         ) : (
-                          <span className="text-[11px] text-slate-300">—</span>
+                          <span className="text-caption text-slate-300">—</span>
                         )}
                       </td>
-                      <td className="border-b border-slate-100 py-2.5 pl-2 pr-4 text-right">
+                      <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
                         <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
                       </td>
                     </tr>
@@ -510,14 +510,14 @@ export function Dashboard({
             <button
               type="button"
               onClick={() => onNavigate('standups')}
-              className="flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-left transition-colors hover:border-brand-200 hover:bg-brand-50/50"
+              className="flex w-full items-center gap-4 rounded-lg border border-slate-200 bg-slate-50/60 px-4 py-2 text-left transition-colors hover:border-brand-200 hover:bg-brand-50/50"
             >
               <span className="rounded-lg bg-brand-50 p-2 text-brand-600">
                 <MessagesSquare className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-slate-800">Your stand-up for {prettyDate(today)}</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-caption font-semibold text-slate-800">Your stand-up for {prettyDate(today)}</div>
+                <div className="text-caption text-slate-500">
                   {myStandup?.status === 'submitted'
                     ? 'Submitted — leadership can see your update, blockers and action items.'
                     : myStandup
@@ -534,13 +534,13 @@ export function Dashboard({
       </Card>
 
       {/* Trend + mix */}
-      <div className="mb-4 grid gap-3 xl:grid-cols-3">
+      <div className="mb-4 grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <SectionHeader
             title="Group performance trend"
             subtitle={`Delivery score, utilization and on-time rate by ${filters.period} · last 8 periods`}
             action={
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <Badge tone="brand">score {summary.score}</Badge>
                 <Badge tone={summary.trend >= 0 ? 'good' : 'danger'}>
                   {summary.trend >= 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
@@ -549,7 +549,7 @@ export function Dashboard({
               </div>
             }
           />
-          <div className="mt-3">
+          <div className="mt-4">
             <LineChart
               labels={series.map((s) => s.label)}
               series={[
@@ -578,17 +578,17 @@ export function Dashboard({
             />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-slate-50 px-2.5 py-2">
-              <div className="text-[10px] uppercase tracking-wider text-slate-400">Meetings & sessions</div>
-              <div className="mt-0.5 text-sm font-semibold text-slate-800">
+            <div className="rounded-lg bg-slate-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-slate-400">Meetings & sessions</div>
+              <div className="mt-0.5 text-body font-semibold text-slate-800">
                 {humanHours(
                   mix.filter((m) => ['meeting', 'session', 'seminar'].includes(m.type)).reduce((a, b) => a + b.hours, 0),
                 )}
               </div>
             </div>
-            <div className="rounded-lg bg-slate-50 px-2.5 py-2">
-              <div className="text-[10px] uppercase tracking-wider text-slate-400">Execution tasks</div>
-              <div className="mt-0.5 text-sm font-semibold text-slate-800">
+            <div className="rounded-lg bg-slate-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-slate-400">Execution tasks</div>
+              <div className="mt-0.5 text-body font-semibold text-slate-800">
                 {humanHours(
                   mix.filter((m) => ['task', 'follow_up', 'audit', 'site_visit'].includes(m.type)).reduce((a, b) => a + b.hours, 0),
                 )}
@@ -599,7 +599,7 @@ export function Dashboard({
       </div>
 
       {/* Department scorecard + attention */}
-      <div className="mb-4 grid gap-3 xl:grid-cols-3">
+      <div className="mb-4 grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" padded={false}>
           <div className="px-4 pt-4">
             <SectionHeader
@@ -612,14 +612,14 @@ export function Dashboard({
               }
             />
           </div>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Department', 'Head', 'People', 'Workload (logged / capacity)', 'Utilization', 'On-time', 'Score', ''].map((h) => (
                     <th
                       key={h}
-                      className="border-b border-slate-200 bg-slate-50/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
+                      className="border-b border-slate-200 bg-slate-50/80 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
                     >
                       {h}
                     </th>
@@ -640,41 +640,41 @@ export function Dashboard({
                         onNavigate('calendar');
                       }}
                     >
-                      <td className="border-b border-slate-100 py-2.5 pl-4 pr-3">
+                      <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                         <div className="flex items-center gap-2">
                           <span className="h-7 w-1 rounded-full" style={{ background: dept.color }} />
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-semibold text-slate-800">{dept.name}</div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="truncate text-caption font-semibold text-slate-800">{dept.name}</div>
+                            <div className="text-caption text-slate-400">
                               {dept.code} · {entityMap.get(dept.entityId)?.code}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         {head ? (
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             <Avatar name={head.name} color={head.avatarColor} size={22} />
-                            <span className="max-w-[110px] truncate text-[11px] text-slate-600">{head.name}</span>
+                            <span className="max-w-[110px] truncate text-caption text-slate-600">{head.name}</span>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-slate-400">Unassigned</span>
+                          <span className="text-caption text-slate-400">Unassigned</span>
                         )}
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5 text-xs tabular-nums text-slate-600">{score.headcount}</td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
-                        <div className="text-[11px] tabular-nums text-slate-600">
+                      <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">{score.headcount}</td>
+                      <td className="border-b border-slate-100 px-4 py-2">
+                        <div className="text-caption tabular-nums text-slate-600">
                           {score.loggedHours}h <span className="text-slate-300">/</span> {score.capacityHours}h
                         </div>
                         <div className="mt-1 w-28">
                           <Progress value={score.utilization} tone={score.utilization > 110 ? 'danger' : score.utilization < 55 ? 'warn' : 'good'} height={4} />
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-9 text-xs font-semibold tabular-nums text-slate-700">{score.utilization}%</span>
+                          <span className="w-9 text-caption font-semibold tabular-nums text-slate-700">{score.utilization}%</span>
                           <span
-                            className={`rounded px-1 py-0.5 text-[9px] font-medium ${
+                            className={`rounded px-1 py-0.5 text-caption font-medium ${
                               workloadBand(score.utilization).tone === 'good'
                                 ? 'bg-emerald-50 text-emerald-600'
                                 : workloadBand(score.utilization).tone === 'warn'
@@ -686,23 +686,23 @@ export function Dashboard({
                           </span>
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
-                        <div className="flex items-center gap-1 text-xs tabular-nums text-slate-600">
+                      <td className="border-b border-slate-100 px-4 py-2">
+                        <div className="flex items-center gap-1 text-caption tabular-nums text-slate-600">
                           {score.onTimeRate}%
                           {score.overdueActivities > 0 ? (
-                            <span className="rounded bg-rose-50 px-1 text-[9px] font-medium text-rose-600">{score.overdueActivities} late</span>
+                            <span className="rounded bg-rose-50 px-1 text-caption font-medium text-rose-600">{score.overdueActivities} late</span>
                           ) : null}
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-2.5">
-                        <div className="flex items-center gap-1.5">
+                      <td className="border-b border-slate-100 px-4 py-2">
+                        <div className="flex items-center gap-2">
                           <ScoreRing value={score.score} size={34} stroke={4} />
-                          <span className={`text-[10px] font-semibold ${tone === 'good' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : 'text-rose-600'}`}>
+                          <span className={`text-caption font-semibold ${tone === 'good' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : 'text-rose-600'}`}>
                             {tone === 'good' ? 'Healthy' : tone === 'warn' ? 'Watch' : 'At risk'}
                           </span>
                         </div>
                       </td>
-                      <td className="border-b border-slate-100 py-2.5 pl-2 pr-4 text-right">
+                      <td className="border-b border-slate-100 py-2 pl-2 pr-4 text-right">
                         <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
                       </td>
                     </tr>
@@ -721,19 +721,19 @@ export function Dashboard({
           ) : null}
         </Card>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Card>
             <SectionHeader
               title="Attention queue"
               subtitle={`Departments under the ${threshold} threshold`}
               action={<Badge tone="danger">{belowThreshold.length}</Badge>}
             />
-            <div className="mt-3 space-y-2">
+            <div className="mt-4 space-y-2">
               {belowThreshold.length === 0 ? (
-                <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 px-3 py-4 text-center">
+                <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 px-4 py-4 text-center">
                   <CheckCircle2 className="mx-auto mb-1 h-4 w-4 text-emerald-500" />
-                  <div className="text-xs font-medium text-emerald-800">All departments above threshold</div>
-                  <div className="mt-0.5 text-[10px] text-emerald-600">Nothing needs the Head of Operations' attention this period.</div>
+                  <div className="text-caption font-medium text-emerald-800">All departments above threshold</div>
+                  <div className="mt-0.5 text-caption text-emerald-600">Nothing needs the Head of Operations' attention this period.</div>
                 </div>
               ) : (
                 belowThreshold.slice(0, 4).map((score) => {
@@ -741,26 +741,26 @@ export function Dashboard({
                   const head = empMap.get(dept.headId ?? '');
                   const coo = state.employees.find((e) => e.role === 'head_operations');
                   return (
-                    <div key={dept.id} className="rounded-lg border border-rose-100 bg-rose-50/40 p-2.5">
+                    <div key={dept.id} className="rounded-lg border border-rose-100 bg-rose-50/40 p-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-slate-800">{dept.name}</div>
-                          <div className="mt-0.5 text-[10px] text-slate-500">
+                          <div className="truncate text-caption font-semibold text-slate-800">{dept.name}</div>
+                          <div className="mt-0.5 text-caption text-slate-500">
                             Score <span className="font-semibold text-rose-600">{score.score}</span> · utilization {score.utilization}% ·{' '}
                             {score.overdueActivities} overdue
                           </div>
-                          <div className="mt-1 flex items-center gap-1 text-[10px] text-slate-500">
+                          <div className="mt-1 flex items-center gap-1 text-caption text-slate-500">
                             <Mail className="h-2.5 w-2.5" />
                             To {empMap.get(scope.user.managerId ?? '')?.name ?? 'No reporting lead configured'}
                           </div>
                         </div>
                         <ScoreRing value={score.score} size={32} stroke={4} />
                       </div>
-                      <div className="mt-2 flex gap-1.5">
+                      <div className="mt-2 flex gap-2">
                         <Button
                           size="sm"
                           variant="primary"
-                          className="!px-2 !py-1 !text-[10px]"
+                          className="!px-2 !py-1 !text-caption"
                           onClick={() => raiseEscalation(dept)}
                           disabled={escalating === dept.id}
                         >
@@ -768,7 +768,7 @@ export function Dashboard({
                         </Button>
                         <Button
                           size="sm"
-                          className="!px-2 !py-1 !text-[10px]"
+                          className="!px-2 !py-1 !text-caption"
                           onClick={() => {
                             setFilters({ departmentId: dept.id });
                             onNavigate('calendar');
@@ -795,8 +795,8 @@ export function Dashboard({
                 >
                   <Avatar name={employee.name} color={employee.avatarColor} size={24} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[11px] font-medium text-slate-800">{employee.name}</div>
-                    <div className="text-[10px] text-slate-400">{deptMap.get(employee.departmentId)?.code} · over capacity</div>
+                    <div className="truncate text-caption font-medium text-slate-800">{employee.name}</div>
+                    <div className="text-caption text-slate-400">{deptMap.get(employee.departmentId)?.code} · over capacity</div>
                   </div>
                   <Badge tone="danger">{score.utilization}%</Badge>
                 </button>
@@ -809,14 +809,14 @@ export function Dashboard({
                 >
                   <Avatar name={employee.name} color={employee.avatarColor} size={24} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[11px] font-medium text-slate-800">{employee.name}</div>
-                    <div className="text-[10px] text-slate-400">{deptMap.get(employee.departmentId)?.code} · low logged effort</div>
+                    <div className="truncate text-caption font-medium text-slate-800">{employee.name}</div>
+                    <div className="text-caption text-slate-400">{deptMap.get(employee.departmentId)?.code} · low logged effort</div>
                   </div>
                   <Badge tone="warn">{score.utilization}%</Badge>
                 </button>
               ))}
               {overloaded.length === 0 && idle.length === 0 ? (
-                <p className="py-3 text-center text-[11px] text-slate-400">Workload balanced across the team.</p>
+                <p className="py-4 text-center text-caption text-slate-400">Workload balanced across the team.</p>
               ) : null}
             </div>
           </Card>
@@ -824,14 +824,14 @@ export function Dashboard({
       </div>
 
       {/* Today + workload bars */}
-      <div className="grid gap-3 xl:grid-cols-3">
+      <div className="grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" padded={false}>
           <div className="px-4 pt-4">
             <SectionHeader
               title={`Today across ${entityScopeName}`}
               subtitle={`${todaysActivities.length} activities · ${humanHours(todaysActivities.reduce((a, b) => a + b.plannedHours, 0))} planned on ${prettyDate(today)}`}
               action={
-                <div className="flex gap-1.5">
+                <div className="flex gap-2">
                   <Button size="sm" variant="ghost" onClick={() => onNavigate('calendar')}>
                     Calendar <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
@@ -842,7 +842,7 @@ export function Dashboard({
               }
             />
           </div>
-          <div className="mt-2 max-h-[360px] overflow-y-auto px-2 pb-3">
+          <div className="mt-2 max-h-[360px] overflow-y-auto px-2 pb-4">
             {todaysActivities.length === 0 ? (
               <div className="p-4">
                 <EmptyState
@@ -868,10 +868,10 @@ export function Dashboard({
           </div>
         </Card>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Card>
             <SectionHeader title="Logged effort by department" subtitle="Hours recorded in the selected period" />
-            <div className="mt-3">
+            <div className="mt-4">
               <BarList
                 items={deptScores
                   .slice()
@@ -893,29 +893,29 @@ export function Dashboard({
               title="Calendar sync health"
               subtitle="Outlook (Graph) and Google Calendar connectors"
               action={
-                <button onClick={() => onNavigate('integrations')} className="text-[11px] font-medium text-brand-600 hover:text-brand-700">
+                <button onClick={() => onNavigate('integrations')} className="text-caption font-medium text-brand-600 hover:text-brand-700">
                   Manage
                 </button>
               }
             />
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-sky-50/70 px-2 py-2.5">
-                <div className="text-[10px] font-medium uppercase tracking-wider text-sky-700/70">Outlook</div>
-                <div className="mt-0.5 text-lg font-semibold tabular-nums text-sky-800">{outlook}</div>
-                <div className="text-[9px] text-sky-600/70">connected</div>
+            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-lg bg-sky-50/70 px-2 py-2">
+                <div className="text-caption font-medium uppercase tracking-wider text-sky-700/70">Outlook</div>
+                <div className="mt-0.5 text-title font-semibold tabular-nums text-sky-800">{outlook}</div>
+                <div className="text-caption text-sky-600/70">connected</div>
               </div>
-              <div className="rounded-lg bg-emerald-50/70 px-2 py-2.5">
-                <div className="text-[10px] font-medium uppercase tracking-wider text-emerald-700/70">Google</div>
-                <div className="mt-0.5 text-lg font-semibold tabular-nums text-emerald-800">{google}</div>
-                <div className="text-[9px] text-emerald-600/70">connected</div>
+              <div className="rounded-lg bg-emerald-50/70 px-2 py-2">
+                <div className="text-caption font-medium uppercase tracking-wider text-emerald-700/70">Google</div>
+                <div className="mt-0.5 text-title font-semibold tabular-nums text-emerald-800">{google}</div>
+                <div className="text-caption text-emerald-600/70">connected</div>
               </div>
-              <div className="rounded-lg bg-rose-50/70 px-2 py-2.5">
-                <div className="text-[10px] font-medium uppercase tracking-wider text-rose-700/70">Failed</div>
-                <div className="mt-0.5 text-lg font-semibold tabular-nums text-rose-800">{failedSyncs}</div>
-                <div className="text-[9px] text-rose-600/70">need retry</div>
+              <div className="rounded-lg bg-rose-50/70 px-2 py-2">
+                <div className="text-caption font-medium uppercase tracking-wider text-rose-700/70">Failed</div>
+                <div className="mt-0.5 text-title font-semibold tabular-nums text-rose-800">{failedSyncs}</div>
+                <div className="text-caption text-rose-600/70">need retry</div>
               </div>
             </div>
-            <div className="mt-2 flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-2 text-[10px] text-slate-500">
+            <div className="mt-2 flex items-center justify-between rounded-lg bg-slate-50 px-2 py-2 text-caption text-slate-500">
               <span className="flex items-center gap-1">
                 <RefreshCw className="h-3 w-3" /> Last queue run
               </span>
@@ -925,15 +925,15 @@ export function Dashboard({
 
           <Card>
             <SectionHeader title="Activity mix this period" subtitle="By type" />
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 space-y-2">
               {mix.slice(0, 5).map((m) => (
                 <div key={m.type} className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded" style={{ background: `${TYPE_COLORS[m.type].solid}1a`, color: TYPE_COLORS[m.type].solid }}>
                     <TypeIcon type={m.type} className="h-3 w-3" />
                   </span>
-                  <span className="flex-1 text-[11px] text-slate-600">{TYPE_LABELS[m.type]}</span>
-                  <span className="text-[10px] tabular-nums text-slate-400">{m.count}</span>
-                  <span className="w-10 text-right text-[11px] font-semibold tabular-nums text-slate-700">{Math.round(m.hours)}h</span>
+                  <span className="flex-1 text-caption text-slate-600">{TYPE_LABELS[m.type]}</span>
+                  <span className="text-caption tabular-nums text-slate-400">{m.count}</span>
+                  <span className="w-10 text-right text-caption font-semibold tabular-nums text-slate-700">{Math.round(m.hours)}h</span>
                 </div>
               ))}
             </div>

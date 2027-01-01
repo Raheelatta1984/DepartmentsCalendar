@@ -76,18 +76,18 @@ export function DemoVideo({ open, model, filters, onClose }: { open: boolean; mo
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-slate-950 text-white" role="dialog" aria-modal aria-label="Demo video">
       {/* top bar */}
-      <div className="flex items-center gap-3 px-4 py-3">
+      <div className="flex items-center gap-4 px-4 py-4">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: model.brandColor }}>
             <Play className="h-3.5 w-3.5 fill-white" />
           </span>
           <div>
-            <div className="text-sm font-bold leading-none">{DEMO_VIDEO_TITLE}</div>
-            <div className="mt-0.5 text-[10px] text-slate-400">{model.appName} · {model.tenantName} · {model.entityName}</div>
+            <div className="text-body font-bold leading-none">{DEMO_VIDEO_TITLE}</div>
+            <div className="mt-0.5 text-caption text-slate-400">{model.appName} · {model.tenantName} · {model.entityName}</div>
           </div>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden text-[11px] tabular-nums text-slate-400 sm:block">{index + 1} / {DEMO_SCENES.length}</span>
+          <span className="hidden text-caption tabular-nums text-slate-400 sm:block">{index + 1} / {DEMO_SCENES.length}</span>
           <button onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Unmute' : 'Mute'} className="rounded-lg p-2 hover:bg-white/10">
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
@@ -108,9 +108,9 @@ export function DemoVideo({ open, model, filters, onClose }: { open: boolean; mo
             </div>
           </div>
           {/* caption */}
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white" style={{ background: model.brandColor }}>{scene.caption}</span>
-            <span className="text-xs text-slate-300">{scene.narration}</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="rounded-md px-2 py-1 text-caption font-bold uppercase tracking-wider text-white" style={{ background: model.brandColor }}>{scene.caption}</span>
+            <span className="text-caption text-slate-300">{scene.narration}</span>
           </div>
         </div>
       </div>

@@ -72,7 +72,7 @@ export function RealScreen({ view, filters }: { view: ViewKey; filters: AppFilte
       return <><AiGuide view={view} filters={filters} /><ThemeStudioPage /></>;
     case 'demo':
       // The demo page itself — render the real guide note plus a static panel to avoid recursion.
-      return <><AiGuide view={view} filters={filters} /><div className="p-6 text-sm text-slate-500">App demo — this tour, live for the selected tenant &amp; entity.</div></>;
+      return <><AiGuide view={view} filters={filters} /><div className="p-6 text-body text-slate-500">App demo — this tour, live for the selected tenant &amp; entity.</div></>;
     default:
       return null;
   }

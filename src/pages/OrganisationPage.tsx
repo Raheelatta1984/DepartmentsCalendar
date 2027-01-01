@@ -219,7 +219,7 @@ export function OrganisationPage() {
                   setPickerFor(employee.id);
                 }
               }}
-              className={`group relative rounded-xl border bg-white p-3 text-left transition-shadow ${
+              className={`group relative rounded-xl border bg-white p-4 text-left transition-shadow ${
                 isSelected ? 'border-brand-300 ring-1 ring-brand-200' : 'border-slate-200/80'
               } ${canEdit ? 'cursor-grab active:cursor-grabbing' : ''} ${
                 isDragging ? 'opacity-40' : 'shadow-[0_1px_2px_rgba(15,23,42,0.04)]'
@@ -227,45 +227,45 @@ export function OrganisationPage() {
                 isBlocked ? 'border-dashed border-rose-200 opacity-60' : ''
               }`}
             >
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2">
                 {canEdit ? (
                   <GripVertical className="mt-1 h-3.5 w-3.5 flex-none text-slate-300 group-hover:text-slate-400" aria-hidden />
                 ) : null}
                 <Avatar name={employee.name} color={employee.avatarColor} size={34} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="truncate text-sm font-semibold text-slate-900">{employee.name}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="truncate text-body font-semibold text-slate-900">{employee.name}</span>
                     {isActiveUser ? <Badge tone="brand">you</Badge> : null}
                     {employee.status === 'on_leave' ? <Badge tone="warn">on leave</Badge> : null}
                     {employee.status === 'inactive' ? <Badge tone="neutral">inactive</Badge> : null}
                     {employee.employmentType === 'contractor' ? <Badge tone="neutral">contractor</Badge> : null}
                   </div>
-                  <div className="truncate text-[11px] font-medium text-slate-600">{employeeTitle(employee)}</div>
+                  <div className="truncate text-caption font-medium text-slate-600">{employeeTitle(employee)}</div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">
                     <Badge tone={ROLE_TONE[employee.role]}>{ROLE_LABELS[employee.role]}</Badge>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-caption text-slate-400">
                       {departmentById.get(employee.departmentId)?.name ?? 'No department'}
                       {employee.streamId ? ` · ${streamById.get(employee.streamId)?.name ?? 'stream'}` : ''}
                     </span>
                   </div>
                 </div>
                 <div className="hidden flex-none text-right sm:block">
-                  <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Team</div>
-                  <div className="text-sm font-semibold tabular-nums text-slate-800">{node.teamSize}</div>
-                  <div className="text-[9px] text-slate-400">
+                  <div className="text-caption font-semibold uppercase tracking-wider text-slate-400">Team</div>
+                  <div className="text-body font-semibold tabular-nums text-slate-800">{node.teamSize}</div>
+                  <div className="text-caption text-slate-400">
                     {direct.length} direct
                   </div>
                 </div>
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-100 pt-2">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
                 <button
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
                     if (employee.managerId) setSelectedId(employee.managerId);
                   }}
-                  className="flex min-w-0 items-center gap-1 text-[10px] text-slate-400 hover:text-slate-700"
+                  className="flex min-w-0 items-center gap-1 text-caption text-slate-400 hover:text-slate-700"
                   title={employee.managerId ? `Reports to ${byId.get(employee.managerId)?.name ?? 'unknown'}` : 'Top of the hierarchy'}
                 >
                   <ArrowRight className="h-3 w-3 flex-none" />
@@ -281,7 +281,7 @@ export function OrganisationPage() {
                         event.stopPropagation();
                         toggleCollapsed(employee.id);
                       }}
-                      className="rounded px-1.5 py-0.5 text-[10px] font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                      className="rounded px-2 py-0.5 text-caption font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                       aria-label={isOpen ? `Hide ${employee.name}'s reports` : `Show ${employee.name}'s reports`}
                     >
                       {isOpen ? 'Hide' : 'Show'} {direct.length} report{direct.length === 1 ? '' : 's'}
@@ -295,7 +295,7 @@ export function OrganisationPage() {
                         setPickerQuery('');
                         setPickerFor(employee.id);
                       }}
-                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-brand-700 hover:bg-brand-50"
+                      className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-caption font-medium text-brand-700 hover:bg-brand-50"
                     >
                       <UserCog className="h-3 w-3" /> Change reporting lead
                     </button>
@@ -305,7 +305,7 @@ export function OrganisationPage() {
             </div>
 
             {direct.length ? (
-              <div className={`${isOpen ? '' : 'hidden'} ml-4 mt-2 border-l border-slate-200 pl-3 sm:ml-6 sm:pl-4`}>
+              <div className={`${isOpen ? '' : 'hidden'} ml-4 mt-2 border-l border-slate-200 pl-4 sm:ml-6 sm:pl-4`}>
                 <ul role="group" className="space-y-2" aria-label={`${employee.name}'s reports`}>
                   {renderNodes(node.children)}
                 </ul>
@@ -335,25 +335,25 @@ export function OrganisationPage() {
         }
       />
 
-      <div className="mb-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: <Users className="h-4 w-4" />, label: 'People in scope', value: stats.headcount, hint: `${stats.topLevel} at the top level` },
           { icon: <Layers className="h-4 w-4" />, label: 'Reporting layers', value: stats.layers, hint: `Widest span ${stats.widestSpan} direct reports` },
           { icon: <GitBranch className="h-4 w-4" />, label: 'Reporting leads', value: stats.managers, hint: `${stats.individualContributors} individual contributors` },
           { icon: <History className="h-4 w-4" />, label: 'Line changes logged', value: history.length, hint: 'Audited in Master setup' },
         ].map((card) => (
-          <Card key={card.label} className="!py-3">
+          <Card key={card.label} className="!py-4">
             <div className="flex items-center gap-2 text-slate-500">
-              <span className="rounded-md bg-slate-100 p-1.5">{card.icon}</span>
-              <span className="text-[10px] font-medium uppercase tracking-wider">{card.label}</span>
+              <span className="rounded-md bg-slate-100 p-2">{card.icon}</span>
+              <span className="text-caption font-medium uppercase tracking-wider">{card.label}</span>
             </div>
-            <div className="mt-1.5 text-xl font-semibold tabular-nums text-slate-900">{card.value}</div>
-            <div className="text-[10px] text-slate-400">{card.hint}</div>
+            <div className="mt-2 text-title font-semibold tabular-nums text-slate-900">{card.value}</div>
+            <div className="text-caption text-slate-400">{card.hint}</div>
           </Card>
         ))}
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <Tabs<Tab>
           tabs={[
             { id: 'chart', label: 'Hierarchy chart' },
@@ -379,9 +379,9 @@ export function OrganisationPage() {
       </div>
 
       {tab === 'chart' ? (
-        <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
           <Card padded={false} className="min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-4">
               <SectionHeader
                 title="Reporting hierarchy"
                 subtitle={
@@ -396,7 +396,7 @@ export function OrganisationPage() {
             </div>
 
             {canEdit ? (
-              <div className="px-3 pt-3">
+              <div className="px-4 pt-4">
                 <div
                   onDragOver={(event) => {
                     if (!dragId) return;
@@ -410,23 +410,23 @@ export function OrganisationPage() {
                     event.preventDefault();
                     onDrop(null);
                   }}
-                  className={`flex flex-wrap items-center gap-2 rounded-xl border border-dashed px-3 py-2.5 transition-colors ${
+                  className={`flex flex-wrap items-center gap-2 rounded-xl border border-dashed px-4 py-2 transition-colors ${
                     dropId === '__root__' ? 'border-brand-400 bg-brand-50' : 'border-slate-200 bg-slate-50/60'
                   }`}
                 >
                   <Crown className="h-4 w-4 text-slate-400" />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-slate-700">Top of the hierarchy</div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-caption font-semibold text-slate-700">Top of the hierarchy</div>
+                    <div className="text-caption text-slate-500">
                       Drop a person here to remove their reporting lead. Their reports stay beneath them.
                     </div>
                   </div>
-                  <span className="text-[10px] text-slate-400">{stats.topLevel} currently unanchored</span>
+                  <span className="text-caption text-slate-400">{stats.topLevel} currently unanchored</span>
                 </div>
               </div>
             ) : null}
 
-            <div className="p-3">
+            <div className="p-4">
               {!tree.length ? (
                 <EmptyState
                   title="No people in this workspace yet"
@@ -443,44 +443,44 @@ export function OrganisationPage() {
                 </ul>
               )}
               {q && visibleIds && !visibleIds.size ? (
-                <p className="px-1 py-4 text-xs text-slate-500">No person matches “{query}”.</p>
+                <p className="px-1 py-4 text-caption text-slate-500">No person matches “{query}”.</p>
               ) : null}
             </div>
           </Card>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Card>
               <SectionHeader title="Selected person" subtitle="Click any card to inspect the line above and below." />
               {selected ? (
-                <div className="mt-3 space-y-3">
-                  <div className="flex items-center gap-2.5">
+                <div className="mt-4 space-y-4">
+                  <div className="flex items-center gap-2">
                     <Avatar name={selected.name} color={selected.avatarColor} size={40} />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-slate-900">{selected.name}</div>
-                      <div className="truncate text-[11px] text-slate-500">{employeeTitle(selected)}</div>
+                      <div className="truncate text-body font-semibold text-slate-900">{selected.name}</div>
+                      <div className="truncate text-caption text-slate-500">{employeeTitle(selected)}</div>
                     </div>
                   </div>
 
-                  <div className="rounded-lg bg-slate-50/80 p-2.5">
-                    <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Reporting line</div>
-                    <div className="mt-1 text-[11px] leading-relaxed text-slate-700">
+                  <div className="rounded-lg bg-slate-50/80 p-2">
+                    <div className="text-caption font-semibold uppercase tracking-wider text-slate-400">Reporting line</div>
+                    <div className="mt-1 text-caption leading-relaxed text-slate-700">
                       {orgBreadcrumb(employees, selected.id)}
                     </div>
-                    <div className="mt-1 text-[10px] text-slate-400">
+                    <div className="mt-1 text-caption text-slate-400">
                       {orgDepthLabel(employees, selected.id)}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="rounded-lg border border-slate-200 px-2.5 py-2">
-                      <div className="text-[9px] uppercase tracking-wider text-slate-400">Direct reports</div>
-                      <div className="text-sm font-semibold tabular-nums text-slate-800">
+                    <div className="rounded-lg border border-slate-200 px-2 py-2">
+                      <div className="text-caption uppercase tracking-wider text-slate-400">Direct reports</div>
+                      <div className="text-body font-semibold tabular-nums text-slate-800">
                         {(directReportsByManager.get(selected.id) ?? []).length}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-slate-200 px-2.5 py-2">
-                      <div className="text-[9px] uppercase tracking-wider text-slate-400">Whole team</div>
-                      <div className="text-sm font-semibold tabular-nums text-slate-800">
+                    <div className="rounded-lg border border-slate-200 px-2 py-2">
+                      <div className="text-caption uppercase tracking-wider text-slate-400">Whole team</div>
+                      <div className="text-body font-semibold tabular-nums text-slate-800">
                         {orgTeamIds(employees, selected.id).size}
                       </div>
                     </div>
@@ -488,8 +488,8 @@ export function OrganisationPage() {
 
                   <div>
                     <div className="mb-1 flex items-center justify-between">
-                      <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Direct reports</div>
-                      <span className="text-[10px] text-slate-400">{departmentById.get(selected.departmentId)?.name}</span>
+                      <div className="text-caption font-semibold uppercase tracking-wider text-slate-400">Direct reports</div>
+                      <span className="text-caption text-slate-400">{departmentById.get(selected.departmentId)?.name}</span>
                     </div>
                     <div className="space-y-1">
                       {(directReportsByManager.get(selected.id) ?? []).map((report) => (
@@ -497,24 +497,24 @@ export function OrganisationPage() {
                           key={report.id}
                           type="button"
                           onClick={() => setSelectedId(report.id)}
-                          className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-slate-50"
+                          className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-slate-50"
                         >
                           <Avatar name={report.name} color={report.avatarColor} size={22} />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[11px] font-medium text-slate-800">{report.name}</span>
-                            <span className="block truncate text-[9px] text-slate-500">{employeeTitle(report)}</span>
+                            <span className="block truncate text-caption font-medium text-slate-800">{report.name}</span>
+                            <span className="block truncate text-caption text-slate-500">{employeeTitle(report)}</span>
                           </span>
                           <ArrowRight className="h-3 w-3 flex-none text-slate-300" />
                         </button>
                       ))}
                       {!(directReportsByManager.get(selected.id) ?? []).length ? (
-                        <p className="px-1 text-[10px] text-slate-400">No direct reports.</p>
+                        <p className="px-1 text-caption text-slate-400">No direct reports.</p>
                       ) : null}
                     </div>
                   </div>
 
                   {canEdit ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       <Button
                         size="sm"
                         variant="primary"
@@ -538,26 +538,26 @@ export function OrganisationPage() {
                   ) : null}
                 </div>
               ) : (
-                <p className="mt-2 text-xs text-slate-500">Pick a card in the chart to see their reporting line.</p>
+                <p className="mt-2 text-caption text-slate-500">Pick a card in the chart to see their reporting line.</p>
               )}
             </Card>
 
             <Card>
               <SectionHeader title="Move impact" subtitle="What travels with a person when you re-parent them." />
-              <ul className="mt-2 space-y-1.5 text-[11px] leading-snug text-slate-600">
-                <li className="flex gap-1.5">
+              <ul className="mt-2 space-y-2 text-caption leading-snug text-slate-600">
+                <li className="flex gap-2">
                   <ArrowRight className="mt-0.5 h-3 w-3 flex-none text-brand-500" />
                   Reporting line only — department, entity and delivery stream do not change.
                 </li>
-                <li className="flex gap-1.5">
+                <li className="flex gap-2">
                   <ArrowRight className="mt-0.5 h-3 w-3 flex-none text-brand-500" />
                   Their whole team moves with them; nobody is lifted out of the subtree.
                 </li>
-                <li className="flex gap-1.5">
+                <li className="flex gap-2">
                   <ArrowRight className="mt-0.5 h-3 w-3 flex-none text-brand-500" />
                   Reporting-line visibility follows the new line immediately, so timesheet approvals and team scope update with it.
                 </li>
-                <li className="flex gap-1.5">
+                <li className="flex gap-2">
                   <Link2Off className="mt-0.5 h-3 w-3 flex-none text-rose-400" />
                   A move that would loop the hierarchy (a manager under their own report) is refused.
                 </li>
@@ -575,14 +575,14 @@ export function OrganisationPage() {
               subtitle="One row per person with the line above them. Expand a row to see their team; use Change reporting lead for a keyboard-friendly alternative to dragging."
             />
           </div>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[980px] border-separate border-spacing-0 text-left">
               <thead>
                 <tr>
                   {['Person', 'Designation', 'Reports to', 'Line', 'Depth', 'Team', 'Change'].map((heading) => (
                     <th
                       key={heading}
-                      className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4 backdrop-blur"
+                      className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4 backdrop-blur"
                     >
                       {heading}
                     </th>
@@ -597,32 +597,32 @@ export function OrganisationPage() {
                     const manager = employee.managerId ? byId.get(employee.managerId) : undefined;
                     return (
                       <tr key={employee.id} className="group hover:bg-slate-50/70">
-                        <td className="border-b border-slate-100 py-2 pl-4 pr-3">
+                        <td className="border-b border-slate-100 py-2 pl-4 pr-4">
                           <div className="flex items-center gap-2" style={{ paddingLeft: `${node.depth * 12}px` }}>
                             <Avatar name={employee.name} color={employee.avatarColor} size={26} />
                             <div className="min-w-0">
-                              <div className="truncate text-[11px] font-semibold text-slate-800">{employee.name}</div>
-                              <div className="truncate text-[9px] text-slate-400">
+                              <div className="truncate text-caption font-semibold text-slate-800">{employee.name}</div>
+                              <div className="truncate text-caption text-slate-400">
                                 {initials(employee.name)} · {employee.code}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="border-b border-slate-100 px-3 py-2">
-                          <div className="text-[11px] font-medium text-slate-700">{employeeTitle(employee)}</div>
-                          <div className="text-[9px] text-slate-400">{departmentById.get(employee.departmentId)?.name}</div>
+                        <td className="border-b border-slate-100 px-4 py-2">
+                          <div className="text-caption font-medium text-slate-700">{employeeTitle(employee)}</div>
+                          <div className="text-caption text-slate-400">{departmentById.get(employee.departmentId)?.name}</div>
                         </td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[11px] text-slate-600">
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">
                           {manager?.name ?? <span className="text-slate-400">Top level</span>}
                         </td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">
                           {orgBreadcrumb(employees, employee.id)}
                         </td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[11px] tabular-nums text-slate-600">{node.depth}</td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-[11px] tabular-nums text-slate-600">
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">{node.depth}</td>
+                        <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-600">
                           {node.teamSize}
                         </td>
-                        <td className="border-b border-slate-100 px-3 py-2 text-right">
+                        <td className="border-b border-slate-100 px-4 py-2 text-right">
                           <Button
                             size="sm"
                             variant="ghost"
@@ -650,16 +650,16 @@ export function OrganisationPage() {
             title="Reporting-line changes"
             subtitle="Every re-parent is written to the workspace audit trail, so the structure can always be explained."
           />
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-4 space-y-2">
             {history.slice(0, 60).map((entry) => (
-              <div key={entry.id} className="rounded-lg border border-slate-100 px-3 py-2">
+              <div key={entry.id} className="rounded-lg border border-slate-100 px-4 py-2">
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                  <span className="text-[11px] font-medium text-slate-700">{entry.detail}</span>
-                  <span className="text-[9px] tabular-nums text-slate-400">
+                  <span className="text-caption font-medium text-slate-700">{entry.detail}</span>
+                  <span className="text-caption tabular-nums text-slate-400">
                     {entry.at.slice(0, 16).replace('T', ' ')}
                   </span>
                 </div>
-                <div className="text-[9px] text-slate-400">By {byId.get(entry.actorId)?.name ?? 'System'}</div>
+                <div className="text-caption text-slate-400">By {byId.get(entry.actorId)?.name ?? 'System'}</div>
               </div>
             ))}
             {!history.length ? (
@@ -740,10 +740,10 @@ function ChangeManagerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/45 p-2 backdrop-blur-sm sm:p-8">
       <div className="animate-fade-up flex max-h-[calc(100dvh-1rem)] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-4rem)]">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-4 py-4">
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold text-slate-900">Change reporting line</h3>
-            <p className="mt-0.5 truncate text-[11px] text-slate-500">
+            <h3 className="text-body font-semibold text-slate-900">Change reporting line</h3>
+            <p className="mt-0.5 truncate text-caption text-slate-500">
               {person.name} · {orgImpactSummary(employees, person.id)}
             </p>
           </div>
@@ -752,7 +752,7 @@ function ChangeManagerModal({
           </button>
         </div>
 
-        <div className="border-b border-slate-100 px-4 py-2.5">
+        <div className="border-b border-slate-100 px-4 py-2">
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
@@ -776,8 +776,8 @@ function ChangeManagerModal({
               <Crown className="h-3.5 w-3.5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold text-slate-800">Top of the hierarchy</span>
-              <span className="block text-[10px] text-slate-500">
+              <span className="block text-caption font-semibold text-slate-800">Top of the hierarchy</span>
+              <span className="block text-caption text-slate-500">
                 {person.managerId ? 'Remove their manager — their team stays with them.' : 'Already at the top level.'}
               </span>
             </span>
@@ -795,30 +795,30 @@ function ChangeManagerModal({
                 disabled={!check.ok || !canEdit}
                 title={check.ok ? check.reason : check.reason}
                 onClick={() => onConfirm(option.id)}
-                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors ${
+                className={`flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors ${
                   check.ok ? 'hover:bg-brand-50/70' : 'cursor-not-allowed opacity-45'
                 } ${current ? 'bg-brand-50/60' : ''}`}
               >
                 <Avatar name={option.name} color={option.avatarColor} size={26} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[11px] font-semibold text-slate-800">
+                  <span className="block truncate text-caption font-semibold text-slate-800">
                     {option.name}
-                    {current ? <span className="ml-1 text-[9px] font-medium text-brand-600">current reporting lead</span> : null}
+                    {current ? <span className="ml-1 text-caption font-medium text-brand-600">current reporting lead</span> : null}
                   </span>
-                  <span className="block truncate text-[10px] text-slate-500">
+                  <span className="block truncate text-caption text-slate-500">
                     {employeeTitle(option)} · {departmentById.get(option.departmentId)?.name ?? 'No department'}
                   </span>
-                  {!check.ok ? <span className="block truncate text-[9px] text-rose-500">{check.reason}</span> : null}
+                  {!check.ok ? <span className="block truncate text-caption text-rose-500">{check.reason}</span> : null}
                 </span>
                 <Building2 className="h-3 w-3 flex-none text-slate-300" />
               </button>
             );
           })}
-          {!options.length ? <p className="px-2 py-4 text-xs text-slate-500">No other person matches that search.</p> : null}
+          {!options.length ? <p className="px-2 py-4 text-caption text-slate-500">No other person matches that search.</p> : null}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-4 py-2.5">
-          <span className="text-[10px] text-slate-500">
+        <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-4 py-2">
+          <span className="text-caption text-slate-500">
             {byId.get(person.managerId ?? '')?.name
               ? `Currently reports to ${byId.get(person.managerId!)?.name}`
               : 'Currently at the top level'}

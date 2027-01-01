@@ -87,9 +87,9 @@ function MonthGrid({
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200">
-      <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50/80 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+      <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50/80 text-caption font-semibold uppercase tracking-wider text-slate-500">
         {WEEKDAY_HEADERS.map((label) => (
-          <div key={label} className="px-2 py-1.5 text-center">
+          <div key={label} className="px-2 py-2 text-center">
             {label}
           </div>
         ))}
@@ -110,26 +110,26 @@ function MonthGrid({
             <button
               key={iso}
               onClick={() => onSelectDay(iso)}
-              className={`min-h-[92px] border-b border-l border-slate-100 p-1.5 text-left align-top transition-colors hover:bg-slate-50/80 ${
+              className={`min-h-[92px] border-b border-l border-slate-100 p-2 text-left align-top transition-colors hover:bg-slate-50/80 ${
                 inMonth ? 'bg-white' : 'bg-slate-50/40 text-slate-400'
               } ${iso === selectedDay ? 'ring-2 ring-inset ring-brand-400' : ''}`}
             >
               <div className="flex items-center justify-between">
                 <span
-                  className={`text-[11px] font-semibold ${
+                  className={`text-caption font-semibold ${
                     isToday ? 'rounded bg-brand-600 px-1 text-white' : holiday ? 'text-rose-600' : 'text-slate-600'
                   }`}
                 >
                   {format(day, 'd')}
                 </span>
                 {holiday ? (
-                  <span className="rounded bg-rose-50 px-1 text-[9px] font-semibold text-rose-600" title={holiday.name}>
+                  <span className="rounded bg-rose-50 px-1 text-caption font-semibold text-rose-600" title={holiday.name}>
                     PH
                   </span>
                 ) : null}
               </div>
               {holiday ? (
-                <div className="mt-0.5 truncate text-[9px] text-rose-500" title={`${holiday.name} (${holiday.countryCode})`}>
+                <div className="mt-0.5 truncate text-caption text-rose-500" title={`${holiday.name} (${holiday.countryCode})`}>
                   {holiday.name}
                 </div>
               ) : null}
@@ -140,7 +140,7 @@ function MonthGrid({
                     <div
                       key={leave.id}
                       title={`${person?.name ?? 'Team member'} · ${LEAVE_TYPE_LABELS[leave.type]} · ${leave.hours}h PTO`}
-                      className="flex items-center gap-1 truncate rounded bg-violet-50 px-1 py-0.5 text-[9px] font-medium text-violet-700"
+                      className="flex items-center gap-1 truncate rounded bg-violet-50 px-1 py-0.5 text-caption font-medium text-violet-700"
                     >
                       <span className="h-1.5 w-1.5 flex-none rounded-full bg-violet-500" />
                       <span className="truncate">{person?.name ?? 'On leave'}</span>
@@ -148,14 +148,14 @@ function MonthGrid({
                   );
                 })}
                 {onLeave.length > 3 ? (
-                  <div className="px-1 text-[9px] text-slate-400">+{onLeave.length - 3} more</div>
+                  <div className="px-1 text-caption text-slate-400">+{onLeave.length - 3} more</div>
                 ) : null}
                 {pending.slice(0, 1).map((leave) => {
                   const person = nameOf.get(leave.employeeId);
                   return (
                     <div
                       key={leave.id}
-                      className="truncate rounded border border-dashed border-amber-300 px-1 py-0.5 text-[9px] text-amber-700"
+                      className="truncate rounded border border-dashed border-amber-300 px-1 py-0.5 text-caption text-amber-700"
                       title="Tentative — waiting for line-manager approval"
                     >
                       ? {person?.name ?? 'Pending'}
@@ -312,7 +312,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
           label="PTO entitlement"
           value={mySummary.entitlementHours}
@@ -354,7 +354,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
         />
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <Tabs<LeaveTab>
           tabs={[
             { id: 'mine', label: 'My leave & PTO', count: myLeaves.length },
@@ -364,7 +364,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
           value={tab}
           onChange={setTab}
         />
-        <div className="ml-auto flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+        <div className="ml-auto flex flex-wrap items-center gap-2 text-caption text-slate-500">
           {mySummary.otherApprovedHours ? (
             <Badge tone="neutral">
               <Stethoscope className="h-3 w-3" /> other approved absence {mySummary.otherApprovedHours}h (outside PTO)
@@ -375,7 +375,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
       </div>
 
       {tab === 'mine' ? (
-        <div className="grid gap-3 xl:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           <div id="leave-request-form" className="xl:col-span-2">
           <Card>
             <SectionHeader
@@ -383,7 +383,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
               subtitle="Pick a tentative date — nothing reaches the calendar until your line manager approves it."
               action={<Badge tone="warn">tentative until approved</Badge>}
             />
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Leave type">
                 <Select value={type} onChange={(e) => setType(e.target.value as LeaveType)}>
                   {(Object.keys(LEAVE_TYPE_LABELS) as LeaveType[]).map((value) => (
@@ -421,46 +421,46 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
               </Field>
             </div>
 
-            <div className="mt-3 grid gap-2 rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-[11px] text-slate-600 sm:grid-cols-4">
+            <div className="mt-4 grid gap-2 rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-caption text-slate-600 sm:grid-cols-4">
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">Counting as PTO</div>
-                <div className="mt-0.5 text-sm font-semibold text-slate-900">{preview.hours}h</div>
-                <div className="text-[10px] text-slate-500">{business(preview.workingDays)} working</div>
+                <div className="text-caption uppercase tracking-wider text-slate-400">Counting as PTO</div>
+                <div className="mt-0.5 text-body font-semibold text-slate-900">{preview.hours}h</div>
+                <div className="text-caption text-slate-500">{business(preview.workingDays)} working</div>
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">PH excluded</div>
-                <div className="mt-0.5 text-sm font-semibold text-rose-600">{preview.publicHolidayDays} day(s)</div>
-                <div className="text-[10px] text-slate-500">{preview.publicHolidayHours}h not counted</div>
+                <div className="text-caption uppercase tracking-wider text-slate-400">PH excluded</div>
+                <div className="mt-0.5 text-body font-semibold text-rose-600">{preview.publicHolidayDays} day(s)</div>
+                <div className="text-caption text-slate-500">{preview.publicHolidayHours}h not counted</div>
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">Weekly off</div>
-                <div className="mt-0.5 text-sm font-semibold text-slate-700">{preview.weeklyOffDays} day(s)</div>
-                <div className="text-[10px] text-slate-500">inside the range</div>
+                <div className="text-caption uppercase tracking-wider text-slate-400">Weekly off</div>
+                <div className="mt-0.5 text-body font-semibold text-slate-700">{preview.weeklyOffDays} day(s)</div>
+                <div className="text-caption text-slate-500">inside the range</div>
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-400">Balance after</div>
-                <div className="mt-0.5 text-sm font-semibold text-emerald-600">
+                <div className="text-caption uppercase tracking-wider text-slate-400">Balance after</div>
+                <div className="mt-0.5 text-body font-semibold text-emerald-600">
                   {Math.max(0, Math.round((mySummary.remainingPtoHours - (type === 'annual' ? preview.hours : 0)) * 10) / 10)}h
                 </div>
-                <div className="text-[10px] text-slate-500">of {mySummary.entitlementHours}h PTO</div>
+                <div className="text-caption text-slate-500">of {mySummary.entitlementHours}h PTO</div>
               </div>
             </div>
 
             {overlapping.length ? (
-              <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-700">
+              <p className="mt-2 rounded-lg bg-amber-50 px-2 py-2 text-caption text-amber-700">
                 These dates overlap an existing request ({overlapping[0].startDate} → {overlapping[0].endDate}). Cancel it first or choose
                 another range.
               </p>
             ) : null}
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button variant="primary" onClick={submit} disabled={!startDate || !endDate || preview.hours <= 0}>
                 <CalendarPlus className="h-3.5 w-3.5" /> Log tentative date
               </Button>
               <Button onClick={resetForm}>
                 <X className="h-3.5 w-3.5" /> Clear
               </Button>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-caption text-slate-400">
                 Goes to your line manager for approval · public holidays are never counted as PTO
               </span>
             </div>
@@ -469,7 +469,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
 
           <Card>
             <SectionHeader title="How PTO is counted" subtitle="Straight from the workspace rules" />
-            <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-600">
+            <ul className="mt-2 space-y-2 text-caption leading-relaxed text-slate-600">
               <li>
                 <span className="font-semibold text-slate-800">PTO hours</span> = working days in the approved range × contracted daily
                 hours ({Math.round((me.weeklyHours / 5) * 10) / 10}h/day for {me.weeklyHours}h/week).
@@ -485,7 +485,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
               <li>Sick, unpaid, parental and study leave are tracked but never draw down the PTO balance.</li>
               <li>Approved PTO is visible to your line manager, up to hire management, and to colleagues who need cover.</li>
             </ul>
-            <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] text-slate-600">
+            <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/60 p-2 text-caption text-slate-600">
               <div className="font-semibold text-slate-800">Away today in your calendar scope</div>
               {awayToday.length === 0 ? (
                 <div className="mt-1 text-slate-500">Nobody is on approved PTO today.</div>
@@ -493,7 +493,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 awayToday.slice(0, 4).map(({ employee, leave }) => {
                   const cover = nextResponsible(state, employee.id, today);
                   return (
-                    <div key={leave.id} className="mt-1 flex items-center gap-1.5">
+                    <div key={leave.id} className="mt-1 flex items-center gap-2">
                       <Avatar name={employee.name} color={employee.avatarColor} size={18} />
                       <span className="truncate font-medium text-slate-700">{employee.name}</span>
                       <span className="text-slate-400">→</span>
@@ -506,7 +506,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
           </Card>
 
           <Card className="xl:col-span-3" padded={false}>
-            <div className="px-4 pt-3">
+            <div className="px-4 pt-4">
               <SectionHeader
                 title="My leave requests"
                 subtitle="Approved rows are PTO on the calendar for you and your management chain"
@@ -525,7 +525,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                       {['Dates', 'Type', 'PTO hours', 'PH excluded', 'Delegate', 'Status', 'Decision', ''].map((heading) => (
                         <th
                           key={heading}
-                          className="border-b border-slate-200 bg-slate-50/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
+                          className="border-b border-slate-200 bg-slate-50/90 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4"
                         >
                           {heading}
                         </th>
@@ -538,26 +538,26 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                       const decider = state.employees.find((employee) => employee.id === leave.decidedById);
                       return (
                         <tr key={leave.id} className="hover:bg-slate-50/70">
-                          <td className="border-b border-slate-100 py-2 pl-4 pr-3">
-                            <div className="text-[11px] font-medium text-slate-800">
+                          <td className="border-b border-slate-100 py-2 pl-4 pr-4">
+                            <div className="text-caption font-medium text-slate-800">
                               {shortDate(leave.startDate)} – {shortDate(leave.endDate)}
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-caption text-slate-400">
                               {leave.workingDays} working day(s){leave.publicHolidayDays ? ` · ${leave.publicHolidayDays} PH` : ''}
                             </div>
                           </td>
-                          <td className="border-b border-slate-100 px-3 py-2">
+                          <td className="border-b border-slate-100 px-4 py-2">
                             <TypeBadge type={leave.type} />
                           </td>
-                          <td className="border-b border-slate-100 px-3 py-2 text-[11px] font-semibold tabular-nums text-slate-800">{leave.hours}h</td>
-                          <td className="border-b border-slate-100 px-3 py-2 text-[11px] tabular-nums text-rose-600">
+                          <td className="border-b border-slate-100 px-4 py-2 text-caption font-semibold tabular-nums text-slate-800">{leave.hours}h</td>
+                          <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-rose-600">
                             {leave.publicHolidayDays ? `${leave.publicHolidayHours}h` : '—'}
                           </td>
-                          <td className="border-b border-slate-100 px-3 py-2 text-[11px] text-slate-600">{delegate?.name ?? '—'}</td>
-                          <td className="border-b border-slate-100 px-3 py-2">
+                          <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-600">{delegate?.name ?? '—'}</td>
+                          <td className="border-b border-slate-100 px-4 py-2">
                             <StatusBadge status={leave.status} />
                           </td>
-                          <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">
+                          <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">
                             {decider ? `${decider.name} · ${leave.decidedAt ? shortDate(leave.decidedAt.slice(0, 10)) : ''}` : 'awaiting line manager'}
                             {leave.decisionNote ? <div className="text-slate-400">{leave.decisionNote}</div> : null}
                           </td>
@@ -568,7 +568,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                                   cancelLeave(leave.id);
                                   toast.push({ tone: 'info', title: 'Leave cancelled', description: 'It no longer appears as PTO on any calendar.' });
                                 }}
-                                className="rounded px-1.5 py-1 text-[10px] text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                                className="rounded px-2 py-1 text-caption text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                               >
                                 Cancel
                               </button>
@@ -594,9 +594,9 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
       ) : null}
 
       {tab === 'approvals' ? (
-        <div className="grid gap-3">
+        <div className="grid gap-4">
           <Card padded={false}>
-            <div className="px-4 pt-3">
+            <div className="px-4 pt-4">
               <SectionHeader
                 title="Approval queue"
                 subtitle="Tentative dates waiting on you — approving turns them into PTO for the whole management chain"
@@ -621,38 +621,38 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                     (row) => row.employee.id !== leave.employeeId,
                   );
                   return (
-                    <div key={leave.id} className="flex flex-wrap items-start gap-3 px-4 py-3">
+                    <div key={leave.id} className="flex flex-wrap items-start gap-4 px-4 py-4">
                       <Avatar name={employee?.name ?? 'Employee'} color={employee?.avatarColor} size={32} />
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-semibold text-slate-800">{employee?.name}</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-caption font-semibold text-slate-800">{employee?.name}</span>
                           <Badge tone="neutral">{department?.code}</Badge>
                           <TypeBadge type={leave.type} />
                           <StatusBadge status={leave.status} />
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-600">
+                        <div className="mt-0.5 text-caption text-slate-600">
                           <CalendarDays className="mr-1 inline h-3 w-3" /> {prettyDate(leave.startDate)} → {prettyDate(leave.endDate)} ·{' '}
                           <span className="font-semibold">{leave.hours}h PTO</span>
                           {leave.publicHolidayDays ? (
                             <span className="text-rose-600"> · {leave.publicHolidayDays} PH day(s) excluded</span>
                           ) : null}
                         </div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-caption text-slate-500">
                           {leave.reason || 'No reason given'} · delegate {delegate?.name ?? 'not set'} · submitted{' '}
                           {shortDate(leave.submittedAt.slice(0, 10))}
                         </div>
                         {clashes.length ? (
-                          <div className="mt-1 text-[10px] text-amber-700">
+                          <div className="mt-1 text-caption text-amber-700">
                             Also away in {department?.code} on {shortDate(leave.startDate)}: {clashes.map((row) => row.employee.name).join(', ')} — check
                             cover before approving.
                           </div>
                         ) : null}
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
                           <Input
                             value={decisionNote[leave.id] ?? ''}
                             onChange={(e) => setDecisionNote((prev) => ({ ...prev, [leave.id]: e.target.value }))}
                             placeholder="Decision note (optional)"
-                            className="!w-[240px] !py-1 text-[11px]"
+                            className="!w-[240px] !py-1 text-caption"
                           />
                           <Button size="sm" variant="primary" onClick={() => decide(leave, 'approved')}>
                             <CheckCircle2 className="h-3.5 w-3.5" /> Approve PTO
@@ -670,7 +670,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
           </Card>
 
           <Card padded={false}>
-            <div className="px-4 pt-3">
+            <div className="px-4 pt-4">
               <SectionHeader title="Recently decided in your scope" subtitle="The audit trail behind the PTO balance" />
             </div>
             <div className="mt-2 divide-y divide-slate-100">
@@ -686,14 +686,14 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                   const employee = state.employees.find((row) => row.id === leave.employeeId);
                   const decider = state.employees.find((row) => row.id === leave.decidedById);
                   return (
-                    <div key={leave.id} className="flex flex-wrap items-center gap-2 px-4 py-2 text-[11px]">
+                    <div key={leave.id} className="flex flex-wrap items-center gap-2 px-4 py-2 text-caption">
                       <Avatar name={employee?.name ?? ''} color={employee?.avatarColor} size={22} />
                       <span className="font-medium text-slate-800">{employee?.name}</span>
                       <span className="text-slate-500">
                         {shortDate(leave.startDate)} – {shortDate(leave.endDate)} · {leave.hours}h
                       </span>
                       <StatusBadge status={leave.status} />
-                      <span className="ml-auto text-[10px] text-slate-400">
+                      <span className="ml-auto text-caption text-slate-400">
                         {decider ? `${decider.name} · ${leave.decidedAt ? shortDate(leave.decidedAt.slice(0, 10)) : ''}` : '—'}
                       </span>
                     </div>
@@ -701,7 +701,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 })}
               {state.leaves.filter((leave) => leave.status !== 'pending' && scope.visibleDepartmentIds.includes(leave.departmentId)).length ===
               0 ? (
-                <div className="px-4 py-4 text-center text-[11px] text-slate-400">No decisions recorded yet.</div>
+                <div className="px-4 py-4 text-center text-caption text-slate-400">No decisions recorded yet.</div>
               ) : null}
             </div>
           </Card>
@@ -709,9 +709,9 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
       ) : null}
 
       {tab === 'team' ? (
-        <div className="grid gap-3 xl:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2" padded={false}>
-            <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
+            <div className="flex flex-wrap items-center gap-2 px-4 pt-4">
               <SectionHeader
                 title="Team leave calendar"
                 subtitle={`Approved PTO for everyone in the calendar scope · ${teamEmployees.length} people · public holidays shown as PH`}
@@ -720,13 +720,13 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 <Button size="sm" onClick={() => setMonth(addMonths(month, -1))} title="Previous month">
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </Button>
-                <span className="min-w-[130px] text-center text-xs font-semibold text-slate-700">{format(month, 'MMMM yyyy')}</span>
+                <span className="min-w-[130px] text-center text-caption font-semibold text-slate-700">{format(month, 'MMMM yyyy')}</span>
                 <Button size="sm" onClick={() => setMonth(addMonths(month, 1))} title="Next month">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Button>
               </div>
             </div>
-            <div className="mt-3 px-4 pb-4">
+            <div className="mt-4 px-4 pb-4">
               <MonthGrid
                 month={month}
                 employees={teamEmployees}
@@ -735,7 +735,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 selectedDay={selectedDay}
                 onSelectDay={setSelectedDay}
               />
-              <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-slate-500">
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-caption text-slate-500">
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-sm bg-violet-500" /> approved PTO
                 </span>
@@ -752,7 +752,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
             </div>
           </Card>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Card>
               <SectionHeader
                 title="On leave today"
@@ -761,30 +761,30 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
               />
               <div className="mt-2 space-y-2">
                 {awayToday.length === 0 ? (
-                  <p className="text-[11px] text-slate-500">Everybody in the calendar scope is available today.</p>
+                  <p className="text-caption text-slate-500">Everybody in the calendar scope is available today.</p>
                 ) : (
                   awayToday.map(({ employee, leave }) => {
                     const cover = nextResponsible(state, employee.id, today);
                     const department = state.departments.find((row) => row.id === employee.departmentId);
                     return (
                       <div key={leave.id} className="rounded-lg border border-slate-200 p-2">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <Avatar name={employee.name} color={employee.avatarColor} size={22} />
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-[11px] font-medium text-slate-800">{employee.name}</div>
-                            <div className="text-[10px] text-slate-500">
+                            <div className="truncate text-caption font-medium text-slate-800">{employee.name}</div>
+                            <div className="text-caption text-slate-500">
                               {department?.code} · {LEAVE_TYPE_LABELS[leave.type]}
                             </div>
                           </div>
                           <Badge tone="purple">{LEAVE_TYPE_SHORT[leave.type]}</Badge>
                         </div>
-                        <div className="mt-1 flex items-center gap-1 text-[10px] text-slate-600">
+                        <div className="mt-1 flex items-center gap-1 text-caption text-slate-600">
                           <UserCheck className="h-3 w-3 text-emerald-600" />
                           Next responsible:
                           <span className="font-medium text-slate-800">{cover?.employee.name ?? 'no cover — ask the department head'}</span>
                           {cover ? <span className="text-slate-400">({cover.reason})</span> : null}
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-caption text-slate-400">
                           Back {prettyDate(toISO(new Date(new Date(`${leave.endDate}T00:00:00`).getTime() + 86_400_000)))}
                         </div>
                       </div>
@@ -797,12 +797,12 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
             <Card>
               <SectionHeader title="Public holidays this month" subtitle="Excluded from every PTO calculation" />
               {monthHolidays.length === 0 ? (
-                <p className="mt-2 text-[11px] text-slate-500">No public holiday in {format(month, 'MMMM yyyy')} for this team’s countries.</p>
+                <p className="mt-2 text-caption text-slate-500">No public holiday in {format(month, 'MMMM yyyy')} for this team’s countries.</p>
               ) : (
-                <div className="mt-2 space-y-1.5">
+                <div className="mt-2 space-y-2">
                   {monthHolidays.map((holiday) => (
-                    <div key={holiday.id} className="flex items-center gap-2 text-[11px]">
-                      <span className="rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-600">PH</span>
+                    <div key={holiday.id} className="flex items-center gap-2 text-caption">
+                      <span className="rounded bg-rose-50 px-2 py-0.5 text-caption font-semibold text-rose-600">PH</span>
                       <span className="min-w-0 flex-1 truncate text-slate-700">{holiday.name}</span>
                       <span className="text-slate-400">
                         {shortDate(holiday.date)} · {holiday.countryCode}
@@ -821,7 +821,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                   .sort((a, b) => b.summary.approvedPtoHours - a.summary.approvedPtoHours)
                   .slice(0, 14)
                   .map(({ employee, summary }) => (
-                    <div key={employee.id} className="flex items-center gap-1.5 text-[11px]">
+                    <div key={employee.id} className="flex items-center gap-2 text-caption">
                       <Avatar name={employee.name} color={employee.avatarColor} size={18} />
                       <span className="min-w-0 flex-1 truncate text-slate-700">{employee.name}</span>
                       {summary.pendingRequests ? <Badge tone="warn">{summary.pendingRequests} pending</Badge> : null}
@@ -847,7 +847,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 return (
                   <span
                     key={employee.id}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] ring-1 ring-inset ${
+                    className={`inline-flex items-center gap-2 rounded-full px-2 py-1 text-caption ring-1 ring-inset ${
                       leave ? 'bg-violet-50 text-violet-700 ring-violet-200' : 'bg-white text-slate-600 ring-slate-200'
                     }`}
                   >
@@ -859,7 +859,7 @@ export function LeavePage({ filters }: { filters: AppFilters }) {
                 );
               })}
             </div>
-            <p className="mt-2 flex items-center gap-1 text-[10px] text-slate-400">
+            <p className="mt-2 flex items-center gap-1 text-caption text-slate-400">
               <Users className="h-3 w-3" /> Only this tenant’s people appear here — no cross-tenant resources are ever shown.
             </p>
           </Card>

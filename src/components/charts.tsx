@@ -102,7 +102,7 @@ export function LineChart({
             return (
               <g key={i}>
                 <line x1={padL} x2={w - padR} y1={yy} y2={yy} stroke="#e2e8f0" strokeWidth="1" strokeDasharray={i === 0 ? '' : '3 4'} />
-                <text x={padL - 6} y={yy + 3} textAnchor="end" fontSize="9" fill="#94a3b8">
+                <text x={padL - 6} y={yy + 3} textAnchor="end" fontSize="12" fill="#94a3b8">
                   {Math.round(val)}
                 </text>
               </g>
@@ -139,7 +139,7 @@ export function LineChart({
           })}
           {labels.map((label, i) => (
             <g key={`${label}-${i}`}>
-              <text x={x(i)} y={height - 6} textAnchor="middle" fontSize="9" fill="#94a3b8">
+              <text x={x(i)} y={height - 6} textAnchor="middle" fontSize="12" fill="#94a3b8">
                 {label}
               </text>
               <rect
@@ -158,7 +158,7 @@ export function LineChart({
         </svg>
         {hover !== null ? (
           <div
-            className="pointer-events-none absolute top-2 z-10 min-w-[130px] rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[11px] shadow-lg backdrop-blur"
+            className="pointer-events-none absolute top-2 z-10 min-w-[130px] rounded-lg border border-slate-200 bg-white/95 px-2 py-2 text-caption shadow-lg backdrop-blur"
             style={{
               left: `calc(${(x(hover) / w) * 100}% + 8px)`,
               transform: x(hover) > w * 0.7 ? 'translateX(-110%)' : undefined,
@@ -166,8 +166,8 @@ export function LineChart({
           >
             <div className="mb-1 font-semibold text-slate-700">{labels[hover]}</div>
             {series.map((s) => (
-              <div key={s.label} className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-1.5 text-slate-500">
+              <div key={s.label} className="flex items-center justify-between gap-4">
+                <span className="flex items-center gap-2 text-slate-500">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.color }} />
                   {s.label}
                 </span>
@@ -181,9 +181,9 @@ export function LineChart({
         ) : null}
       </div>
       {showLegend ? (
-        <div className="mt-1 flex flex-wrap items-center gap-3 pl-8">
+        <div className="mt-1 flex flex-wrap items-center gap-4 pl-8">
           {series.map((s) => (
-            <span key={s.label} className="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <span key={s.label} className="flex items-center gap-2 text-caption text-slate-500">
               <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
               {s.label}
             </span>
@@ -212,15 +212,15 @@ export function BarList({
 }) {
   const maxValue = max ?? Math.max(...items.map((i) => i.value), 1);
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {items.map((item) => (
         <div key={item.label}>
           <div className="mb-1 flex items-baseline justify-between gap-2">
-            <span className="truncate text-xs font-medium text-slate-700">
+            <span className="truncate text-caption font-medium text-slate-700">
               {item.label}
-              {item.sublabel ? <span className="ml-1.5 text-[10px] font-normal text-slate-400">{item.sublabel}</span> : null}
+              {item.sublabel ? <span className="ml-2 text-caption font-normal text-slate-400">{item.sublabel}</span> : null}
             </span>
-            {showValue ? <span className="flex-none text-[11px] font-semibold tabular-nums text-slate-500">{formatter(item.value)}</span> : null}
+            {showValue ? <span className="flex-none text-caption font-semibold tabular-nums text-slate-500">{formatter(item.value)}</span> : null}
           </div>
           <div className="overflow-hidden rounded-full bg-slate-100" style={{ height: barHeight }}>
             <div
@@ -233,7 +233,7 @@ export function BarList({
           </div>
         </div>
       ))}
-      {items.length === 0 ? <div className="py-4 text-center text-xs text-slate-400">No data for this period</div> : null}
+      {items.length === 0 ? <div className="py-4 text-center text-caption text-slate-400">No data for this period</div> : null}
     </div>
   );
 }
@@ -285,14 +285,14 @@ export function Donut({
           })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-lg font-semibold tabular-nums text-slate-900">{centerValue}</span>
-          <span className="text-[10px] uppercase tracking-wider text-slate-400">{centerLabel}</span>
+          <span className="text-title font-semibold tabular-nums text-slate-900">{centerValue}</span>
+          <span className="text-caption uppercase tracking-wider text-slate-400">{centerLabel}</span>
         </div>
       </div>
-      <div className="min-w-0 flex-1 space-y-1.5">
+      <div className="min-w-0 flex-1 space-y-2">
         {segments.slice(0, 7).map((s) => (
-          <div key={s.label} className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="flex min-w-0 items-center gap-1.5 text-slate-600">
+          <div key={s.label} className="flex items-center justify-between gap-2 text-caption">
+            <span className="flex min-w-0 items-center gap-2 text-slate-600">
               <span className="h-2 w-2 flex-none rounded-sm" style={{ background: s.color }} />
               <span className="truncate">{s.label}</span>
             </span>
@@ -340,8 +340,8 @@ export function ScoreRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[13px] font-semibold tabular-nums leading-none text-slate-900">{value}</span>
-        {label ? <span className="mt-0.5 text-[8px] uppercase tracking-wider text-slate-400">{label}</span> : null}
+        <span className="text-title font-semibold tabular-nums leading-none text-slate-900">{value}</span>
+        {label ? <span className="mt-0.5 text-caption uppercase tracking-wider text-slate-400">{label}</span> : null}
       </div>
     </div>
   );
@@ -414,14 +414,14 @@ export function HeatGrid({
             key={c.iso}
             onClick={() => onSelect?.(c.iso)}
             title={`${c.iso} · ${c.value}h logged${c.holiday ? ` · ${c.holiday.name}` : ''}`}
-            className={`group relative flex flex-col items-start justify-between rounded-md border p-1.5 text-left transition-all ${
+            className={`group relative flex flex-col items-start justify-between rounded-md border p-2 text-left transition-all ${
               selected === c.iso ? 'ring-2 ring-brand-500 ring-offset-1' : 'hover:border-brand-300'
             } ${c.holiday ? 'border-rose-200' : c.isWeekend ? 'border-slate-100' : 'border-slate-200'}`}
             style={{ minHeight: cellSize, background: c.holiday ? '#fff1f2' : color(c.value) }}
           >
-            <span className={`text-[10px] font-semibold ${c.value > max * 0.55 ? 'text-white' : 'text-slate-500'}`}>{c.day}</span>
+            <span className={`text-caption font-semibold ${c.value > max * 0.55 ? 'text-white' : 'text-slate-500'}`}>{c.day}</span>
             {c.value ? (
-              <span className={`text-[9px] font-medium ${c.value > max * 0.55 ? 'text-white/90' : 'text-slate-500'}`}>
+              <span className={`text-caption font-medium ${c.value > max * 0.55 ? 'text-white/90' : 'text-slate-500'}`}>
                 {c.value}h
               </span>
             ) : null}
@@ -432,7 +432,7 @@ export function HeatGrid({
         ))}
       </div>
       {legend ? (
-        <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-slate-400">
+        <div className="mt-2 flex flex-wrap items-center gap-4 text-caption text-slate-400">
           <span className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-sm border border-slate-200 bg-slate-50" /> no time logged
           </span>

@@ -124,22 +124,22 @@ export function EmployeeModal({
       }
     >
       <div className="space-y-4">
-        <div className="flex flex-wrap items-start gap-3 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3">
+        <div className="flex flex-wrap items-start gap-4 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4">
           <Avatar name={employee.name} color={employee.avatarColor} size={52} />
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <h3 className="text-base font-semibold text-slate-900">{employee.name}</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-body font-semibold text-slate-900">{employee.name}</h3>
               <Badge tone={employee.role === 'ceo' ? 'purple' : 'brand'}>{employeeTitle(employee)}</Badge>
               <Badge tone="neutral">{ROLE_LABELS[employee.role]} access</Badge>
               <Badge tone={employee.status === 'active' ? 'good' : 'warn'}>{employee.status.replace('_', ' ')}</Badge>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10.5px] text-slate-500">
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-caption text-slate-500">
               <span className="flex items-center gap-1"><Briefcase className="h-3 w-3" /> {dept?.name} · {entity?.code}</span>
               <span className="flex items-center gap-1"><Users className="h-3 w-3" /> Reports to {manager?.name ?? '—'}</span>
               <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {state.countries.find((c) => c.code === employee.countryCode)?.name}</span>
               <span className="flex items-center gap-1"><Mail className="h-3 w-3" /> {employee.email}</span>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1">
+            <div className="mt-2 flex flex-wrap gap-1">
               {connections.map((c) => (
                 <Badge key={c.id} tone={c.status === 'connected' ? 'good' : 'neutral'}>
                   {c.status === 'connected' ? <CalendarCheck2 className="h-2.5 w-2.5" /> : <CalendarX2 className="h-2.5 w-2.5" />}
@@ -152,23 +152,23 @@ export function EmployeeModal({
               <Badge tone="neutral">Joined {employee.joinDate}</Badge>
             </div>
             {employee.leadershipPortfolio || employee.collaborationNotes ? (
-              <div className="mt-2 space-y-1 text-[10px] text-slate-500">
+              <div className="mt-2 space-y-1 text-caption text-slate-500">
                 {employee.leadershipPortfolio ? <p><span className="font-semibold text-slate-600">Leadership portfolio:</span> {employee.leadershipPortfolio}</p> : null}
                 {employee.collaborationNotes ? <p><span className="font-semibold text-slate-600">Cross-functional:</span> {employee.collaborationNotes}</p> : null}
               </div>
             ) : null}
           </div>
           <div className="flex gap-2">
-            <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-center">
-              <div className="text-[9px] uppercase tracking-wider text-slate-400">Week score</div>
+            <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-center">
+              <div className="text-caption uppercase tracking-wider text-slate-400">Week score</div>
               <div className="mt-1 flex items-center justify-center">
                 <ScoreRing value={score?.score ?? 0} size={44} stroke={5} />
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-center">
-              <div className="text-[9px] uppercase tracking-wider text-slate-400">Utilization</div>
-              <div className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{score?.utilization ?? 0}%</div>
-              <div className="text-[9px] text-slate-400">{band.label}</div>
+            <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-center">
+              <div className="text-caption uppercase tracking-wider text-slate-400">Utilization</div>
+              <div className="mt-1 text-title font-semibold tabular-nums text-slate-900">{score?.utilization ?? 0}%</div>
+              <div className="text-caption text-slate-400">{band.label}</div>
             </div>
           </div>
         </div>
@@ -180,28 +180,28 @@ export function EmployeeModal({
             { label: 'Capacity', value: humanHours(capacity), icon: <TrendingUp className="h-3.5 w-3.5" /> },
             { label: '4-week score', value: `${monthScore?.score ?? 0}`, icon: <ShieldCheck className="h-3.5 w-3.5" /> },
           ].map((s) => (
-            <div key={s.label} className="rounded-lg border border-slate-200 px-2.5 py-2">
-              <div className="flex items-center gap-1 text-[9px] font-medium uppercase tracking-wider text-slate-400">
+            <div key={s.label} className="rounded-lg border border-slate-200 px-2 py-2">
+              <div className="flex items-center gap-1 text-caption font-medium uppercase tracking-wider text-slate-400">
                 {s.icon} {s.label}
               </div>
-              <div className="mt-0.5 text-sm font-semibold tabular-nums text-slate-800">{s.value}</div>
+              <div className="mt-0.5 text-body font-semibold tabular-nums text-slate-800">{s.value}</div>
             </div>
           ))}
         </div>
 
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           <div>
             <SectionHeader title="Logged effort — last 4 weeks" subtitle="Click a day to see the detail in Timesheets" />
             <div className="mt-2">
               <HeatGrid cells={heatCells} columns={7} cellSize={34} />
             </div>
             <div className="mt-2 rounded-lg border border-slate-200 p-2">
-              <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <div className="flex items-center justify-between text-caption text-slate-500">
                 <span>Weekly logged hours</span>
                 <span className="font-medium text-slate-700">{humanHours(trend[trend.length - 1] ?? 0)}</span>
               </div>
               <Sparkline data={trend} color="#3a63f0" height={38} />
-              <div className="flex justify-between text-[8px] text-slate-400">
+              <div className="flex justify-between text-caption text-slate-400">
                 <span>8 weeks ago</span>
                 <span>this week</span>
               </div>
@@ -221,11 +221,11 @@ export function EmployeeModal({
                   compact
                 />
               ))}
-              {current.length === 0 ? <p className="py-3 text-center text-[11px] text-slate-400">No upcoming activities.</p> : null}
+              {current.length === 0 ? <p className="py-4 text-center text-caption text-slate-400">No upcoming activities.</p> : null}
             </div>
-            <div className="mt-3">
+            <div className="mt-4">
               <SectionHeader title="Time distribution by activity" subtitle="Last 4 weeks" />
-              <div className="mt-2 space-y-1.5">
+              <div className="mt-2 space-y-2">
                 {(() => {
                   const map = new Map<string, { title: string; hours: number; type: Activity['type'] }>();
                   state.timeEntries
@@ -245,12 +245,12 @@ export function EmployeeModal({
                         <TypeIcon type={l.type} className="h-3 w-3" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[10px] text-slate-700">{l.title}</span>
+                        <span className="block truncate text-caption text-slate-700">{l.title}</span>
                         <span className="mt-0.5 block h-1 overflow-hidden rounded-full bg-slate-100">
                           <span className="block h-full rounded-full bg-brand-400" style={{ width: `${(l.hours / max) * 100}%` }} />
                         </span>
                       </span>
-                      <span className="flex-none text-[10px] font-semibold tabular-nums text-slate-600">{l.hours}h</span>
+                      <span className="flex-none text-caption font-semibold tabular-nums text-slate-600">{l.hours}h</span>
                     </div>
                   ));
                 })()}
@@ -261,36 +261,36 @@ export function EmployeeModal({
 
         <div>
           <SectionHeader title="Leave, PTO & public holidays" subtitle="Approved PTO is on every calendar in the tenant; public holidays are excluded" />
-          <div className="mt-1.5 grid gap-2 text-[11px] sm:grid-cols-4">
-            <div className="rounded-lg bg-slate-50 px-2.5 py-1.5">
-              <div className="text-[9px] uppercase tracking-wider text-slate-400">PTO remaining</div>
+          <div className="mt-2 grid gap-2 text-caption sm:grid-cols-4">
+            <div className="rounded-lg bg-slate-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-slate-400">PTO remaining</div>
               <div className="font-semibold tabular-nums text-slate-900">{pto.remainingPtoHours}h</div>
-              <div className="text-[9px] text-slate-500">of {pto.entitlementHours}h</div>
+              <div className="text-caption text-slate-500">of {pto.entitlementHours}h</div>
             </div>
-            <div className="rounded-lg bg-violet-50 px-2.5 py-1.5">
-              <div className="text-[9px] uppercase tracking-wider text-violet-500">Approved PTO</div>
+            <div className="rounded-lg bg-violet-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-violet-500">Approved PTO</div>
               <div className="font-semibold tabular-nums text-violet-800">{pto.approvedPtoHours}h</div>
-              <div className="text-[9px] text-violet-600">{pto.approvedRequests} request(s)</div>
+              <div className="text-caption text-violet-600">{pto.approvedRequests} request(s)</div>
             </div>
-            <div className="rounded-lg bg-amber-50 px-2.5 py-1.5">
-              <div className="text-[9px] uppercase tracking-wider text-amber-600">Pending</div>
+            <div className="rounded-lg bg-amber-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-amber-600">Pending</div>
               <div className="font-semibold tabular-nums text-amber-800">{pto.pendingPtoHours}h</div>
-              <div className="text-[9px] text-amber-700">{pto.pendingRequests} tentative</div>
+              <div className="text-caption text-amber-700">{pto.pendingRequests} tentative</div>
             </div>
-            <div className="rounded-lg bg-rose-50 px-2.5 py-1.5">
-              <div className="text-[9px] uppercase tracking-wider text-rose-500">PH excluded</div>
+            <div className="rounded-lg bg-rose-50 px-2 py-2">
+              <div className="text-caption uppercase tracking-wider text-rose-500">PH excluded</div>
               <div className="font-semibold tabular-nums text-rose-800">{pto.publicHolidayHoursExcluded}h</div>
-              <div className="text-[9px] text-rose-600">never PTO</div>
+              <div className="text-caption text-rose-600">never PTO</div>
             </div>
           </div>
           {leaveToday ? (
-            <p className="mt-1.5 rounded bg-violet-50 px-2 py-1 text-[10px] text-violet-700">
+            <p className="mt-2 rounded bg-violet-50 px-2 py-1 text-caption text-violet-700">
               On {LEAVE_TYPE_SHORT[leaveToday.type]} now ({leaveToday.startDate} → {leaveToday.endDate}). Next responsible:{' '}
               <span className="font-semibold">{cover?.employee.name ?? 'department head'}</span>
               {cover ? ` (${cover.reason})` : ''}.
             </p>
           ) : pto.upcomingLeave ? (
-            <p className="mt-1.5 text-[10px] text-slate-500">
+            <p className="mt-2 text-caption text-slate-500">
               Next leave: {LEAVE_TYPE_SHORT[pto.upcomingLeave.type]} {pto.upcomingLeave.startDate} → {pto.upcomingLeave.endDate} ({pto.upcomingLeave.hours}h
               PTO{pto.upcomingLeave.publicHolidayDays ? `, ${pto.upcomingLeave.publicHolidayDays} PH excluded` : ''}).
             </p>
@@ -299,20 +299,20 @@ export function EmployeeModal({
 
         <div>
           <SectionHeader title="Recent completions" subtitle="Delivered items in the last weeks" />
-          <div className="mt-1.5 grid gap-1 sm:grid-cols-2">
+          <div className="mt-2 grid gap-1 sm:grid-cols-2">
             {recent.map((a) => (
-              <button key={a.id} onClick={() => onOpenActivity(a.id)} className="flex items-center gap-2 rounded-lg border border-slate-100 px-2 py-1.5 text-left hover:border-slate-200 hover:bg-slate-50">
+              <button key={a.id} onClick={() => onOpenActivity(a.id)} className="flex items-center gap-2 rounded-lg border border-slate-100 px-2 py-2 text-left hover:border-slate-200 hover:bg-slate-50">
                 <StatusBadge status={a.status} />
-                <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-700">{a.title}</span>
-                <span className="flex-none text-[9px] text-slate-400">{a.endDate}</span>
+                <span className="min-w-0 flex-1 truncate text-caption text-slate-700">{a.title}</span>
+                <span className="flex-none text-caption text-slate-400">{a.endDate}</span>
                 <SyncPips activity={a} />
               </button>
             ))}
-            {recent.length === 0 ? <p className="text-[11px] text-slate-400">No completed activities yet.</p> : null}
+            {recent.length === 0 ? <p className="text-caption text-slate-400">No completed activities yet.</p> : null}
           </div>
         </div>
 
-        <div className="flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-2 text-[10px] leading-relaxed text-slate-500">
+        <div className="flex items-start gap-2 rounded-lg bg-slate-50 px-4 py-2 text-caption leading-relaxed text-slate-500">
           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 flex-none text-emerald-500" />
           Aggregated numbers are visible to the CEO and Head of Operations for portfolio reporting. Written notes and individual time entries remain
           restricted to the employee, their supervisor chain and the department head.

@@ -15,9 +15,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-24px_rgba(15,23,42,0.35)] ${
-        padded ? 'p-4' : ''
-      } ${className}`}
+      className={`glass-panel rounded-2xl ${padded ? 'p-6' : ''} ${className}`}
     >
       {children}
     </div>
@@ -36,10 +34,10 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap items-start justify-between gap-3 ${className}`}>
+    <div className={`flex flex-wrap items-start justify-between gap-4 ${className}`}>
       <div>
-        <h2 className="text-base font-semibold tracking-tight text-slate-900">{title}</h2>
-        {subtitle ? <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p> : null}
+        <h2 className="text-title font-semibold tracking-tight text-slate-900">{title}</h2>
+        {subtitle ? <p className="mt-0.5 text-caption text-slate-500">{subtitle}</p> : null}
       </div>
       {action}
     </div>
@@ -58,13 +56,13 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 flex-1 basis-[min(100%,32rem)]">
         {eyebrow ? (
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">{eyebrow}</div>
+          <div className="mb-2 text-caption font-semibold uppercase tracking-[0.18em] text-brand-600">{eyebrow}</div>
         ) : null}
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">{title}</h1>
-        {description ? <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-500 sm:text-sm">{description}</p> : null}
+        <h1 className="text-display font-semibold tracking-tight text-slate-900">{title}</h1>
+        {description ? <p className="mt-2 max-w-3xl text-body text-slate-500">{description}</p> : null}
       </div>
       {actions ? <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -97,7 +95,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${
+      className={`inline-flex items-center gap-2 rounded-full px-2 py-0.5 text-caption font-medium ring-1 ring-inset ${
         toneClasses[tone] ?? toneClasses.neutral
       } ${className}`}
     >
@@ -177,8 +175,8 @@ export function Button({
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed ${
-        size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-sm'
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed ${
+        size === 'sm' ? 'px-2 py-2 text-caption' : 'px-4 py-2 text-body'
       } ${buttonVariants[variant]} ${className}`}
     >
       {children}
@@ -221,15 +219,15 @@ export function IconButton({
 /* ------------------------------------------------------------------ */
 export function Label({ children, hint }: { children: React.ReactNode; hint?: string }) {
   return (
-    <label className="mb-1 flex items-center justify-between text-xs font-medium text-slate-700">
+    <label className="mb-2 flex items-center justify-between text-caption font-medium text-slate-700">
       <span>{children}</span>
-      {hint ? <span className="text-[10px] font-normal text-slate-400">{hint}</span> : null}
+      {hint ? <span className="text-caption font-normal text-slate-400">{hint}</span> : null}
     </label>
   );
 }
 
 const fieldClass =
-  'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-slate-50 disabled:text-slate-400';
+  'w-full rounded-lg border border-slate-200/90 bg-white/80 px-4 py-2 text-body backdrop-blur-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-slate-50 disabled:text-slate-400';
 
 export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   const { className = '', ...rest } = props;
@@ -284,7 +282,7 @@ export function Toggle({
   description?: string;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-2.5">
+    <label className="flex cursor-pointer items-start gap-2">
       <button
         type="button"
         role="switch"
@@ -299,8 +297,8 @@ export function Toggle({
         />
       </button>
       <span className="min-w-0">
-        <span className="block text-xs font-medium text-slate-800">{label}</span>
-        {description ? <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{description}</span> : null}
+        <span className="block text-caption font-medium text-slate-800">{label}</span>
+        {description ? <span className="mt-0.5 block text-caption leading-snug text-slate-500">{description}</span> : null}
       </span>
     </label>
   );
@@ -374,24 +372,24 @@ export function Modal({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/45 p-2 backdrop-blur-sm sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/40 p-2 backdrop-blur-md sm:p-8">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`animate-fade-up flex max-h-[calc(100dvh-1rem)] w-full ${width} flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-4rem)] sm:rounded-2xl`}
+        className={`glass-strong animate-fade-up flex max-h-[calc(100dvh-1rem)] w-full ${width} flex-col overflow-hidden rounded-2xl shadow-2xl sm:max-h-[calc(100dvh-4rem)]`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-3 py-3 sm:px-5 sm:py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-4 py-4 sm:px-6 sm:py-4">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-            {subtitle ? <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p> : null}
+            <h3 className="text-title font-semibold text-slate-900">{title}</h3>
+            {subtitle ? <p className="mt-0.5 text-caption text-slate-500">{subtitle}</p> : null}
           </div>
           <IconButton onClick={onClose} title="Close">
             <X className="h-4 w-4" />
           </IconButton>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5">{children}</div>
-        {footer ? <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 bg-slate-50/70 px-3 py-3 sm:px-5">{footer}</div> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">{children}</div>
+        {footer ? <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 bg-slate-50/70 px-4 py-4 sm:px-6">{footer}</div> : null}
       </div>
     </div>
   );
@@ -427,7 +425,7 @@ export function Progress({
           style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
         />
       </div>
-      {showLabel ? <span className="w-9 text-right text-[11px] font-medium tabular-nums text-slate-500">{Math.round(value)}%</span> : null}
+      {showLabel ? <span className="w-9 text-right text-caption font-medium tabular-nums text-slate-500">{Math.round(value)}%</span> : null}
     </div>
   );
 }
@@ -456,17 +454,26 @@ export function StatCard({
     danger: 'bg-rose-50 text-rose-600',
     purple: 'bg-violet-50 text-violet-600',
   };
+  /* Soft tone glow in the corner — the ambient light, caught inside the glass. */
+  const glow: Record<string, string> = {
+    brand: 'bg-brand-400/15',
+    good: 'bg-emerald-400/15',
+    warn: 'bg-amber-400/20',
+    danger: 'bg-rose-400/15',
+    purple: 'bg-violet-400/15',
+  };
   return (
     <Card className="relative overflow-hidden">
-      <div className="flex items-start justify-between gap-3">
+      <div aria-hidden className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl ${glow[tone]}`} />
+      <div className="relative flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">{label}</div>
-          <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="text-2xl font-semibold tracking-tight tabular-nums text-slate-900">{value}</span>
-            {suffix ? <span className="text-xs font-medium text-slate-400">{suffix}</span> : null}
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-500">{label}</div>
+          <div className="mt-2 flex items-baseline gap-1">
+            <span className="text-display font-semibold tracking-tight tabular-nums text-slate-900">{value}</span>
+            {suffix ? <span className="text-caption font-medium text-slate-400">{suffix}</span> : null}
             {typeof delta === 'number' ? (
               <span
-                className={`ml-1 rounded px-1 py-0.5 text-[10px] font-semibold ${
+                className={`ml-1 rounded px-1 py-0.5 text-caption font-semibold ${
                   delta >= 0 ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'
                 }`}
               >
@@ -475,9 +482,9 @@ export function StatCard({
               </span>
             ) : null}
           </div>
-          {hint ? <div className="mt-1 truncate text-[11px] text-slate-500">{hint}</div> : null}
+          {hint ? <div className="mt-2 truncate text-caption text-slate-500">{hint}</div> : null}
         </div>
-        {icon ? <div className={`rounded-lg p-2 ${bg[tone]}`}>{icon}</div> : null}
+        {icon ? <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl ${bg[tone]}`}>{icon}</div> : null}
       </div>
     </Card>
   );
@@ -495,13 +502,13 @@ export function EmptyState({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-10 text-center">
-      <div className="mb-2 rounded-full bg-white p-2.5 text-slate-400 ring-1 ring-slate-200">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/70 bg-white/40 px-6 py-10 text-center backdrop-blur-sm">
+      <div className="mb-4 rounded-full bg-white/85 p-2 text-slate-400 ring-1 ring-slate-200 backdrop-blur-sm">
         {icon ?? <AlertTriangle className="h-5 w-5" />}
       </div>
-      <div className="text-sm font-semibold text-slate-800">{title}</div>
-      {description ? <div className="mt-1 max-w-sm text-xs text-slate-500">{description}</div> : null}
-      {action ? <div className="mt-3">{action}</div> : null}
+      <div className="text-body font-semibold text-slate-800">{title}</div>
+      {description ? <div className="mt-2 max-w-sm text-caption text-slate-500">{description}</div> : null}
+      {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
 }
@@ -521,7 +528,7 @@ export function Tabs<T extends string>({
   guideSkip?: boolean;
 }) {
   return (
-    <div className={`flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 sm:flex-wrap sm:overflow-visible ${className}`}>
+    <div className={`flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-xl bg-slate-900/[0.05] p-1 backdrop-blur-sm sm:flex-wrap sm:overflow-visible ${className}`}>
       {tabs.map((t) => (
         <button
           key={t.id}
@@ -530,14 +537,14 @@ export function Tabs<T extends string>({
           data-guide-skip={guideSkip ? 'true' : undefined}
           data-guide-label={t.label}
           data-guide-active={value === t.id ? 'true' : undefined}
-          className={`inline-flex flex-none items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-            value === t.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+          className={`inline-flex flex-none items-center gap-2 rounded-md px-2 py-2 text-caption font-medium transition-colors ${
+            value === t.id ? 'bg-white/85 text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >
           {t.label}
           {typeof t.count === 'number' ? (
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+              className={`rounded-full px-2 py-0.5 text-caption tabular-nums ${
                 value === t.id ? 'bg-slate-100 text-slate-600' : 'bg-slate-200/70 text-slate-500'
               }`}
             >
@@ -552,8 +559,8 @@ export function Tabs<T extends string>({
 
 export function TableShell({ children, minWidth = 720 }: { children: React.ReactNode; minWidth?: number }) {
   return (
-    <div className="-mx-4 overflow-x-auto px-4">
-      <table className="w-full border-separate border-spacing-0 text-left text-sm" style={{ minWidth }}>
+    <div className="-mx-6 overflow-x-auto px-6">
+      <table className="w-full border-separate border-spacing-0 text-left text-body" style={{ minWidth }}>
         {children}
       </table>
     </div>
@@ -571,7 +578,7 @@ export function Th({
 }) {
   return (
     <th
-      className={`sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 backdrop-blur ${
+      className={`sticky top-0 z-10 border-b border-slate-200 bg-white/55 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 backdrop-blur ${
         align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'
       } ${className}`}
     >
@@ -591,7 +598,7 @@ export function Td({
 }) {
   return (
     <td
-      className={`border-b border-slate-100 px-3 py-2.5 align-middle text-slate-700 ${
+      className={`border-b border-slate-100 px-4 py-2 align-middle text-slate-700 ${
         align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'
       } ${className}`}
     >

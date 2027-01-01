@@ -166,7 +166,7 @@ function MyStandupTab({ date }: { date: string }) {
   };
 
   return (
-    <div className="grid gap-3 xl:grid-cols-3">
+    <div className="grid gap-4 xl:grid-cols-3">
       <Card className="xl:col-span-2">
         <SectionHeader
           title="My daily stand-up"
@@ -188,7 +188,7 @@ function MyStandupTab({ date }: { date: string }) {
           }
         />
         {!workingDay ? (
-          <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-800">
+          <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-caption leading-snug text-amber-800">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-none" />
             {prettyDate(date)} is a weekly off or public holiday in your country. Stand-ups are normally only recorded on working days.
           </div>
@@ -200,7 +200,7 @@ function MyStandupTab({ date }: { date: string }) {
               {feelingScale(tenant).map((option) => (
                 <button key={option.value} type="button" role="radio" aria-checked={draft.feeling === option.value}
                   onClick={() => patch({ feeling: option.value })}
-                  className="rounded-lg border-2 px-3 py-2 text-xs font-medium transition"
+                  className="rounded-lg border-2 px-4 py-2 text-caption font-medium transition"
                   style={{ borderColor: option.color, backgroundColor: draft.feeling === option.value ? option.color : 'white', color: draft.feeling === option.value ? 'white' : option.color }}>
                   {option.value} · {option.label}
                 </button>
@@ -231,15 +231,15 @@ function MyStandupTab({ date }: { date: string }) {
 
           {/* Action items of the day */}
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-700">Action items for the day</span>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-caption font-medium text-slate-700">Action items for the day</span>
               <Button size="sm" variant="ghost" onClick={addAction} className="!px-2 !py-1">
                 <Plus className="h-3.5 w-3.5" /> Add action
               </Button>
             </div>
             <div className="space-y-2">
               {draft.actionItems.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-3 py-2.5 text-[11px] text-slate-400">
+                <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-2 text-caption text-slate-400">
                   No action items yet — add what you commit to close today.
                 </p>
               ) : null}
@@ -249,13 +249,13 @@ function MyStandupTab({ date }: { date: string }) {
                     value={action.title}
                     onChange={(e) => updateAction(action.id, { title: e.target.value })}
                     placeholder="Action item — what will be done and by when"
-                    className="!py-1.5 text-xs"
+                    className="!py-2 text-caption"
                   />
                   <Input
                     type="date"
                     value={action.dueDate ?? ''}
                     onChange={(e) => updateAction(action.id, { dueDate: e.target.value || null })}
-                    className="!w-[140px] !py-1.5 text-xs"
+                    className="!w-[140px] !py-2 text-caption"
                     aria-label="Due date"
                   />
                   <IconX onClick={() => removeAction(action.id)} label="Remove action item" />
@@ -266,15 +266,15 @@ function MyStandupTab({ date }: { date: string }) {
 
           {/* Support requests / callouts */}
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-700">Support requests &amp; callouts</span>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-caption font-medium text-slate-700">Support requests &amp; callouts</span>
               <Button size="sm" variant="ghost" onClick={addRequest} className="!px-2 !py-1">
                 <LifeBuoy className="h-3.5 w-3.5" /> Raise support
               </Button>
             </div>
             <div className="space-y-2">
               {draft.supportRequests.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-3 py-2.5 text-[11px] text-slate-400">
+                <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-2 text-caption text-slate-400">
                   No support raised. Use this for help inside your department or a cross-functional callout to another team.
                 </p>
               ) : null}
@@ -285,7 +285,7 @@ function MyStandupTab({ date }: { date: string }) {
                       value={request.description}
                       onChange={(e) => updateRequest(request.id, { description: e.target.value })}
                       placeholder="Describe the support you need…"
-                      className="min-h-[56px] !py-1.5 text-xs"
+                      className="min-h-[56px] !py-2 text-caption"
                     />
                     <IconX onClick={() => removeRequest(request.id)} label="Remove support request" />
                   </div>
@@ -326,7 +326,7 @@ function MyStandupTab({ date }: { date: string }) {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4">
+        <div className="mt-6 flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4">
           <Button variant="secondary" onClick={() => save('draft')}>
             Save draft
           </Button>
@@ -336,10 +336,10 @@ function MyStandupTab({ date }: { date: string }) {
         </div>
       </Card>
 
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Card>
           <SectionHeader title="How the daily stand-up works" subtitle="The same rhythm in every department" />
-          <ol className="mt-3 space-y-2.5 text-[11px] leading-snug text-slate-600">
+          <ol className="mt-4 space-y-2 text-caption leading-snug text-slate-600">
             {[
               'Share what you completed on the last working day.',
               'Give a progress update against your current deliverables.',
@@ -348,7 +348,7 @@ function MyStandupTab({ date }: { date: string }) {
               'List the action items you commit to for the day.',
             ].map((step, i) => (
               <li key={i} className="flex gap-2">
-                <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-50 text-[10px] font-semibold text-brand-700">
+                <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-50 text-caption font-semibold text-brand-700">
                   {i + 1}
                 </span>
                 {step}
@@ -358,7 +358,7 @@ function MyStandupTab({ date }: { date: string }) {
         </Card>
         <Card>
           <SectionHeader title="Who sees this" subtitle="Reporting-line visibility" />
-          <ul className="mt-3 space-y-2 text-[11px] leading-snug text-slate-600">
+          <ul className="mt-4 space-y-2 text-caption leading-snug text-slate-600">
             <li className="flex gap-2">
               <UserCheck className="mt-0.5 h-3.5 w-3.5 flex-none text-brand-500" />
               Your reporting leads can review submitted check-ins from their downstream reports.
@@ -384,7 +384,7 @@ function IconX({ onClick, label }: { onClick: () => void; label: string }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex-none rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+      className="flex-none rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
     >
       <X className="h-4 w-4" />
     </button>
@@ -406,9 +406,9 @@ function PulseTiles({ pulse }: { pulse: DepartmentStandupPulse }) {
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
       {tiles.map((tile) => (
-        <div key={tile.label} className={`rounded-lg ${tile.bg} px-3 py-2.5`}>
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">{tile.label}</div>
-          <div className={`mt-0.5 text-lg font-semibold tabular-nums ${tile.tone}`}>{tile.value}</div>
+        <div key={tile.label} className={`rounded-lg ${tile.bg} px-4 py-2`}>
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-500">{tile.label}</div>
+          <div className={`mt-0.5 text-title font-semibold tabular-nums ${tile.tone}`}>{tile.value}</div>
         </div>
       ))}
     </div>
@@ -429,33 +429,33 @@ function StandupDetail({ entry, departmentId }: { entry: StandupEntry; departmen
     status === 'open' ? 'acknowledged' : status === 'acknowledged' ? 'resolved' : 'open';
 
   return (
-    <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/50 p-3">
-      {entry.feeling ? (() => { const choice = feelingScale(tenant).find((option) => option.value === entry.feeling); return choice ? <div className="text-xs font-semibold" style={{ color: choice.color }}>Feeling: {choice.value} · {choice.label}</div> : null; })() : null}
+    <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50/50 p-4">
+      {entry.feeling ? (() => { const choice = feelingScale(tenant).find((option) => option.value === entry.feeling); return choice ? <div className="text-caption font-semibold" style={{ color: choice.color }}>Feeling: {choice.value} · {choice.label}</div> : null; })() : null}
       <div className="grid gap-2 md:grid-cols-2">
         <DetailBlock label="Last working day">{entry.lastDayUpdate}</DetailBlock>
         <DetailBlock label="Progress update">{entry.progressUpdate}</DetailBlock>
       </div>
       {entry.blockers.trim() ? (
-        <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3 py-2">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-700">
+        <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-2">
+          <div className="flex items-center gap-2 text-caption font-semibold uppercase tracking-wider text-rose-700">
             <AlertTriangle className="h-3 w-3" /> Blocker
           </div>
-          <p className="mt-1 text-[11px] leading-snug text-rose-900">{entry.blockers}</p>
+          <p className="mt-1 text-caption leading-snug text-rose-900">{entry.blockers}</p>
         </div>
       ) : (
-        <div className="flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] font-medium text-emerald-800">
+        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-caption font-medium text-emerald-800">
           <CheckCircle2 className="h-3.5 w-3.5" /> No blockers raised
         </div>
       )}
 
       {entry.actionItems.length > 0 ? (
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="mb-2 flex items-center gap-2 text-caption font-semibold uppercase tracking-wider text-slate-500">
             <ClipboardList className="h-3 w-3" /> Action items
           </div>
           <ul className="space-y-1">
             {entry.actionItems.map((action) => (
-              <li key={action.id} className="flex items-center gap-2 text-[11px] text-slate-700">
+              <li key={action.id} className="flex items-center gap-2 text-caption text-slate-700">
                 <button
                   type="button"
                   disabled={!canToggle}
@@ -470,7 +470,7 @@ function StandupDetail({ entry, departmentId }: { entry: StandupEntry; departmen
                   )}
                 </button>
                 <span className={action.status === 'done' ? 'text-slate-400 line-through' : ''}>{action.title}</span>
-                {action.dueDate ? <span className="ml-auto flex-none text-[10px] text-slate-400">due {action.dueDate}</span> : null}
+                {action.dueDate ? <span className="ml-auto flex-none text-caption text-slate-400">due {action.dueDate}</span> : null}
               </li>
             ))}
           </ul>
@@ -479,14 +479,14 @@ function StandupDetail({ entry, departmentId }: { entry: StandupEntry; departmen
 
       {entry.supportRequests.length > 0 ? (
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="mb-2 flex items-center gap-2 text-caption font-semibold uppercase tracking-wider text-slate-500">
             <LifeBuoy className="h-3 w-3" /> Support callouts
           </div>
-          <ul className="space-y-1.5">
+          <ul className="space-y-2">
             {entry.supportRequests.map((request) => (
-              <li key={request.id} className="rounded-lg border border-sky-200 bg-sky-50/60 px-2.5 py-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <p className="min-w-0 flex-1 text-[11px] leading-snug text-slate-700">{request.description}</p>
+              <li key={request.id} className="rounded-lg border border-sky-200 bg-sky-50/60 px-2 py-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="min-w-0 flex-1 text-caption leading-snug text-slate-700">{request.description}</p>
                   <Badge tone={request.type === 'cross_functional' ? 'purple' : 'info'}>
                     {request.type === 'cross_functional'
                       ? `Cross-functional → ${deptMap.get(request.targetDepartmentId ?? '')?.code ?? 'team'}`
@@ -497,11 +497,11 @@ function StandupDetail({ entry, departmentId }: { entry: StandupEntry; departmen
                   </Badge>
                 </div>
                 {canResolve && request.status !== 'resolved' ? (
-                  <div className="mt-1.5 flex justify-end">
+                  <div className="mt-2 flex justify-end">
                     <Button
                       size="sm"
                       variant="secondary"
-                      className="!px-2 !py-1 !text-[10px]"
+                      className="!px-2 !py-1 !text-caption"
                       onClick={() => setSupportRequestStatus(entry.id, request.id, nextStatus(request.status))}
                     >
                       {request.status === 'open' ? 'Acknowledge' : 'Mark resolved'}
@@ -519,9 +519,9 @@ function StandupDetail({ entry, departmentId }: { entry: StandupEntry; departmen
 
 function DetailBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{label}</div>
-      <p className="mt-1 text-[11px] leading-snug text-slate-700">{children || <span className="text-slate-300">Not provided</span>}</p>
+    <div className="rounded-lg border border-slate-200 bg-white px-4 py-2">
+      <div className="text-caption font-semibold uppercase tracking-wider text-slate-400">{label}</div>
+      <p className="mt-1 text-caption leading-snug text-slate-700">{children || <span className="text-slate-300">Not provided</span>}</p>
     </div>
   );
 }
@@ -570,8 +570,8 @@ function DepartmentBoardTab({
   }
 
   return (
-    <div className="space-y-3">
-      <Card className="!py-3">
+    <div className="space-y-4">
+      <Card className="!py-4">
         <div className="flex flex-wrap items-center gap-2">
           <div className="min-w-[240px] flex-1">
             <Select value={department.id} onChange={(e) => onDepartmentChange(e.target.value)} aria-label="Department">
@@ -583,7 +583,7 @@ function DepartmentBoardTab({
             </Select>
           </div>
           <DateNavigator date={date} onChange={onDateChange} />
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-500">
+          <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-caption text-slate-500">
             <Avatar name={head?.name ?? 'Unassigned'} color={head?.avatarColor ?? '#94a3b8'} size={22} />
             <span>Head: <span className="font-medium text-slate-700">{head?.name ?? 'Unassigned'}</span></span>
           </div>
@@ -600,11 +600,11 @@ function DepartmentBoardTab({
             </div>
           }
         />
-        <div className="mt-3">
+        <div className="mt-4">
           <PulseTiles pulse={pulse} />
         </div>
         {pulse.crossFunctionalCount > 0 ? (
-          <div className="mt-2 flex items-center gap-2 rounded-lg border border-violet-200 bg-violet-50/70 px-3 py-2 text-[11px] text-violet-800">
+          <div className="mt-2 flex items-center gap-2 rounded-lg border border-violet-200 bg-violet-50/70 px-4 py-2 text-caption text-violet-800">
             <Megaphone className="h-3.5 w-3.5 flex-none" />
             {pulse.crossFunctionalCount} cross-functional support callout{pulse.crossFunctionalCount === 1 ? '' : 's'} need another department’s attention today.
           </div>
@@ -650,27 +650,27 @@ function DepartmentBoardTab({
                         toggleRow();
                       }
                     }}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                    className="flex w-full cursor-pointer items-center gap-4 rounded-lg px-2 py-2 text-left hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-100"
                   >
                     <Avatar name={employee.name} color={employee.avatarColor} size={30} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-semibold text-slate-800">{employee.name}</div>
-                      <div className="truncate text-[10px] text-slate-400">{employee.code} · {employeeTitle(employee)}</div>
+                      <div className="truncate text-caption font-semibold text-slate-800">{employee.name}</div>
+                      <div className="truncate text-caption text-slate-400">{employee.code} · {employeeTitle(employee)}</div>
                     </div>
                     {entry ? (
                       <span className="hidden items-center gap-2 sm:flex">
                         {entry.blockers.trim() ? (
-                          <span className="flex items-center gap-1 rounded bg-rose-50 px-1.5 py-0.5 text-[9px] font-medium text-rose-600">
+                          <span className="flex items-center gap-1 rounded bg-rose-50 px-2 py-0.5 text-caption font-medium text-rose-600">
                             <AlertTriangle className="h-2.5 w-2.5" /> {entry.blockers.trim() ? '1 blocker' : ''}
                           </span>
                         ) : null}
                         {openSupport(entry).length ? (
-                          <span className="flex items-center gap-1 rounded bg-sky-50 px-1.5 py-0.5 text-[9px] font-medium text-sky-600">
+                          <span className="flex items-center gap-1 rounded bg-sky-50 px-2 py-0.5 text-caption font-medium text-sky-600">
                             <LifeBuoy className="h-2.5 w-2.5" /> {openSupport(entry).length} support
                           </span>
                         ) : null}
                         {openActions(entry).length ? (
-                          <span className="flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-medium text-slate-500">
+                          <span className="flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-caption font-medium text-slate-500">
                             <ClipboardList className="h-2.5 w-2.5" /> {openActions(entry).length} actions
                           </span>
                         ) : null}
@@ -684,7 +684,7 @@ function DepartmentBoardTab({
                           e.stopPropagation();
                           toast.push({ tone: 'info', title: `Reminder queued for ${employee.name}`, description: 'A stand-up reminder will be sent through the workspace notification channel.' });
                         }}
-                        className="flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-medium text-slate-500 hover:bg-white hover:text-slate-800"
+                        className="flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-caption font-medium text-slate-500 hover:bg-white hover:text-slate-800"
                       >
                         <Send className="h-3 w-3" /> Remind
                       </button>
@@ -692,12 +692,12 @@ function DepartmentBoardTab({
                     <ChevronDown className={`h-4 w-4 flex-none text-slate-300 transition-transform ${open ? 'rotate-180' : ''}`} />
                   </div>
                   {open && entry ? (
-                    <div className="px-2 pb-3">
+                    <div className="px-2 pb-4">
                       <StandupDetail entry={entry} departmentId={department.id} />
                     </div>
                   ) : null}
                   {open && !entry && working ? (
-                    <div className="px-2 pb-3">
+                    <div className="px-2 pb-4">
                       <EmptyState
                         icon={<Circle className="h-4 w-4" />}
                         title="No stand-up submitted"
@@ -743,8 +743,8 @@ function ExecutivePulseTab({ date, onOpenDepartment }: { date: string; onOpenDep
   const empMap = new Map(state.employees.map((e) => [e.id, e]));
 
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <SummaryTile label="Group submission" value={`${rate}%`} hint={`${totals.submitted} of ${totals.members} people`} tone="brand" />
         <SummaryTile label="Pending check-ins" value={String(totals.pending)} hint="Draft or not started" tone="warn" />
         <SummaryTile label="Blockers raised" value={String(totals.blockers)} hint="Across submitted stand-ups" tone="danger" />
@@ -759,7 +759,7 @@ function ExecutivePulseTab({ date, onOpenDepartment }: { date: string; onOpenDep
             subtitle={`Reporting-line callouts for ${prettyDate(date)} — open a department to read visible check-ins`}
           />
         </div>
-        <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 p-4 md:grid-cols-2 xl:grid-cols-3">
           {pulses.map((pulse) => {
             const dept = deptMap.get(pulse.departmentId);
             if (!dept) return null;
@@ -769,26 +769,26 @@ function ExecutivePulseTab({ date, onOpenDepartment }: { date: string; onOpenDep
                 key={dept.id}
                 type="button"
                 onClick={() => onOpenDepartment(dept.id)}
-                className="rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
+                className="rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
               >
                 <div className="flex items-center gap-2">
                   <span className="h-8 w-1 rounded-full" style={{ background: dept.color }} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-semibold text-slate-800">{dept.name}</div>
-                    <div className="truncate text-[10px] text-slate-400">
+                    <div className="truncate text-caption font-semibold text-slate-800">{dept.name}</div>
+                    <div className="truncate text-caption text-slate-400">
                       {dept.code} · {head?.name ?? 'Unassigned head'}
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-slate-300" />
                 </div>
-                <div className="mt-3">
-                  <div className="mb-1 flex items-center justify-between text-[10px] text-slate-500">
+                <div className="mt-4">
+                  <div className="mb-1 flex items-center justify-between text-caption text-slate-500">
                     <span>Submission</span>
                     <span className="font-semibold tabular-nums text-slate-700">{pulse.submissionRate}%</span>
                   </div>
                   <Progress value={pulse.submissionRate} tone={pulse.submissionRate >= 80 ? 'good' : pulse.submissionRate >= 50 ? 'warn' : 'danger'} height={5} />
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-4 flex flex-wrap gap-2">
                   <Pill active={pulse.pendingCount + pulse.draftCount > 0} tone="amber">
                     {pulse.pendingCount + pulse.draftCount} pending
                   </Pill>
@@ -821,22 +821,22 @@ function SummaryTile({ label, value, hint, tone }: { label: string; value: strin
   };
   return (
     <Card>
-      <div className={`inline-flex rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${tones[tone]}`}>{label}</div>
-      <div className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">{value}</div>
-      <div className="mt-0.5 text-[11px] text-slate-500">{hint}</div>
+      <div className={`inline-flex rounded-lg px-2 py-1 text-caption font-semibold uppercase tracking-wider ${tones[tone]}`}>{label}</div>
+      <div className="mt-2 text-display font-semibold tabular-nums text-slate-900">{value}</div>
+      <div className="mt-0.5 text-caption text-slate-500">{hint}</div>
     </Card>
   );
 }
 
 function Pill({ children, active, tone }: { children: React.ReactNode; active: boolean; tone: 'amber' | 'rose' | 'sky' | 'violet' }) {
-  if (!active) return <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-400">All clear</span>;
+  if (!active) return <span className="rounded-full bg-slate-100 px-2 py-0.5 text-caption font-medium text-slate-400">All clear</span>;
   const tones: Record<string, string> = {
     amber: 'bg-amber-50 text-amber-700',
     rose: 'bg-rose-50 text-rose-700',
     sky: 'bg-sky-50 text-sky-700',
     violet: 'bg-violet-50 text-violet-700',
   };
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption font-medium ${tones[tone]}`}>{children}</span>;
 }
 
 /** Leadership communications are intentional messages, never copied personal check-ins. */
@@ -848,11 +848,11 @@ function LeadershipUpdates() {
   const canPublish = canPublishLeadershipUpdate(state, scope.user.id);
   return <Card className="mb-4">
     <SectionHeader title="Leadership cascade" subtitle="Separate updates from department heads and leads flow down their reporting line, without revealing higher personal stand-ups." />
-    {updates.length ? <div className="mt-3 space-y-2">{updates.map((update) => <div key={update.id} className="rounded-lg bg-brand-50/60 p-2.5 text-xs text-slate-700">
-      <div className="mb-1 text-[10px] font-semibold text-brand-700">{state.employees.find((person) => person.id === update.authorId)?.name ?? 'Department lead'} · {new Date(update.createdAt).toLocaleDateString()}</div>
+    {updates.length ? <div className="mt-4 space-y-2">{updates.map((update) => <div key={update.id} className="rounded-lg bg-brand-50/60 p-2 text-caption text-slate-700">
+      <div className="mb-1 text-caption font-semibold text-brand-700">{state.employees.find((person) => person.id === update.authorId)?.name ?? 'Department lead'} · {new Date(update.createdAt).toLocaleDateString()}</div>
       <p className="whitespace-pre-wrap">{update.message}</p>
-    </div>)}</div> : <p className="mt-2 text-xs text-slate-400">No cascaded updates for your reporting line yet.</p>}
-    {canPublish ? <div className="mt-3 flex flex-wrap items-end gap-2"><div className="min-w-[220px] flex-1"><Textarea value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Share a leadership update with your downstream team…" /></div>
+    </div>)}</div> : <p className="mt-2 text-caption text-slate-400">No cascaded updates for your reporting line yet.</p>}
+    {canPublish ? <div className="mt-4 flex flex-wrap items-end gap-2"><div className="min-w-[220px] flex-1"><Textarea value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Share a leadership update with your downstream team…" /></div>
       <Button size="sm" variant="primary" onClick={() => { const error = publishLeadershipUpdate(message); if (error) toast.push({ tone: 'error', title: 'Update not published', description: error }); else { setMessage(''); toast.push({ tone: 'success', title: 'Update cascaded to your reporting line' }); } }}>Publish update</Button></div> : null}
   </Card>;
 }
@@ -906,7 +906,7 @@ export function StandupsPage() {
         actions={<DateNavigator date={date} onChange={setDate} />}
       />
 
-      <Card className="mb-4 !py-3">
+      <Card className="mb-4 !py-4">
         <Tabs<StandupTab> guideSkip tabs={tabs} value={tab} onChange={setTab} />
       </Card>
 

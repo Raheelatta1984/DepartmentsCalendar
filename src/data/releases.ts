@@ -81,6 +81,24 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    title: 'A premium refresh: numbers first, an 8-point grid, four type sizes and layered glass',
+    date: '2027-01-01',
+    released: '1 January 2027',
+    label: 'Just added',
+    tone: 'brand',
+    icon: 'layout',
+    description:
+      'The whole portal was put on one calm design system. Key figures and page titles now lead every screen, spacing snaps to an 8-point grid so sections breathe, the type scale is cut to four sizes, and cards, menus and dialogs float as layered glass over a soft ambient light tinted by each entity’s brand colour.',
+    bullets: [
+      'Visual hierarchy: delivery score, hours and utilisation read first, at display size, before supporting detail',
+      'An 8-point grid: page padding, card padding and section gaps snap to 8 / 16 / 24 / 32px steps',
+      'A four-size type scale (12 / 14 / 18 / 28) replaces the scattered font sizes — labels, body, titles, numbers',
+      'Layered glass: cards, the topbar, menus, modals and toasts share frosted, translucent surfaces with stacked shadows',
+      'Ambient light: a soft brand-tinted glow sits behind the app and shifts with each entity’s accent colour',
+    ],
+    link: { view: 'theme-studio', label: 'See the accent colours in Theme Studio' },
+  },
+  {
     title: 'App demo: a Play-Store-style, tenant-aware product tour exportable to PDF',
     date: '2026-11-04',
     released: '4 November 2026',

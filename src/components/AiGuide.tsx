@@ -257,18 +257,18 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
 
   if (!enabled) {
     return (
-      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-[#d9c377] bg-[#f6e6a2]/70 px-3 py-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-[#d9c377] bg-[#f6e6a2]/70 px-4 py-2">
         <Sparkles className="h-4 w-4" style={{ color: INK }} />
-        <span className="text-[11px] font-semibold" style={{ color: INK }}>
+        <span className="text-caption font-semibold" style={{ color: INK }}>
           AI guide is off.
         </span>
-        <span className="text-[11px]" style={{ color: INK_MUTED }}>
+        <span className="text-caption" style={{ color: INK_MUTED }}>
           The guidance panel sits at the top of every tab when it is on.
         </span>
         <button
           type="button"
           onClick={() => setEnabled(true)}
-          className="ml-auto rounded-full border border-[#4a442a]/45 px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-[#e6d189]/60"
+          className="ml-auto rounded-full border border-[#4a442a]/45 px-2 py-1 text-caption font-semibold transition-colors hover:bg-[#e6d189]/60"
           style={{ color: INK }}
         >
           Show AI guide
@@ -278,7 +278,7 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
   }
 
   return (
-    <section className="mb-3">
+    <section className="mb-4">
       <div
         role="complementary"
         aria-label="AI guide"
@@ -296,21 +296,21 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
           className="pointer-events-none absolute -top-2 left-6 h-5 w-24 -rotate-2 rounded-[2px] border border-white/55 bg-white/60 shadow-[0_3px_8px_rgba(15,23,42,0.14)]"
         />
 
-        <div className="flex flex-wrap items-start gap-x-3 gap-y-1.5 px-3 pb-2 pt-2.5 sm:px-4">
-          <span className="mt-0.5 rounded-md bg-[#22200f] px-2 py-1 text-[9px] font-bold uppercase leading-none tracking-[0.2em] text-[#f7ecc6]">
+        <div className="flex flex-wrap items-start gap-x-4 gap-y-2 px-4 pb-2 pt-2 sm:px-4">
+          <span className="mt-0.5 rounded-md bg-[#22200f] px-2 py-1 text-caption font-bold uppercase leading-none tracking-[0.2em] text-[#f7ecc6]">
             Guide
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <h2 data-guide-ignore className="text-[15px] font-bold leading-tight tracking-tight" style={{ color: INK }}>
+              <h2 data-guide-ignore className="text-body font-bold leading-tight tracking-tight" style={{ color: INK }}>
                 {guide.entry.title}
               </h2>
-              <span className="text-[11px] italic leading-tight" style={{ color: INK_MUTED }}>
+              <span className="text-caption italic leading-tight" style={{ color: INK_MUTED }}>
                 {guide.subtitle}
               </span>
             </div>
             {open ? (
-              <p className="mt-1 max-w-4xl text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
+              <p className="mt-1 max-w-4xl text-caption leading-relaxed" style={{ color: INK_SOFT }}>
                 {guide.entry.blurb}
               </p>
             ) : null}
@@ -321,7 +321,7 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
                 type="button"
                 onClick={() => setLiveOpen((v) => !v)}
                 aria-expanded={liveOpen}
-                className="flex items-center gap-1 rounded-full border border-[#4a442a]/35 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.05em] transition-colors hover:bg-[#e6d189]/60"
+                className="flex items-center gap-1 rounded-full border border-[#4a442a]/35 px-2 py-1 text-caption font-bold uppercase tracking-[0.05em] transition-colors hover:bg-[#e6d189]/60"
                 style={{ color: '#4e4a2b' }}
               >
                 <ChevronRight className="h-3 w-3 transition-transform" style={{ transform: liveOpen ? 'rotate(90deg)' : 'none' }} />
@@ -353,14 +353,14 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
         </div>
 
         {open ? (
-          <div className="grid gap-x-6 gap-y-2 border-t px-3 pb-2.5 pt-2 sm:px-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" style={{ borderColor: 'rgba(133,118,58,0.28)' }}>
+          <div className="grid gap-x-6 gap-y-2 border-t px-4 pb-2 pt-2 sm:px-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" style={{ borderColor: 'rgba(133,118,58,0.28)' }}>
             <div>
               {guide.entry.tips.length ? (
                 <>
-                  <p className="text-[12px] font-bold leading-none" style={{ color: INK }}>
+                  <p className="text-caption font-bold leading-none" style={{ color: INK }}>
                     Do this:
                   </p>
-                  <ol className="mt-1.5 list-decimal space-y-1 pl-[19px] text-[12.5px] leading-snug marker:font-semibold" style={{ color: INK_SOFT }}>
+                  <ol className="mt-2 list-decimal space-y-1 pl-[19px] text-caption leading-snug marker:font-semibold" style={{ color: INK_SOFT }}>
                     {guide.entry.tips.map((tip) => (
                       <li key={tip} className="pl-0.5">
                         {tip}
@@ -371,20 +371,20 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
               ) : null}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {guide.entry.watch ? (
-                <p className="text-[12.5px] leading-snug" style={{ color: WATCH }}>
+                <p className="text-caption leading-snug" style={{ color: WATCH }}>
                   <span className="font-bold">Watch: </span>
                   {guide.entry.watch}
                 </p>
               ) : null}
 
               {liveOpen && liveCount ? (
-                <div className="rounded-lg border px-2 py-1.5" style={{ borderColor: 'rgba(133,118,58,0.28)' }}>
+                <div className="rounded-lg border px-2 py-2" style={{ borderColor: 'rgba(133,118,58,0.28)' }}>
                   {liveFacts.length ? (
-                    <dl className="grid gap-x-3 gap-y-1 sm:grid-cols-2">
+                    <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
                       {liveFacts.map((fact) => (
-                        <div key={fact.label} className="flex items-baseline gap-1.5 text-[11px] leading-snug">
+                        <div key={fact.label} className="flex items-baseline gap-2 text-caption leading-snug">
                           <dt className="flex-none" style={{ color: INK_MUTED }}>
                             {fact.label}
                           </dt>
@@ -396,9 +396,9 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
                     </dl>
                   ) : null}
                   {notes.length ? (
-                    <ul className="mt-1 space-y-0.5 border-t pt-1 text-[11px] leading-snug" style={{ borderColor: 'rgba(133,118,58,0.28)', color: INK_SOFT }}>
+                    <ul className="mt-1 space-y-0.5 border-t pt-1 text-caption leading-snug" style={{ borderColor: 'rgba(133,118,58,0.28)', color: INK_SOFT }}>
                       {notes.map((note) => (
-                        <li key={note} className="flex gap-1.5">
+                        <li key={note} className="flex gap-2">
                           <span aria-hidden="true" style={{ color: INK_MUTED }}>
                             ·
                           </span>
@@ -410,7 +410,7 @@ export function AiGuide({ view, filters }: { view: ViewKey; filters: AppFilters 
                 </div>
               ) : null}
 
-              <p className="border-t pt-1.5 text-[10px] leading-relaxed" style={{ borderColor: 'rgba(133,118,58,0.3)', color: INK_MUTED }}>
+              <p className="border-t pt-2 text-caption leading-relaxed" style={{ borderColor: 'rgba(133,118,58,0.3)', color: INK_MUTED }}>
                 The notes are written by the people who built the screens and refreshed with the engine’s own figures; they
                 are guidance, not advice, and they never override a rule the engine enforces.
               </p>

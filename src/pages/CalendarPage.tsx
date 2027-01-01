@@ -318,13 +318,13 @@ export function CalendarPage({
         }
       />
 
-      <Card className="mb-3 !py-3">
+      <Card className="mb-4 !py-4">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-1 py-0.5">
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => shift(-1)} aria-label="Previous period">
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[190px] text-center text-xs font-semibold text-slate-800" aria-live="polite">
+            <span className="min-w-[190px] text-center text-caption font-semibold text-slate-800" aria-live="polite">
               {rangeLabel}
             </span>
             <button className="rounded p-1 text-slate-400 hover:bg-slate-50" onClick={() => shift(1)} aria-label="Next period">
@@ -373,7 +373,7 @@ export function CalendarPage({
           </div>
           <button
             onClick={() => setShowHolidays((v) => !v)}
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+            className={`ml-auto inline-flex items-center gap-2 rounded-lg border px-2 py-2 text-caption font-medium transition-colors ${
               showHolidays ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-500'
             }`}
           >
@@ -381,7 +381,7 @@ export function CalendarPage({
             {showHolidays ? 'Public holidays on' : 'Holidays hidden'}
           </button>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-slate-500">
           <span>
             {activitiesInGrid.length} activities · {humanHours(activitiesInGrid.reduce((sum, a) => sum + a.plannedHours, 0))} planned
           </span>
@@ -390,8 +390,8 @@ export function CalendarPage({
         </div>
       </Card>
 
-      <div className="grid gap-3 xl:grid-cols-[1fr_320px]">
-        <div className="min-w-0 space-y-3">
+      <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
+        <div className="min-w-0 space-y-4">
           {mode === 'year' ? (
             <Card padded={false} className="overflow-hidden">
               <div className="grid gap-2 bg-slate-50/60 p-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
@@ -421,7 +421,7 @@ export function CalendarPage({
                   />
                 ))}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-3 py-2 text-[10px] text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-4 py-2 text-caption text-slate-500">
                 <span>Twelve months at a glance. Dots are activities (3 per day max; the number badge is the day’s total).</span>
                 <span>Double-click a day to open it in the Day grain.</span>
               </div>
@@ -429,7 +429,7 @@ export function CalendarPage({
           ) : null}
 
           {mode === 'quarter' ? (
-            <div className="grid gap-3 lg:grid-cols-3">
+            <div className="grid gap-4 lg:grid-cols-3">
               {monthPanels.map((panel) => (
                 <Card key={toISO(panel.month)} padded={false} className="overflow-hidden">
                   <MonthGrid
@@ -494,17 +494,17 @@ export function CalendarPage({
               <div className="overflow-x-auto">
                 <div className="min-w-[860px]">
                   <div className="sticky top-0 z-10 grid border-b border-slate-200 bg-slate-50/95" style={{ gridTemplateColumns: '180px repeat(7, minmax(0,1fr))' }}>
-                    <div className="px-2 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Employee</div>
+                    <div className="px-2 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500">Employee</div>
                     {days.slice(0, 7).map((d) => {
                       const holiday = holidayForDay(d.iso);
                       return (
-                        <div key={d.iso} className={`border-l border-slate-200 px-1.5 py-1.5 text-center ${holiday ? 'bg-rose-50/70' : ''}`}>
-                          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{format(d.date, 'EEE')}</div>
-                          <div className="text-xs font-semibold text-slate-800">{format(d.date, 'dd MMM')}</div>
-                          <div className="truncate text-[9px] text-rose-500" title={holidayLabel(holiday)}>{holiday ? holidayLabel(holiday) : d.isWeekend ? 'weekly off' : ''}</div>
-                          <div className="mt-0.5 text-[9px] text-slate-400">{workloadByDay.get(d.iso) ?? 0}h logged</div>
+                        <div key={d.iso} className={`border-l border-slate-200 px-2 py-2 text-center ${holiday ? 'bg-rose-50/70' : ''}`}>
+                          <div className="text-caption font-semibold uppercase tracking-wider text-slate-500">{format(d.date, 'EEE')}</div>
+                          <div className="text-caption font-semibold text-slate-800">{format(d.date, 'dd MMM')}</div>
+                          <div className="truncate text-caption text-rose-500" title={holidayLabel(holiday)}>{holiday ? holidayLabel(holiday) : d.isWeekend ? 'weekly off' : ''}</div>
+                          <div className="mt-0.5 text-caption text-slate-400">{workloadByDay.get(d.iso) ?? 0}h logged</div>
                           {approvedLeaveNames(d.iso).length ? (
-                            <div className="truncate text-[8px] font-semibold text-violet-600" title={approvedLeaveNames(d.iso).join(', ')}>
+                            <div className="truncate text-caption font-semibold text-violet-600" title={approvedLeaveNames(d.iso).join(', ')}>
                               PTO {approvedLeaveNames(d.iso).length}
                             </div>
                           ) : null}
@@ -524,15 +524,15 @@ export function CalendarPage({
                           <div className="sticky left-0 z-[5] flex items-center gap-2 bg-white/95 px-2 py-2 backdrop-blur">
                             <Avatar name={emp.name} color={emp.avatarColor} size={24} />
                             <div className="min-w-0 flex-1">
-                              <button onClick={() => onOpenEmployee(emp.id)} className="block w-full truncate text-left text-[11px] font-medium text-slate-800 hover:text-brand-700">
+                              <button onClick={() => onOpenEmployee(emp.id)} className="block w-full truncate text-left text-caption font-medium text-slate-800 hover:text-brand-700">
                                 {emp.name}
                               </button>
-                              <div className="truncate text-[9px] text-slate-400">
+                              <div className="truncate text-caption text-slate-400">
                                 {deptMap.get(emp.departmentId)?.code} · {employeeTitle(emp)}
                               </div>
                             </div>
                             <span
-                              className={`rounded px-1 py-0.5 text-[9px] font-semibold ${
+                              className={`rounded px-1 py-0.5 text-caption font-semibold ${
                                 util.pct > 110 ? 'bg-rose-50 text-rose-600' : util.pct < 50 ? 'bg-amber-50 text-amber-600' : 'bg-emerald-50 text-emerald-600'
                               }`}
                             >
@@ -554,7 +554,7 @@ export function CalendarPage({
                                 }`}
                               >
                                 {leaveOnDate({ leaves: leaveRows }, emp.id, d.iso) ? (
-                                  <div className="truncate rounded bg-violet-100 px-1 text-[8px] font-semibold text-violet-700" title="Approved PTO">
+                                  <div className="truncate rounded bg-violet-100 px-1 text-caption font-semibold text-violet-700" title="Approved PTO">
                                     PTO
                                   </div>
                                 ) : null}
@@ -565,7 +565,7 @@ export function CalendarPage({
                                       e.stopPropagation();
                                       onOpenActivity(a.id);
                                     }}
-                                    className="block w-full truncate rounded px-1 py-0.5 text-left text-[9px] font-medium leading-tight hover:brightness-95"
+                                    className="block w-full truncate rounded px-1 py-0.5 text-left text-caption font-medium leading-tight hover:brightness-95"
                                     style={{ background: `${deptMap.get(a.departmentId)?.color}18`, color: deptMap.get(a.departmentId)?.color }}
                                     title={`${a.title} · ${a.status} · ${a.plannedHours}h`}
                                   >
@@ -579,7 +579,7 @@ export function CalendarPage({
                                       e.stopPropagation();
                                       toggleCell(cellKey);
                                     }}
-                                    className="w-full rounded px-1 text-left text-[8px] font-semibold text-slate-500 hover:bg-slate-100"
+                                    className="w-full rounded px-1 text-left text-caption font-semibold text-slate-500 hover:bg-slate-100"
                                   >
                                     {expanded ? 'Show less' : `+${acts.length - 4} more this day`}
                                   </button>
@@ -603,9 +603,9 @@ export function CalendarPage({
 
           {mode === 'day' ? (
             <Card padded={false} className="overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/80 px-3 py-2">
-                <div className="text-xs font-semibold text-slate-700">{format(anchor, 'EEEE dd MMMM yyyy')}</div>
-                <div className="flex items-center gap-2 text-[10px] text-slate-500">
+              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/80 px-4 py-2">
+                <div className="text-caption font-semibold text-slate-700">{format(anchor, 'EEEE dd MMMM yyyy')}</div>
+                <div className="flex items-center gap-2 text-caption text-slate-500">
                   <span>{selectedActivities.length} activities</span>
                   <span>·</span>
                   <span>{loggedOnSelected}h logged</span>
@@ -620,31 +620,31 @@ export function CalendarPage({
                   if (!acts.length) return null;
                   const util = empUtil(emp.id);
                   return (
-                    <div key={emp.id} className="p-2.5">
-                      <div className="mb-1.5 flex items-center gap-2">
+                    <div key={emp.id} className="p-2">
+                      <div className="mb-2 flex items-center gap-2">
                         <Avatar name={emp.name} color={emp.avatarColor} size={22} />
-                        <button onClick={() => onOpenEmployee(emp.id)} className="text-[11px] font-semibold text-slate-800 hover:text-brand-700">
+                        <button onClick={() => onOpenEmployee(emp.id)} className="text-caption font-semibold text-slate-800 hover:text-brand-700">
                           {emp.name}
                         </button>
-                        <span className="text-[10px] text-slate-400">{deptMap.get(emp.departmentId)?.name}</span>
+                        <span className="text-caption text-slate-400">{deptMap.get(emp.departmentId)?.name}</span>
                         <Badge tone={util.pct > 110 ? 'danger' : 'neutral'}>{util.pct}% of weekly capacity</Badge>
-                        <span className="ml-auto text-[10px] text-slate-400">{acts.length} on this day</span>
+                        <span className="ml-auto text-caption text-slate-400">{acts.length} on this day</span>
                       </div>
-                      <div className="space-y-1 pl-7">
+                      <div className="space-y-1 pl-8">
                         {acts.map((a) => (
                           <button
                             key={a.id}
                             onClick={() => onOpenActivity(a.id)}
-                            className="flex w-full items-center gap-2 rounded-lg border border-slate-100 px-2 py-1.5 text-left hover:border-slate-200 hover:bg-slate-50"
+                            className="flex w-full items-center gap-2 rounded-lg border border-slate-100 px-2 py-2 text-left hover:border-slate-200 hover:bg-slate-50"
                           >
-                            <span className="w-20 flex-none text-[10px] font-medium tabular-nums text-slate-500">
+                            <span className="w-20 flex-none text-caption font-medium tabular-nums text-slate-500">
                               {a.startTime ? `${a.startTime}–${a.endTime}` : 'All day'}
                             </span>
                             <span className="flex h-5 w-5 flex-none items-center justify-center rounded" style={{ background: `${deptMap.get(a.departmentId)?.color}18`, color: deptMap.get(a.departmentId)?.color }}>
                               <TypeIcon type={a.type} className="h-3 w-3" />
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-800">{a.title}</span>
-                            <span className="hidden text-[9px] text-slate-400 sm:block">{a.plannedHours}h</span>
+                            <span className="min-w-0 flex-1 truncate text-caption font-medium text-slate-800">{a.title}</span>
+                            <span className="hidden text-caption text-slate-400 sm:block">{a.plannedHours}h</span>
                             <StatusBadge status={a.status} />
                           </button>
                         ))}
@@ -666,8 +666,8 @@ export function CalendarPage({
             </Card>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] text-slate-500">
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-caption text-slate-500">
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Grain: <span className="font-semibold text-slate-700">{MODE_TABS.find((m) => m.id === mode)?.label}</span></span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-rose-200" /> public holiday (PH)</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-violet-300" /> approved PTO</span>
@@ -686,7 +686,7 @@ export function CalendarPage({
         </div>
 
         {/* Right rail */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Card>
             <SectionHeader
               title={selectedDay === today ? 'Today' : format(fromISO(selectedDay), 'EEE dd MMM')}
@@ -694,14 +694,14 @@ export function CalendarPage({
               action={<Badge tone="brand">{holidayForDay(selectedDay) ? 'holiday' : `${humanHours(selectedActivities.reduce((a, b) => a + b.plannedHours, 0))} plan`}</Badge>}
             />
             {holidayForDay(selectedDay) ? (
-              <div className="mt-2 rounded-lg bg-rose-50 px-2.5 py-2 text-[11px] text-rose-700">
+              <div className="mt-2 rounded-lg bg-rose-50 px-2 py-2 text-caption text-rose-700">
                 <Globe2 className="mr-1 inline h-3 w-3" />
                 {holidayForDay(selectedDay)?.name} — marked as a public holiday in {holidayForDay(selectedDay)?.countryCode}.
               </div>
             ) : null}
             <div className="mt-2 max-h-[300px] space-y-1 overflow-y-auto">
               {selectedActivities.length === 0 ? (
-                <p className="py-4 text-center text-[11px] text-slate-400">No activities on this day.</p>
+                <p className="py-4 text-center text-caption text-slate-400">No activities on this day.</p>
               ) : (
                 selectedActivities.map((a) => (
                   <ActivityLine
@@ -716,7 +716,7 @@ export function CalendarPage({
                 ))
               )}
             </div>
-            <div className="mt-2 flex gap-1.5">
+            <div className="mt-2 flex gap-2">
               <Button size="sm" variant="primary" className="flex-1 !justify-center" onClick={() => addOnDay(selectedDay)}>
                 <Plus className="h-3 w-3" /> Add task
               </Button>
@@ -732,13 +732,13 @@ export function CalendarPage({
               </Button>
             </div>
             {selectedEntries.length ? (
-              <div className="mt-2 rounded-lg bg-slate-50 px-2.5 py-2">
-                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Timesheet on this day</div>
+              <div className="mt-2 rounded-lg bg-slate-50 px-2 py-2">
+                <div className="mb-1 text-caption font-semibold uppercase tracking-wider text-slate-400">Timesheet on this day</div>
                 <div className="space-y-1">
                   {selectedEntries.slice(0, 4).map((t) => {
                     const act = state.activities.find((a) => a.id === t.activityId);
                     return (
-                      <div key={t.id} className="flex items-center justify-between gap-2 text-[10px]">
+                      <div key={t.id} className="flex items-center justify-between gap-2 text-caption">
                         <span className="truncate text-slate-600">{act?.title ?? 'General work'}</span>
                         <span className="flex-none font-medium tabular-nums text-slate-800">{t.hours}h</span>
                       </div>
@@ -756,24 +756,24 @@ export function CalendarPage({
               subtitle="Approved PTO is visible so colleagues know who is away and who to ask instead"
               action={<Badge tone="purple">{(leaveForDay.get(selectedDay) ?? []).filter((leave) => leave.status === 'approved').length} PTO</Badge>}
             />
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 space-y-2">
               {(leaveForDay.get(selectedDay) ?? []).length === 0 ? (
-                <p className="text-[11px] text-slate-500">Nobody in this view is on leave on {format(fromISO(selectedDay), 'dd MMM')}.</p>
+                <p className="text-caption text-slate-500">Nobody in this view is on leave on {format(fromISO(selectedDay), 'dd MMM')}.</p>
               ) : (
                 (leaveForDay.get(selectedDay) ?? []).map((leave) => {
                   const employee = empMap.get(leave.employeeId);
                   const cover = employee ? nextResponsible(state, employee.id, selectedDay) : undefined;
                   return (
-                    <div key={leave.id} className="rounded-lg border border-slate-200 px-2 py-1.5">
-                      <div className="flex items-center gap-1.5">
+                    <div key={leave.id} className="rounded-lg border border-slate-200 px-2 py-2">
+                      <div className="flex items-center gap-2">
                         <Avatar name={employee?.name ?? ''} color={employee?.avatarColor} size={20} />
-                        <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-800">{employee?.name ?? 'Employee'}</span>
+                        <span className="min-w-0 flex-1 truncate text-caption font-medium text-slate-800">{employee?.name ?? 'Employee'}</span>
                         <Badge tone={leave.status === 'approved' ? 'purple' : 'warn'}>{leave.status === 'approved' ? 'PTO' : 'tentative'}</Badge>
                       </div>
-                      <div className="mt-0.5 text-[10px] text-slate-500">
+                      <div className="mt-0.5 text-caption text-slate-500">
                         {leave.hours}h PTO{leave.publicHolidayDays ? ` · ${leave.publicHolidayDays} PH excluded` : ''} · back {format(fromISO(leave.endDate), 'dd MMM')}
                       </div>
-                      <div className="text-[10px] text-emerald-700">
+                      <div className="text-caption text-emerald-700">
                         Ask: {cover?.employee.name ?? 'department head'} <span className="text-slate-400">({cover?.reason ?? 'no cover assigned'})</span>
                       </div>
                     </div>
@@ -785,7 +785,7 @@ export function CalendarPage({
               onClick={() => {
                 window.location.hash = '#/leave';
               }}
-              className="mt-2 text-[10px] font-medium text-brand-700 hover:underline"
+              className="mt-2 text-caption font-medium text-brand-700 hover:underline"
             >
               Open Leave &amp; PTO to plan or approve a holiday →
             </button>
@@ -803,7 +803,7 @@ export function CalendarPage({
                 value={peopleQuery}
                 onChange={(e) => setPeopleQuery(e.target.value)}
                 placeholder="Find a person"
-                className="w-full rounded-lg border border-slate-200 py-1.5 pl-8 pr-2 text-xs focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-lg border border-slate-200 py-2 pl-8 pr-2 text-caption focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
             </div>
             <div className="mt-2 max-h-[260px] space-y-0.5 overflow-y-auto">
@@ -816,16 +816,16 @@ export function CalendarPage({
                       setFilters({ employeeId: emp.id });
                       onOpenEmployee(emp.id);
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-left hover:bg-slate-50"
+                    className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-slate-50"
                   >
                     <Avatar name={emp.name} color={emp.avatarColor} size={22} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[11px] font-medium text-slate-800">{emp.name}</span>
-                      <span className="block truncate text-[9px] text-slate-400">
+                      <span className="block truncate text-caption font-medium text-slate-800">{emp.name}</span>
+                      <span className="block truncate text-caption text-slate-400">
                         {deptMap.get(emp.departmentId)?.code} · {employeeTitle(emp)}
                       </span>
                     </span>
-                    <span className={`text-[9px] font-semibold tabular-nums ${util.pct > 110 ? 'text-rose-600' : util.pct < 50 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                    <span className={`text-caption font-semibold tabular-nums ${util.pct > 110 ? 'text-rose-600' : util.pct < 50 ? 'text-amber-600' : 'text-emerald-600'}`}>
                       {util.pct}%
                     </span>
                   </button>
@@ -846,21 +846,21 @@ export function CalendarPage({
                 .sort((a, b) => a.date.localeCompare(b.date))
                 .slice(0, 6)
                 .map((h) => (
-                  <div key={h.id} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-slate-50">
+                  <div key={h.id} className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-slate-50">
                     <div className="flex h-7 w-7 flex-none flex-col items-center justify-center rounded bg-rose-50 text-rose-600">
-                      <span className="text-[10px] font-bold leading-none">{format(fromISO(h.date), 'dd')}</span>
-                      <span className="text-[7px] uppercase leading-none">{format(fromISO(h.date), 'MMM')}</span>
+                      <span className="text-caption font-bold leading-none">{format(fromISO(h.date), 'dd')}</span>
+                      <span className="text-caption uppercase leading-none">{format(fromISO(h.date), 'MMM')}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[11px] font-medium text-slate-700">{h.name}</div>
-                      <div className="text-[9px] text-slate-400">
+                      <div className="truncate text-caption font-medium text-slate-700">{h.name}</div>
+                      <div className="text-caption text-slate-400">
                         {h.countryCode} · {format(fromISO(h.date), 'EEEE')}
                       </div>
                     </div>
                   </div>
                 ))}
             </div>
-            <Button size="sm" variant="ghost" className="mt-1 w-full !justify-start !text-[10px]" onClick={() => setFilters({ anchor: today })}>
+            <Button size="sm" variant="ghost" className="mt-1 w-full !justify-start !text-caption" onClick={() => setFilters({ anchor: today })}>
               <Filter className="h-3 w-3" /> Holiday calendars are configurable in Master setup
             </Button>
           </Card>
@@ -915,12 +915,12 @@ function MonthGrid({
   const limit = variant === 'full' ? CELL_LIMIT.full : CELL_LIMIT.dense;
 
   return (
-    <div className={compact ? 'rounded-lg border border-slate-200 bg-white p-1.5' : ''}>
+    <div className={compact ? 'rounded-lg border border-slate-200 bg-white p-2' : ''}>
       <div className={`flex items-center justify-between gap-2 px-1 pb-1 ${compact ? '' : 'border-b border-slate-200 px-2 py-2'}`}>
-        <span className={`font-semibold text-slate-700 ${compact ? 'text-[10px] uppercase tracking-wider' : 'text-xs'}`}>
+        <span className={`font-semibold text-slate-700 ${compact ? 'text-caption uppercase tracking-wider' : 'text-caption'}`}>
           {format(panel.month, compact ? 'MMM yyyy' : 'MMMM yyyy')}
         </span>
-        <span className="text-[9px] text-slate-400">
+        <span className="text-caption text-slate-400">
           {panel.weeks.reduce((sum, week) => sum + week.reduce((s, d) => s + (d.date.getMonth() === month ? (activityDays.get(d.iso)?.length ?? 0) : 0), 0), 0)} tasks
         </span>
       </div>
@@ -929,7 +929,7 @@ function MonthGrid({
         {(weekStartsOnLabels(panel)).map((label) => (
           <div
             key={label}
-            className={`text-center font-semibold uppercase tracking-wider text-slate-500 ${compact ? 'py-0.5 text-[8px]' : 'px-1 py-1.5 text-[10px]'}`}
+            className={`text-center font-semibold uppercase tracking-wider text-slate-500 ${compact ? 'py-0.5 text-caption' : 'px-1 py-2 text-caption'}`}
           >
             {compact ? label.slice(0, 1) : label}
           </div>
@@ -963,7 +963,7 @@ function MonthGrid({
                     } ${holiday ? 'bg-rose-50/70' : ''}`}
                   >
                     <span
-                      className={`flex h-4 min-w-4 items-center justify-center rounded-full px-0.5 text-[9px] font-semibold leading-none ${
+                      className={`flex h-4 min-w-4 items-center justify-center rounded-full px-0.5 text-caption font-semibold leading-none ${
                         isToday ? 'bg-brand-600 text-white' : inMonth ? 'text-slate-700' : 'text-slate-400'
                       }`}
                     >
@@ -982,7 +982,7 @@ function MonthGrid({
                       <span className="absolute left-0.5 top-0.5 h-1 w-1 rounded-full bg-violet-500" title="Approved PTO" />
                     ) : null}
                     {acts.length > 3 ? (
-                      <span className="absolute right-0.5 top-0.5 rounded-full bg-slate-800/70 px-1 text-[7px] font-bold leading-[10px] text-white">
+                      <span className="absolute right-0.5 top-0.5 rounded-full bg-slate-800/70 px-1 text-caption font-bold leading-[10px] text-white">
                         {acts.length}
                       </span>
                     ) : null}
@@ -995,13 +995,13 @@ function MonthGrid({
                   key={day.iso}
                   onClick={() => onSelectDay(day.iso)}
                   onDoubleClick={() => onOpenDay(day.iso)}
-                  className={`min-h-[112px] cursor-pointer border-r border-slate-100 p-1.5 transition-colors last:border-r-0 ${
+                  className={`min-h-[112px] cursor-pointer border-r border-slate-100 p-2 transition-colors last:border-r-0 ${
                     selectedDay === day.iso ? 'bg-brand-50/60 ring-1 ring-inset ring-brand-300' : 'hover:bg-slate-50/70'
                   } ${!inMonth ? 'bg-slate-50/40' : ''}`}
                 >
                   <div className="mb-1 flex items-start justify-between gap-1">
                     <span
-                      className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold ${
+                      className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-caption font-semibold ${
                         isToday ? 'bg-brand-600 text-white' : inMonth ? 'text-slate-700' : 'text-slate-300'
                       }`}
                     >
@@ -1009,26 +1009,26 @@ function MonthGrid({
                     </span>
                     <span className="flex items-center gap-1">
                       {acts.length ? (
-                        <span className="rounded-full bg-slate-900/5 px-1 text-[9px] font-semibold tabular-nums text-slate-500" title={`${acts.length} activities on this day`}>
+                        <span className="rounded-full bg-slate-900/5 px-1 text-caption font-semibold tabular-nums text-slate-500" title={`${acts.length} activities on this day`}>
                           {acts.length}
                         </span>
                       ) : null}
                       {totalHours > 0 ? (
-                        <span className="text-[9px] font-medium tabular-nums text-slate-400">{Math.round(totalHours)}h</span>
+                        <span className="text-caption font-medium tabular-nums text-slate-400">{Math.round(totalHours)}h</span>
                       ) : null}
                     </span>
                   </div>
                   {holiday ? (
-                    <div className="mb-1 flex items-center gap-1 truncate rounded bg-rose-50 px-1 py-0.5 text-[9px] font-medium text-rose-600" title={`PH · ${holidayLabel(holiday)}`}>
-                      <span className="rounded bg-rose-600 px-1 text-[8px] font-bold text-white">PH</span>
+                    <div className="mb-1 flex items-center gap-1 truncate rounded bg-rose-50 px-1 py-0.5 text-caption font-medium text-rose-600" title={`PH · ${holidayLabel(holiday)}`}>
+                      <span className="rounded bg-rose-600 px-1 text-caption font-bold text-white">PH</span>
                       <span className="truncate">{holidayLabel(holiday)}</span>
                     </div>
                   ) : day.isWeekend ? (
-                    <div className="mb-1 truncate rounded bg-slate-100 px-1 py-0.5 text-[9px] text-slate-400">Weekly off</div>
+                    <div className="mb-1 truncate rounded bg-slate-100 px-1 py-0.5 text-caption text-slate-400">Weekly off</div>
                   ) : null}
                   {approvedLeaveNames(day.iso).length ? (
                     <div
-                      className="mb-1 truncate rounded bg-violet-100 px-1 py-0.5 text-[9px] font-semibold text-violet-700"
+                      className="mb-1 truncate rounded bg-violet-100 px-1 py-0.5 text-caption font-semibold text-violet-700"
                       title={`Approved PTO — ${approvedLeaveNames(day.iso).join(', ')}`}
                     >
                       PTO · {approvedLeaveNames(day.iso).join(', ')}
@@ -1036,7 +1036,7 @@ function MonthGrid({
                   ) : null}
                   {pendingLeaveNames(day.iso).length ? (
                     <div
-                      className="mb-1 truncate rounded border border-dashed border-amber-300 px-1 py-0.5 text-[9px] text-amber-700"
+                      className="mb-1 truncate rounded border border-dashed border-amber-300 px-1 py-0.5 text-caption text-amber-700"
                       title={`Tentative leave awaiting approval — ${pendingLeaveNames(day.iso).join(', ')}`}
                     >
                       ? PTO · {pendingLeaveNames(day.iso).join(', ')}
@@ -1053,7 +1053,7 @@ function MonthGrid({
                             onOpenActivity(a.id);
                           }}
                           title={`${a.title} · ${a.status} · ${a.plannedHours}h`}
-                          className="flex w-full items-center gap-1 truncate rounded px-1 py-0.5 text-left text-[9.5px] font-medium hover:brightness-95"
+                          className="flex w-full items-center gap-1 truncate rounded px-1 py-0.5 text-left text-caption font-medium hover:brightness-95"
                           style={{ background: `${dept?.color ?? '#3b82f6'}14`, color: dept?.color ?? '#3b82f6' }}
                         >
                           <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: dept?.color ?? '#3b82f6' }} />
@@ -1068,13 +1068,13 @@ function MonthGrid({
                           e.stopPropagation();
                           onToggleCell(cellKey);
                         }}
-                        className="w-full rounded px-1 py-0.5 text-left text-[9px] font-semibold text-slate-500 hover:bg-slate-100"
+                        className="w-full rounded px-1 py-0.5 text-left text-caption font-semibold text-slate-500 hover:bg-slate-100"
                       >
                         {expanded ? 'Show less' : `+${acts.length - limit} more`}
                       </button>
                     ) : null}
                     {expanded && acts.length > EXPAND_LIMIT ? (
-                      <p className="px-1 text-[8.5px] leading-tight text-slate-400">
+                      <p className="px-1 text-caption leading-tight text-slate-400">
                         Showing {EXPAND_LIMIT} of {acts.length} — the day panel lists them all.
                       </p>
                     ) : null}

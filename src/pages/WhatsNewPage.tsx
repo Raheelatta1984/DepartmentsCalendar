@@ -69,15 +69,15 @@ export function WhatsNewPage({ onNavigate }: { onNavigate: (view: ViewKey) => vo
       />
 
       <Card className="mb-4 overflow-hidden !p-0">
-        <div className="relative overflow-hidden bg-gradient-to-br from-ink-900 via-ink-800 to-brand-900 px-5 py-6 text-white sm:px-7">
+        <div className="relative overflow-hidden bg-gradient-to-br from-ink-900 via-ink-800 to-brand-900 px-6 py-6 text-white sm:px-8">
           <div className="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-white/10" />
           <div className="absolute -right-1 -top-5 h-32 w-32 rounded-full border border-white/10" />
           <div className="relative max-w-2xl">
             <Badge tone="brand" className="!bg-white/10 !text-blue-100 !ring-white/10">
               <MessagesSquare className="h-3 w-3" /> New · People & reporting lines
             </Badge>
-            <h2 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">Check in, log time and follow up together.</h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
+            <h2 className="mt-4 text-title font-semibold tracking-tight sm:text-display">Check in, log time and follow up together.</h2>
+            <p className="mt-2 max-w-xl text-body leading-relaxed text-slate-300">
               See stand-ups within your reporting line, share leadership updates, log actual time from any tab and raise urgent
               follow-ups. Structured one-on-ones bring wellbeing and career conversations together with AI summaries for leadership.
             </p>
@@ -89,7 +89,7 @@ export function WhatsNewPage({ onNavigate }: { onNavigate: (view: ViewKey) => vo
                 <GitBranch className="h-3.5 w-3.5" /> Explore one-on-ones
               </Button>
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-[11px] text-slate-300">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-caption text-slate-300">
               <span><strong className="font-semibold text-white">{releases.length}</strong> release notes</span>
               <span><strong className="font-semibold text-white">{justAdded}</strong> in the last few days</span>
               <span>Last updated <strong className="font-semibold text-white">{latest.released}</strong></span>
@@ -98,33 +98,33 @@ export function WhatsNewPage({ onNavigate }: { onNavigate: (view: ViewKey) => vo
         </div>
       </Card>
 
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-slate-400" /><h2 className="text-sm font-semibold text-slate-800">Recent updates</h2></div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-slate-400" /><h2 className="text-body font-semibold text-slate-800">Recent updates</h2></div>
         <Badge tone="neutral">{releases.length} notes · newest first</Badge>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-4">
         {releases.map((release) => (
           <Card key={release.title}>
-            <div className="flex gap-3">
+            <div className="flex gap-4">
               <div className={`flex h-9 w-9 flex-none items-center justify-center rounded-xl ${release.tone === 'brand' ? 'bg-brand-50 text-brand-600' : release.tone === 'info' ? 'bg-sky-50 text-sky-600' : 'bg-slate-100 text-slate-600'}`}>
                 {ICONS[release.icon]}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-sm font-semibold text-slate-900">{release.title}</h3>
+                  <h3 className="text-body font-semibold text-slate-900">{release.title}</h3>
                   <Badge tone={release.tone}>{release.label}</Badge>
-                  <span className="text-[10px] text-slate-400">{release.released}</span>
+                  <span className="text-caption text-slate-400">{release.released}</span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">{release.description}</p>
-                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                <p className="mt-1 text-caption leading-relaxed text-slate-500">{release.description}</p>
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                   {release.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-center gap-1.5 text-[11px] text-slate-600">
+                    <li key={bullet} className="flex items-center gap-2 text-caption text-slate-600">
                       <CheckCircle2 className="h-3 w-3 text-emerald-500" />{bullet}
                     </li>
                   ))}
                 </ul>
                 {release.link ? (
-                  <Button size="sm" className="mt-3" onClick={() => onNavigate(release.link!.view)}>
+                  <Button size="sm" className="mt-4" onClick={() => onNavigate(release.link!.view)}>
                     {release.link.label} <ArrowUpRight className="h-3 w-3" />
                   </Button>
                 ) : null}

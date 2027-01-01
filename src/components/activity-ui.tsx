@@ -92,7 +92,7 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
 export function TypeBadge({ type }: { type: ActivityType }) {
   const c = TYPE_COLORS[type];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium ${c.bg} ${c.text}`}>
+    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-caption font-medium ${c.bg} ${c.text}`}>
       <TypeIcon type={type} className="h-3 w-3" />
       {TYPE_LABELS[type]}
     </span>
@@ -104,7 +104,7 @@ export function SyncPips({ activity }: { activity: Activity }) {
     <span className="inline-flex items-center gap-1">
       <span
         title={activity.sync.outlook ? 'Synced to Outlook' : 'Not synced to Outlook'}
-        className={`inline-flex h-4 w-4 items-center justify-center rounded text-[8px] font-bold ${
+        className={`inline-flex h-4 w-4 items-center justify-center rounded text-caption font-bold ${
           activity.sync.outlook ? 'bg-sky-100 text-sky-700' : 'bg-slate-100 text-slate-300'
         }`}
       >
@@ -112,7 +112,7 @@ export function SyncPips({ activity }: { activity: Activity }) {
       </span>
       <span
         title={activity.sync.google ? 'Synced to Google Calendar' : 'Not synced to Google Calendar'}
-        className={`inline-flex h-4 w-4 items-center justify-center rounded text-[8px] font-bold ${
+        className={`inline-flex h-4 w-4 items-center justify-center rounded text-caption font-bold ${
           activity.sync.google ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-300'
         }`}
       >
@@ -145,8 +145,8 @@ export function ActivityLine({
   return (
     <button
       onClick={onOpen}
-      className={`group flex w-full items-start gap-2.5 rounded-lg border border-transparent px-2 py-2 text-left transition-colors hover:border-slate-200 hover:bg-slate-50 ${
-        compact ? 'py-1.5' : ''
+      className={`group flex w-full items-start gap-2 rounded-lg border border-transparent px-2 py-2 text-left transition-colors hover:border-slate-200 hover:bg-slate-50 ${
+        compact ? 'py-2' : ''
       }`}
     >
       <span
@@ -156,12 +156,12 @@ export function ActivityLine({
         <TypeIcon type={activity.type} className="h-3.5 w-3.5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
-          <span className="truncate text-xs font-medium text-slate-800 group-hover:text-brand-700">{activity.title}</span>
+        <span className="flex items-center gap-2">
+          <span className="truncate text-caption font-medium text-slate-800 group-hover:text-brand-700">{activity.title}</span>
           {activity.priority === 'critical' ? <Badge tone="danger">critical</Badge> : null}
           {overdue ? <Badge tone="danger">overdue</Badge> : null}
         </span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500">
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption text-slate-500">
           {showDate ? (
             <span className="flex items-center gap-0.5">
               <CalendarDays className="h-2.5 w-2.5" />
@@ -176,7 +176,7 @@ export function ActivityLine({
             </span>
           ) : null}
           <span>{activity.plannedHours}h planned</span>
-          {workItem ? <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[9px] font-medium text-indigo-700">{workItem.kind}{workItem.externalId ? ` #${workItem.externalId}` : ''} · {workItem.title}</span> : null}
+          {workItem ? <span className="rounded bg-indigo-50 px-2 py-0.5 text-caption font-medium text-indigo-700">{workItem.kind}{workItem.externalId ? ` #${workItem.externalId}` : ''} · {workItem.title}</span> : null}
           {employeeName ? <span>· {employeeName}</span> : null}
           {departmentCode ? <span>· {departmentCode}</span> : null}
         </span>

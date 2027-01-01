@@ -130,27 +130,27 @@ export function IntegrationsPage() {
         }
       />
 
-      <div className="mb-3 grid gap-3 lg:grid-cols-2">
+      <div className="mb-4 grid gap-4 lg:grid-cols-2">
         {(['outlook', 'google'] as CalendarProvider[]).map((provider) => {
           const meta = PROVIDER_META[provider];
           const s = provider === 'outlook' ? outlookStats : googleStats;
           return (
             <Card key={provider} className="relative overflow-hidden">
               <div className="absolute inset-x-0 top-0 h-0.5" style={{ background: meta.color }} />
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-2.5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-2">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl text-white" style={{ background: meta.color }}>
                     <CalendarClock className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-sm font-semibold text-slate-900">{meta.name}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-body font-semibold text-slate-900">{meta.name}</h3>
                       <Badge tone={s.connected ? 'good' : 'warn'}>{s.connected ? 'connected' : 'not connected'}</Badge>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-caption text-slate-500">
                       {meta.vendor} · {s.connected}/{s.total} people · {s.pending} pending consent
                     </div>
-                    <div className="mt-1 text-[10px] text-slate-400">
+                    <div className="mt-1 text-caption text-slate-400">
                       Last sync {s.last ? new Date(s.last).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}
                     </div>
                   </div>
@@ -163,10 +163,10 @@ export function IntegrationsPage() {
                   <Plug className="h-3.5 w-3.5" /> {s.connected ? 'Add person' : 'Connect'}
                 </Button>
               </div>
-              <p className="mt-2.5 text-[11px] leading-relaxed text-slate-600">{meta.note}</p>
+              <p className="mt-2 text-caption leading-relaxed text-slate-600">{meta.note}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {meta.scopes.map((sc) => (
-                  <span key={sc} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[9px] text-slate-500">
+                  <span key={sc} className="rounded bg-slate-100 px-2 py-0.5 font-mono text-caption text-slate-500">
                     {sc}
                   </span>
                 ))}
@@ -176,32 +176,32 @@ export function IntegrationsPage() {
         })}
       </div>
 
-      <div className="mb-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="!py-3">
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Outlook coverage</div>
-          <div className="mt-1 text-xl font-semibold tabular-nums text-slate-900">{coverage}%</div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Card className="!py-4">
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Outlook coverage</div>
+          <div className="mt-1 text-title font-semibold tabular-nums text-slate-900">{coverage}%</div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
             <div className="h-full rounded-full bg-[#0f6cbd]" style={{ width: `${coverage}%` }} />
           </div>
         </Card>
-        <Card className="!py-3">
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Events queued today</div>
-          <div className="mt-1 text-xl font-semibold tabular-nums text-slate-900">{state.syncJobs.filter((j) => j.at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length}</div>
-          <div className="text-[10px] text-slate-400">write / update / delete operations</div>
+        <Card className="!py-4">
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Events queued today</div>
+          <div className="mt-1 text-title font-semibold tabular-nums text-slate-900">{state.syncJobs.filter((j) => j.at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length}</div>
+          <div className="text-caption text-slate-400">write / update / delete operations</div>
         </Card>
-        <Card className="!py-3">
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Failed operations</div>
-          <div className="mt-1 text-xl font-semibold tabular-nums text-rose-600">{state.syncJobs.filter((j) => j.status === 'failed').length}</div>
-          <div className="text-[10px] text-slate-400">token expiry or mailbox permission</div>
+        <Card className="!py-4">
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Failed operations</div>
+          <div className="mt-1 text-title font-semibold tabular-nums text-rose-600">{state.syncJobs.filter((j) => j.status === 'failed').length}</div>
+          <div className="text-caption text-slate-400">token expiry or mailbox permission</div>
         </Card>
-        <Card className="!py-3">
-          <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Two-way sync</div>
-          <div className="mt-1 text-xl font-semibold tabular-nums text-slate-900">{state.connections.filter((c) => c.twoWay && c.status === 'connected').length}</div>
-          <div className="text-[10px] text-slate-400">people with write-back enabled</div>
+        <Card className="!py-4">
+          <div className="text-caption font-medium uppercase tracking-wider text-slate-400">Two-way sync</div>
+          <div className="mt-1 text-title font-semibold tabular-nums text-slate-900">{state.connections.filter((c) => c.twoWay && c.status === 'connected').length}</div>
+          <div className="text-caption text-slate-400">people with write-back enabled</div>
         </Card>
       </div>
 
-      <Card padded={false} className="mb-3">
+      <Card padded={false} className="mb-4">
         <div className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
           <SectionHeader title="Employee calendar connections" subtitle="Manage one mailbox at a time, or roll out by department" />
           <div className="flex flex-wrap gap-2">
@@ -223,12 +223,12 @@ export function IntegrationsPage() {
             </div>
           </div>
         </div>
-        <div className="mt-3 max-h-[40vh] overflow-auto">
+        <div className="mt-4 max-h-[40vh] overflow-auto">
           <table className="w-full min-w-[860px] border-separate border-spacing-0 text-left">
             <thead>
               <tr>
                 {['Employee', 'Provider', 'Account', 'Status', 'Two-way', 'Last sync', ''].map((h) => (
-                  <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
+                  <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4 last:pr-4">
                     {h}
                   </th>
                 ))}
@@ -240,27 +240,27 @@ export function IntegrationsPage() {
                 const meta = PROVIDER_META[c.provider];
                 return (
                   <tr key={c.id} className="group hover:bg-slate-50/70">
-                    <td className="border-b border-slate-100 py-2 pl-4 pr-3">
-                      <div className="flex items-center gap-1.5">
+                    <td className="border-b border-slate-100 py-2 pl-4 pr-4">
+                      <div className="flex items-center gap-2">
                         <Avatar name={emp?.name ?? ''} color={emp?.avatarColor} size={22} />
                         <div className="min-w-0">
-                          <div className="truncate text-[11px] font-medium text-slate-800">{emp?.name}</div>
-                          <div className="text-[9px] text-slate-400">{state.departments.find((d) => d.id === emp?.departmentId)?.code}</div>
+                          <div className="truncate text-caption font-medium text-slate-800">{emp?.name}</div>
+                          <div className="text-caption text-slate-400">{state.departments.find((d) => d.id === emp?.departmentId)?.code}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: meta.color }}>
+                    <td className="border-b border-slate-100 px-4 py-2">
+                      <span className="inline-flex items-center gap-1 text-caption font-medium" style={{ color: meta.color }}>
                         <span className="h-2 w-2 rounded-full" style={{ background: meta.color }} />
                         {c.provider === 'outlook' ? 'Outlook' : 'Google'}
                       </span>
                     </td>
-                    <td className="max-w-[230px] truncate border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">{c.accountEmail}</td>
-                    <td className="border-b border-slate-100 px-3 py-2">
+                    <td className="max-w-[230px] truncate border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{c.accountEmail}</td>
+                    <td className="border-b border-slate-100 px-4 py-2">
                       <Badge tone={c.status === 'connected' ? 'good' : c.status === 'pending' ? 'warn' : 'neutral'}>{c.status}</Badge>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[10px] text-slate-500">{c.twoWay ? 'read + write' : 'read only'}</td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[9px] tabular-nums text-slate-400">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption text-slate-500">{c.twoWay ? 'read + write' : 'read only'}</td>
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-400">
                       {c.lastSync ? new Date(c.lastSync).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'}
                     </td>
                     <td className="border-b border-slate-100 py-2 pl-2 pr-4">
@@ -310,7 +310,7 @@ export function IntegrationsPage() {
         ) : null}
       </Card>
 
-      <div className="grid gap-3 xl:grid-cols-3">
+      <div className="grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" padded={false}>
           <div className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
             <SectionHeader title="Sync activity log" subtitle="Every write is idempotent — the activity ID is the calendar event UID" />
@@ -330,7 +330,7 @@ export function IntegrationsPage() {
               <thead>
                 <tr>
                   {['Activity', 'Provider', 'Action', 'Status', 'Time', 'Detail'].map((h) => (
-                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 first:pl-4">
+                    <th key={h} className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-4 py-2 text-caption font-semibold uppercase tracking-wider text-slate-500 first:pl-4">
                       {h}
                     </th>
                   ))}
@@ -339,23 +339,23 @@ export function IntegrationsPage() {
               <tbody>
                 {jobs.map((j) => (
                   <tr key={j.id} className="hover:bg-slate-50/70">
-                    <td className="max-w-[180px] truncate border-b border-slate-100 py-2 pl-4 pr-3 text-[10.5px] font-medium text-slate-800">
+                    <td className="max-w-[180px] truncate border-b border-slate-100 py-2 pl-4 pr-4 text-caption font-medium text-slate-800">
                       {activityMap.get(j.activityId)?.title ?? 'Deleted activity'}
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2">
+                    <td className="border-b border-slate-100 px-4 py-2">
                       <Badge tone={j.provider === 'outlook' ? 'info' : 'good'}>{j.provider}</Badge>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[10px] capitalize text-slate-500">{j.action}</td>
-                    <td className="border-b border-slate-100 px-3 py-2">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption capitalize text-slate-500">{j.action}</td>
+                    <td className="border-b border-slate-100 px-4 py-2">
                       <Badge tone={j.status === 'synced' ? 'good' : j.status === 'failed' ? 'danger' : 'warn'}>
                         {j.status === 'synced' ? <CheckCircle2 className="h-3 w-3" /> : j.status === 'failed' ? <X className="h-3 w-3" /> : <Loader2 className="h-3 w-3" />}
                         {j.status}
                       </Badge>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-2 text-[9px] tabular-nums text-slate-400">
+                    <td className="border-b border-slate-100 px-4 py-2 text-caption tabular-nums text-slate-400">
                       {new Date(j.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
                     </td>
-                    <td className="max-w-[220px] truncate border-b border-slate-100 px-3 py-2 text-[9.5px] text-slate-500" title={j.message}>
+                    <td className="max-w-[220px] truncate border-b border-slate-100 px-4 py-2 text-caption text-slate-500" title={j.message}>
                       {j.message}
                     </td>
                   </tr>
@@ -370,7 +370,7 @@ export function IntegrationsPage() {
           ) : null}
         </Card>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Card>
             <SectionHeader title="Production checklist" subtitle="Shared hosting is available; real calendar OAuth is still a separate phase" />
             <ol className="mt-2 space-y-2">
@@ -382,10 +382,10 @@ export function IntegrationsPage() {
                 { title: 'Existing Vercel deployment', detail: 'GitHub main deploys the SPA and API together. Hobby eligibility and quotas depend on your usage.' },
               ].map((s, i) => (
                 <li key={s.title} className="flex gap-2">
-                  <span className="flex h-4 w-4 flex-none items-center justify-center rounded-full bg-brand-100 text-[9px] font-bold text-brand-700">{i + 1}</span>
+                  <span className="flex h-4 w-4 flex-none items-center justify-center rounded-full bg-brand-100 text-caption font-bold text-brand-700">{i + 1}</span>
                   <span>
-                    <span className="block text-[11px] font-medium text-slate-800">{s.title}</span>
-                    <span className="block text-[10px] leading-snug text-slate-500">{s.detail}</span>
+                    <span className="block text-caption font-medium text-slate-800">{s.title}</span>
+                    <span className="block text-caption leading-snug text-slate-500">{s.detail}</span>
                   </span>
                 </li>
               ))}
@@ -399,7 +399,7 @@ export function IntegrationsPage() {
               <Toggle checked label="Remove event when activity is deleted" onChange={() => undefined} description="Deletes are soft in the database, hard in the mailbox." />
               <Toggle checked={false} label="Push Orbit from calendar edits" onChange={() => undefined} description="Requires Graph change notifications (webhooks) — planned for phase 2." />
             </div>
-            <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-[10px] text-amber-800">
+            <div className="mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-2 py-2 text-caption text-amber-800">
               <ShieldCheck className="mt-0.5 h-3 w-3 flex-none" />
               Only the assignee and their reporting line can see an employee's calendar; executives see aggregated hours first, then detail on demand.
             </div>
@@ -407,14 +407,14 @@ export function IntegrationsPage() {
 
           <Card>
             <SectionHeader title="Troubleshooting" subtitle="Most common failures" />
-            <div className="mt-2 space-y-2 text-[10px]">
+            <div className="mt-2 space-y-2 text-caption">
               {[
                 { code: '401 invalid_grant', fix: 'Refresh token expired or admin revoked consent — reconnect the mailbox.' },
                 { code: '403 ErrorAccessDenied', fix: 'App lacks Calendars.ReadWrite or the mailbox is on a different tenant.' },
                 { code: '409 duplicate UID', fix: 'Event exists outside Orbit; import the .ics to reconcile or reassign UID.' },
               ].map((e) => (
-                <div key={e.code} className="rounded-lg border border-slate-100 bg-slate-50/70 px-2 py-1.5">
-                  <div className="font-mono text-[9px] font-semibold text-slate-700">{e.code}</div>
+                <div key={e.code} className="rounded-lg border border-slate-100 bg-slate-50/70 px-2 py-2">
+                  <div className="font-mono text-caption font-semibold text-slate-700">{e.code}</div>
                   <div className="mt-0.5 text-slate-500">{e.fix}</div>
                 </div>
               ))}
@@ -461,8 +461,8 @@ export function IntegrationsPage() {
         }
       >
         {connectDraft ? (
-          <div className="space-y-3">
-            <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Employee">
                 <Select
                   value={connectDraft.employeeId}
@@ -492,17 +492,17 @@ export function IntegrationsPage() {
               label="Two-way sync"
               description="Also pull calendar events created outside Orbit back into the employee's schedule (phase 2 feature)."
             />
-            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Permissions requested</div>
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-2">
+              <div className="text-caption font-semibold uppercase tracking-wider text-slate-400">Permissions requested</div>
               <ul className="mt-1 space-y-1">
                 {PROVIDER_META[connectDraft.provider].scopes.map((s) => (
-                  <li key={s} className="flex items-center gap-1.5 font-mono text-[9.5px] text-slate-600">
+                  <li key={s} className="flex items-center gap-2 font-mono text-caption text-slate-600">
                     <Check className="h-2.5 w-2.5 text-emerald-500" /> {s}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="flex items-start gap-2 rounded-lg bg-brand-50 px-2.5 py-2 text-[10px] text-brand-800">
+            <div className="flex items-start gap-2 rounded-lg bg-brand-50 px-2 py-2 text-caption text-brand-800">
               <AlertTriangle className="mt-0.5 h-3 w-3 flex-none" />
               Demo mode: no tokens are stored and no real mailbox is touched. The sync log shows exactly what the production worker would send.
             </div>

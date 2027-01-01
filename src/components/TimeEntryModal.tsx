@@ -159,16 +159,16 @@ export function TimeEntryModal({
         </>
       }
     >
-      <div className="space-y-3">
-        {error ? <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}</div> : null}
+      <div className="space-y-4">
+        {error ? <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-caption text-rose-700">{error}</div> : null}
         {employee && employee.id !== scope.user.id ? (
-          <div className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-[11px] text-sky-800">
+          <div className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-caption text-sky-800">
             <UserCheck className="mt-0.5 h-3.5 w-3.5 flex-none" />
             Logging on behalf of <strong>{employee.name}</strong> as their reporting lead. Your identity is retained on the entry and in the audit trail.
           </div>
         ) : null}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Employee" hint="self or reporting team only">
             <Select
               value={draft.employeeId}
@@ -213,20 +213,20 @@ export function TimeEntryModal({
         </Field>
 
         {activity?.workItemId ? (
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-indigo-100 bg-indigo-50/50 p-2 text-[10px] text-indigo-700">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-indigo-100 bg-indigo-50/50 p-2 text-caption text-indigo-700">
             <span className="font-semibold">Effort rolls up to</span>
             {workItemPath(state.workItems, activity.workItemId).map((item) => <Badge key={item.id} tone="info">{item.kind} · {item.title}</Badge>)}
           </div>
         ) : null}
 
         {activity?.projectId ? (
-          <div className={`rounded-lg px-3 py-2 text-[11px] ${activity.capitalisable ? 'border border-emerald-200 bg-emerald-50 text-emerald-700' : 'border border-slate-200 bg-slate-50 text-slate-600'}`}>
+          <div className={`rounded-lg px-4 py-2 text-caption ${activity.capitalisable ? 'border border-emerald-200 bg-emerald-50 text-emerald-700' : 'border border-slate-200 bg-slate-50 text-slate-600'}`}>
             <strong>{activity.capitalisable ? 'Capitalisable effort' : 'Expensed effort'}</strong> · {state.projects.find((project) => project.id === activity.projectId)?.code} · phase <span className="capitalize">{activity.projectPhase ?? 'support'}</span>.
           </div>
         ) : null}
 
-        <div className="rounded-xl border border-slate-200 p-3">
-          <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 p-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Start time">
               <Input
                 type="time"
@@ -259,7 +259,7 @@ export function TimeEntryModal({
               />
             </Field>
           </div>
-          <div id="time-window-status" aria-live="polite" className={`mt-2 flex items-start gap-2 rounded-lg px-2.5 py-2 text-[11px] ${mismatch ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700'}`}>
+          <div id="time-window-status" aria-live="polite" className={`mt-2 flex items-start gap-2 rounded-lg px-2 py-2 text-caption ${mismatch ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700'}`}>
             {mismatch ? <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-none" /> : <Check className="mt-0.5 h-3.5 w-3.5 flex-none" />}
             <span>{mismatch ?? `Time window and hours match (${calculatedHours}h). Changing either time recalculates hours automatically.`}</span>
           </div>
@@ -281,7 +281,7 @@ export function TimeEntryModal({
           />
         </Field>
 
-        <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+        <div className="rounded-lg bg-slate-50 px-4 py-2 text-caption text-slate-600">
           <div className="flex flex-wrap items-center gap-2">
             <Clock3 className="h-3 w-3 text-slate-400" />
             <span>Daily capacity <strong>{dailyCapacity}h</strong> · already logged <strong>{existingSameDay}h</strong> · with this entry <strong className={projected > dailyCapacity ? 'text-rose-600' : 'text-slate-800'}>{projected}h</strong></span>
